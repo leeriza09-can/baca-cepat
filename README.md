@@ -1,23 +1,28 @@
 # 📚 BacaCepat — Belajar Membaca Cepat untuk Anak
 
-Website interaktif 1-file mandiri (tanpa dependensi eksternal / dapat dijalankan offline maupun online) untuk membantu anak-anak belajar membaca dengan **Metode Suku Kata Langsung** secara mudah, cepat, dan menyenangkan.
+Website interaktif mandiri (1 file HTML + wallpaper ilustrasi) untuk membantu anak-anak belajar membaca dengan **Metode Suku Kata Langsung** secara mudah, cepat, dan menyenangkan.
 
 ## ✨ Fitur Utama
 
-- **5 Tahap Kurikulum Bertahap (68 Kata Terkurasi KBBI):**
-  1. **Tahap 1 — 2 Suku Kata Mudah** (`bo-la`, `bu-ku`, `ma-ta`, `ro-ti`, dst.)
-  2. **Tahap 2 — 3 Suku Kata Lancar** (`se-pa-tu`, `se-pe-da`, `ke-la-pa`, `gu-ri-ta`, dst.)
-  3. **Tahap 3 — Huruf Mati di Akhir** (`ba-lon`, `mo-bil`, `ka-sur`, `ro-ket`, `ga-jah`, dst.) lengkap dengan sorotan huruf mati & kotak **Trik Membaca Huruf Mati** (`lo + n → lon`)
-  4. **Tahap 4 — Huruf Mati di Tengah & Ganda** (`lam-pu`, `kur-si`, `pin-tu`, `pen-sil`, `ben-de-ra`, dst.)
-  5. **Tahap 5 — Bunyi Khusus `ng` & `ny`** (`bu-rung`, `ku-cing`, `pi-sang`, `bu-nga`, `pe-la-ngi`, `pe-nyu`, `se-mang-ka`, dst.)
-- **3 Mode Belajar & Bermain:**
-  - **🔊 Mode Baca:** Ketuk tiap suku kata berwarna untuk mendengarkan bunyi (suara Bahasa Indonesia `id-ID` dengan kecepatan **Pelan / Normal**), tombol **Eja per Suku Kata**, **Baca Gabung**, dan contoh kalimat pendek.
-  - **🧩 Mode Rakit Kata:** Menyusun suku kata acak menjadi kata utuh untuk mengumpulkan bintang.
-  - **🎯 Mode Kuis Cepat:** Kuis interaktif *baca kata → pilih gambar* dan *dengar/lihat gambar → pilih tulisan*.
-- **🎹 Papan Suku Kata Interaktif:** Bebas menggabungkan konsonan + vokal (`a-i-u-e-o`) + huruf mati penutup (`+n, +r, +l, +s, +t, +k, +m, +p, +h, +ng`) serta menyusun kata buatan sendiri.
-- **📝 Latihan Baca Kalimat:** 15 kalimat pendek dalam 3 tingkat kesulitan dengan pembacaan kata demi kata.
-- **⚙️ Pengaturan Pendamping / Orang Tua:** Sembunyikan gambar (*Tebak Dulu*), huruf kecil/kapital, dan mode warna/polos.
+- **150 Kata Bacaan (5 Tahap × 30 Kata Terkurasi KBBI):**
+  1. **Tahap 1 — 2 Suku Kata Mudah** (30 kata: `bo-la`, `bu-ku`, `ro-ti`, `ma-du`, `ke-ju`, dst.)
+  2. **Tahap 2 — 3 Suku Kata Lancar** (30 kata: `se-pa-tu`, `se-pe-da`, `ke-la-pa`, `bo-ne-ka`, dst.)
+  3. **Tahap 3 — Huruf Mati di Akhir** (30 kata: `ba-lon`, `mo-bil`, `ka-sur`, `ro-ket`, `ga-jah`, dst.) lengkap dengan sorotan kuning pada huruf mati & kotak **Trik Membaca Huruf Mati** (`lo + n → lon`)
+  4. **Tahap 4 — Huruf Mati di Tengah & Ganda** (30 kata: `lam-pu`, `kur-si`, `pin-tu`, `pen-sil`, `ke-lin-ci`, dst.)
+  5. **Tahap 5 — Bunyi Khusus `ng` & `ny`** (30 kata: `bu-rung`, `ku-cing`, `pi-sang`, `pe-la-ngi`, `pe-nyu`, `me-nya-nyi`, dst.)
+- **🎁 Gambar Tersembunyi Sampai Anak Benar:**
+  - Di **Mode Baca**, **Mode Rakit**, **Tahapan Cerita**, dan **30 Bacaan Kalimat**, gambar disembunyikan terlebih dahulu dalam kotak misteri (`🎁`) agar anak benar-benar membaca hurufnya, bukan sekadar menebak dari gambar.
+  - Begitu anak memilih gambar yang cocok (atau pendamping menekan **✅ Benar! Buka Gambar**), gambar langsung muncul dengan animasi & bintang!
+- **📚 Tahapan Membaca Cerita (4 Tahap Berjenjang × 2 Buku Cerita):**
+  1. **Cerita 1 — Pemula (2 Suku Kata):** *Bola Baru Budi*, *Roti Madu Ibu*
+  2. **Cerita 2 — Mulai Lancar (3 Suku Kata):** *Sepeda Baru Rani*, *Perahu di Laut*
+  3. **Cerita 3 — Lancar (Huruf Mati):** *Balon Merah Adik*, *Panda Suka Bambu*
+  4. **Cerita 4 — Mahir (`ng` & `ny`):** *Kucing di Bawah Pelangi*, *Burung dan Semangka*
+  - Setiap cerita dibaca halaman demi halaman dengan kotak gambar misteri + 1 kuis pemahaman di akhir cerita.
+- **📝 30 Bacaan Kalimat Pendek:** 10 kalimat Mudah, 10 kalimat Huruf Mati, dan 10 kalimat Mahir (`ng`/`ny`).
+- **🎨 4 Pilihan Wallpaper Ilustrasi Menarik:** Taman Pelangi (`wallpaper.jpg`), Angkasa Ceria, Pantai Ceria, dan Hutan Dongeng.
+- **🎹 Papan Suku Kata Interaktif:** Gabungkan bebas konsonan + vokal (`a-i-u-e-o`) + huruf mati penutup (`+n, +r, +l, +s, +t, +k, +m, +p, +h, +ng`).
 
 ## 🚀 Cara Menggunakan
 
-Cukup buka file [`index.html`](./index.html) langsung di browser (Chrome, Edge, Safari, atau Firefox), atau aktifkan **GitHub Pages** dari branch `main` (`Settings → Pages`) untuk mengaksesnya secara online.
+Cukup buka [`index.html`](./index.html) di browser (Chrome, Edge, Safari, atau Firefox), atau aktifkan **GitHub Pages** dari branch `main` (`Settings → Pages`) untuk membukanya langsung dari HP/tablet.

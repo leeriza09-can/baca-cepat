@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BacaCepat — Belajar Membaca Anak (2 Suku Kata s.d. Huruf Mati)</title>
+  <title>BacaCepat — Belajar Membaca Anak (30 Bacaan, Huruf Mati &amp; Cerita)</title>
+  <meta name="description" content="Website belajar membaca cepat untuk anak-anak: 30 kata per tahap (2 suku kata, 3 suku kata, huruf mati, ng/ny), 30 bacaan kalimat, tahapan membaca cerita, dan gambar misteri yang muncul saat anak benar." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --border: #e2e8f0;
+      --card: rgba(255, 255, 255, 0.93);
+      --card-solid: #ffffff;
+      --soft: rgba(248, 250, 252, 0.92);
+      --border: rgba(148, 163, 184, 0.35);
       --text: #0f172a;
       --muted: #475569;
       --primary: #0284c7;
@@ -18,6 +20,8 @@
       --green-dark: #065f46;
       --rose: #e11d48;
       --rose-dark: #9f1239;
+      --purple: #7c3aed;
+      --purple-dark: #5b21b6;
       --amber: #b45309;
       --amber-bg: #fef3c7;
       --amber-border: #fcd34d;
@@ -26,115 +30,191 @@
       --rose-bg: #ffe4e6;
       --rose-border: #fda4af;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Quicksand', system-ui, -apple-system, sans-serif;
       color: var(--text);
       line-height: 1.45;
       min-height: 100vh;
       padding: 16px;
+      background-color: #eef6ff;
+      background-size: cover;
+      background-position: center bottom;
+      background-attachment: fixed;
+      transition: background-image 0.35s ease, background-color 0.35s ease;
     }
-    .container { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+
+    /* 4 Illustrated Storybook Wallpapers (with offline SVG fallback) */
+    body.wp-taman {
+      background-color: #f3f7ec;
+      background-image:
+        url('./wallpaper.jpg'),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23dbeafe'/%3E%3Cstop offset='0.65' stop-color='%23fef9c3'/%3E%3Cstop offset='1' stop-color='%23dcfce7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='700' fill='url(%23s)'/%3E%3Ccircle cx='1030' cy='115' r='55' fill='%23fde047' opacity='0.85'/%3E%3Cpath d='M180 540 A260 260 0 0 1 700 540' fill='none' stroke='%23fda4af' stroke-width='18' opacity='0.45'/%3E%3Cpath d='M200 540 A240 240 0 0 1 680 540' fill='none' stroke='%23fde047' stroke-width='18' opacity='0.45'/%3E%3Cpath d='M220 540 A220 220 0 0 1 660 540' fill='none' stroke='%2386efac' stroke-width='18' opacity='0.45'/%3E%3Cpath d='M240 540 A200 200 0 0 1 640 540' fill='none' stroke='%2393c5fd' stroke-width='18' opacity='0.45'/%3E%3Cg fill='%23ffffff' opacity='0.88'%3E%3Cellipse cx='210' cy='140' rx='75' ry='32'/%3E%3Cellipse cx='255' cy='125' rx='48' ry='28'/%3E%3Cellipse cx='790' cy='175' rx='85' ry='34'/%3E%3Cellipse cx='840' cy='158' rx='50' ry='28'/%3E%3C/g%3E%3Cpath d='M0 535 Q300 465 620 530 T1200 510 L1200 700 L0 700 Z' fill='%23bbf7d0'/%3E%3Cpath d='M0 585 Q380 520 760 585 T1200 565 L1200 700 L0 700 Z' fill='%2386efac'/%3E%3C/svg%3E");
+    }
+
+    body.wp-angkasa {
+      background-color: #1e293b;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231e1b4b'/%3E%3Cstop offset='0.55' stop-color='%23312e81'/%3E%3Cstop offset='1' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='700' fill='url(%23g)'/%3E%3Cg fill='%23fef08a' opacity='0.85'%3E%3Ccircle cx='120' cy='90' r='3'/%3E%3Ccircle cx='280' cy='150' r='2.5'/%3E%3Ccircle cx='460' cy='70' r='4'/%3E%3Ccircle cx='690' cy='120' r='3'/%3E%3Ccircle cx='910' cy='80' r='3.5'/%3E%3Ccircle cx='1080' cy='160' r='2.5'/%3E%3Ccircle cx='190' cy='340' r='3'/%3E%3Ccircle cx='1040' cy='420' r='3.5'/%3E%3Ccircle cx='85' cy='540' r='3'/%3E%3Ccircle cx='1130' cy='580' r='4'/%3E%3C/g%3E%3Ccircle cx='140' cy='180' r='46' fill='%23fde68a' opacity='0.85'/%3E%3Ccircle cx='158' cy='168' r='38' fill='%231e1b4b' opacity='0.85'/%3E%3Cg transform='translate(1010,230)'%3E%3Ccircle r='52' fill='%23f9a8d4' opacity='0.75'/%3E%3Cellipse rx='92' ry='22' fill='none' stroke='%23fde68a' stroke-width='8' opacity='0.65' transform='rotate(-18)'/%3E%3C/g%3E%3Ccircle cx='160' cy='570' r='70' fill='%2338bdf8' opacity='0.35'/%3E%3Ccircle cx='1050' cy='610' r='90' fill='%23a78bfa' opacity='0.3'/%3E%3C/svg%3E");
+    }
+
+    body.wp-pantai {
+      background-color: #e0f2fe;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23bae6fd'/%3E%3Cstop offset='0.6' stop-color='%23e0f2fe'/%3E%3Cstop offset='1' stop-color='%23fef3c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='700' fill='url(%23sky)'/%3E%3Ccircle cx='1040' cy='110' r='56' fill='%23fcd34d' opacity='0.9'/%3E%3Cg fill='%23ffffff' opacity='0.9'%3E%3Cellipse cx='200' cy='120' rx='70' ry='28'/%3E%3Cellipse cx='245' cy='108' rx='44' ry='24'/%3E%3Cellipse cx='650' cy='145' rx='78' ry='30'/%3E%3C/g%3E%3Cpath d='M0 490 Q300 465 600 490 T1200 480 L1200 700 L0 700 Z' fill='%237dd3fc'/%3E%3Cpath d='M0 545 Q350 520 700 545 T1200 535 L1200 700 L0 700 Z' fill='%2338bdf8' opacity='0.55'/%3E%3Cpath d='M0 605 Q400 565 820 605 T1200 595 L1200 700 L0 700 Z' fill='%23fde68a'/%3E%3C/svg%3E");
+    }
+
+    body.wp-hutan {
+      background-color: #ecfdf5;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='h' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d1fae5'/%3E%3Cstop offset='0.55' stop-color='%23fefce8'/%3E%3Cstop offset='1' stop-color='%23bbf7d0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='700' fill='url(%23h)'/%3E%3Ccircle cx='170' cy='115' r='52' fill='%23fde047' opacity='0.8'/%3E%3Cpath d='M0 510 Q280 440 580 510 T1200 485 L1200 700 L0 700 Z' fill='%2386efac'/%3E%3Cg fill='%234ade80' opacity='0.75'%3E%3Cpolygon points='110,410 60,545 160,545'/%3E%3Cpolygon points='185,435 140,545 230,545'/%3E%3Cpolygon points='1030,400 975,540 1085,540'/%3E%3Cpolygon points='1110,430 1065,540 1155,540'/%3E%3C/g%3E%3Cpath d='M0 595 Q420 535 840 595 T1200 575 L1200 700 L0 700 Z' fill='%234ade80' opacity='0.6'/%3E%3C/svg%3E");
+    }
+
+    .container { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 22px;
       padding: 18px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+      position: relative;
+      overflow: hidden;
     }
+
     button {
       font-family: inherit;
       cursor: pointer;
       border: 1px solid var(--border);
-      background: var(--card);
+      background: var(--card-solid);
       color: var(--text);
-      border-radius: 12px;
+      border-radius: 13px;
       font-weight: 700;
-      transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
     button:active { transform: translateY(2px) scale(0.98); }
-    button:disabled { opacity: 0.3; cursor: not-allowed; }
+    button:disabled { opacity: 0.32; cursor: not-allowed; }
     .hidden { display: none !important; }
 
     /* Header */
-    .header-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .brand { display: flex; align-items: center; gap: 12px; }
     .logo {
-      width: 44px; height: 44px; border-radius: 14px;
+      width: 46px; height: 46px; border-radius: 15px;
       background: linear-gradient(135deg, #f97316, #e11d48);
-      display: flex; align-items: center; justify-content: center; font-size: 22px;
+      display: flex; align-items: center; justify-content: center; font-size: 24px;
+      box-shadow: 0 4px 10px rgba(225, 29, 72, 0.25);
     }
-    .brand h1 { font-size: 20px; font-weight: 800; }
+    .brand h1 { font-size: 20px; font-weight: 800; line-height: 1.15; }
     .brand p { font-size: 12px; color: var(--muted); }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .pill-btn { padding: 7px 12px; font-size: 12px; background: var(--bg); display: inline-flex; align-items: center; gap: 6px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .pill-btn { padding: 7px 11px; font-size: 12px; background: var(--soft); display: inline-flex; align-items: center; gap: 5px; }
     .pill-btn:hover { border-color: var(--primary); }
     .star-box { background: var(--amber-bg); border: 1px solid var(--amber-border); color: #78350f; padding: 7px 12px; border-radius: 12px; font-size: 13px; font-weight: 800; }
-    .parent-panel { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+
+    .parent-panel { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
     .parent-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .parent-tip { font-size: 12px; color: var(--muted); }
 
-    /* Nav Tabs */
+    /* Wallpaper selector strip */
+    .wp-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .wp-btn { padding: 5px 11px; font-size: 12px; border-radius: 999px; }
+    .wp-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Main Tabs */
     .nav-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
-    .nav-tab { padding: 10px 16px; font-size: 14px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
-    .nav-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .nav-tab {
+      padding: 10px 15px; font-size: 13px; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--card); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    }
+    .nav-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3); }
 
     /* Level Grid */
     .level-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
     @media (max-width: 680px) { .level-grid { grid-template-columns: repeat(2, 1fr); } }
-    .lvl-btn { text-align: left; padding: 12px; border-radius: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; opacity: 0.86; }
-    .lvl-btn.active { opacity: 1; border-width: 2px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); }
+    .lvl-btn {
+      text-align: left; padding: 11px; border-radius: 16px;
+      background: var(--card); backdrop-filter: blur(8px);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 7px; opacity: 0.9;
+    }
+    .lvl-btn.active { opacity: 1; border-width: 2px; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12); transform: translateY(-1px); }
     .lvl-head { display: flex; justify-content: space-between; align-items: center; }
     .lvl-tag { font-size: 11px; color: #fff; padding: 2px 8px; border-radius: 999px; font-weight: 800; }
     .lvl-name { font-size: 13px; font-weight: 800; line-height: 1.25; }
-    .mini-bar-wrap { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
-    .mini-bar { flex: 1; height: 6px; border-radius: 999px; background: var(--bg); overflow: hidden; }
-    .mini-bar > div { height: 100%; border-radius: 999px; }
-    .mini-count { font-size: 11px; color: var(--muted); }
+    .mini-bar-wrap { display: flex; align-items: center; gap: 6px; margin-top: 5px; }
+    .mini-bar { flex: 1; height: 6px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .mini-bar > div { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .mini-count { font-size: 11px; color: var(--muted); font-weight: 700; }
 
-    /* Level Stage Card */
+    /* Stage Header */
     .stage-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .stage-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .stage-badge { font-size: 12px; font-weight: 800; color: #fff; padding: 3px 10px; border-radius: 999px; }
     .stage-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    .mode-switch { display: inline-flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
+    .mode-switch { display: inline-flex; gap: 4px; background: var(--soft); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
     .mode-btn { border: none; background: transparent; padding: 6px 12px; font-size: 12px; border-radius: 9px; }
     .mode-btn.active { background: var(--primary); color: #fff; }
 
     .progress-wrap { margin: 12px 0 16px; }
     .progress-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
-    .progress-track { height: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .progress-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.25s ease; }
 
-    /* Mode Baca */
-    .center-col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    /* Mystery Picture Box (Hidden Until Correct!) */
+    .center-col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .picture-box {
-      width: 136px; height: 136px; border-radius: 26px;
-      border: 2px solid var(--border); background: var(--bg);
+      width: 152px; height: 152px; border-radius: 28px;
+      border: 3px dashed #94a3b8; background: linear-gradient(145deg, #fef9c3, #e0f2fe);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      cursor: pointer; position: relative; user-select: none;
+      position: relative; user-select: none; padding: 10px; text-align: center;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, background 0.25s ease;
     }
-    .picture-box:hover { transform: scale(1.03); }
-    .emoji-lg { font-size: 68px; line-height: 1; }
+    .picture-box.revealed {
+      border: 3px solid #10b981;
+      background: linear-gradient(145deg, #ecfdf5, #ffffff);
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.2);
+      cursor: pointer;
+    }
+    .mystery-icon { font-size: 52px; line-height: 1; animation: floatSlow 2.4s ease-in-out infinite; }
+    .mystery-caption { font-size: 11px; font-weight: 800; color: #334155; margin-top: 6px; line-height: 1.25; }
+    .emoji-lg { font-size: 76px; line-height: 1; animation: popReveal 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
     .mastered-ribbon {
-      position: absolute; top: -8px; right: -8px;
-      background: #facc15; color: #713f12; font-size: 11px; font-weight: 800;
-      padding: 3px 8px; border-radius: 999px; box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+      position: absolute; top: -10px; right: -10px;
+      background: #10b981; color: #fff; font-size: 11px; font-weight: 800;
+      padding: 4px 10px; border-radius: 999px; box-shadow: 0 3px 8px rgba(16, 185, 129, 0.35);
     }
     .hint-text { font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; }
 
+    /* Unlock Picture Mini-Challenge Row inside Mode Baca */
+    .unlock-box {
+      max-width: 520px; margin: 12px auto 0; padding: 12px 14px;
+      border-radius: 18px; background: var(--soft); border: 1px solid var(--border);
+      text-align: center;
+    }
+    .unlock-title { font-size: 12px; font-weight: 800; color: var(--text); margin-bottom: 10px; }
+    .unlock-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .unlock-opt {
+      padding: 12px 8px; border-radius: 16px; border: 2px solid var(--border);
+      background: #fff; font-size: 40px; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .unlock-opt:hover { border-color: var(--primary); transform: translateY(-2px); }
+
     /* Syllable Tiles */
-    .syl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; padding: 8px 0; }
+    .syl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 11px; padding: 10px 0; }
     .syl-dot { font-size: 28px; font-weight: 900; color: var(--muted); opacity: 0.45; user-select: none; }
     .syl-tile {
-      font-size: clamp(36px, 7vw, 56px); font-weight: 800; letter-spacing: 0.03em;
-      padding: 14px 26px; border-radius: 22px; border: none; color: #fff; user-select: none;
+      font-size: clamp(34px, 7vw, 56px); font-weight: 800; letter-spacing: 0.03em;
+      padding: 13px 24px; border-radius: 22px; border: none; color: #fff; user-select: none;
     }
     .syl-0 { background: var(--rose); box-shadow: 0 5px 0 var(--rose-dark); }
     .syl-1 { background: #0369a1; box-shadow: 0 5px 0 #0c4a6e; }
     .syl-2 { background: #047857; box-shadow: 0 5px 0 #064e3b; }
-    .syl-plain { background: var(--card); color: var(--text); border: 2px solid var(--border); box-shadow: 0 5px 0 var(--border); }
+    .syl-plain { background: #fff; color: var(--text); border: 2px solid #cbd5e1; box-shadow: 0 5px 0 #cbd5e1; }
     .dead-badge {
       background: #fef08a; color: #78350f; border-radius: 8px;
       padding: 0 0.2em; margin-left: 0.06em; display: inline-block;
@@ -144,7 +224,7 @@
 
     /* Dead-letter helper */
     .dead-helper {
-      max-width: 460px; margin: 0 auto; border-radius: 16px; padding: 10px 16px;
+      max-width: 480px; margin: 4px auto 8px; border-radius: 16px; padding: 10px 14px;
       background: var(--amber-bg); border: 1px solid var(--amber-border);
       text-align: center; display: flex; flex-direction: column; gap: 6px;
     }
@@ -154,74 +234,108 @@
     .dead-mini { background: #fde047; color: #78350f; padding: 1px 6px; border-radius: 6px; }
 
     /* CTA Buttons */
-    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
-    .btn-blue { background: var(--primary); color: #fff; border: none; box-shadow: 0 4px 0 var(--primary-dark); padding: 12px 20px; font-size: 15px; border-radius: 16px; }
-    .btn-green { background: var(--green); color: #fff; border: none; box-shadow: 0 4px 0 var(--green-dark); padding: 11px 18px; font-size: 14px; border-radius: 14px; }
-    .btn-soft { background: var(--bg); padding: 12px 16px; font-size: 14px; border-radius: 16px; }
-    .btn-mastered { background: var(--amber-bg); border-color: var(--amber-border); color: #78350f; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+    .btn-blue { background: var(--primary); color: #fff; border: none; box-shadow: 0 4px 0 var(--primary-dark); padding: 11px 18px; font-size: 14px; border-radius: 15px; }
+    .btn-green { background: var(--green); color: #fff; border: none; box-shadow: 0 4px 0 var(--green-dark); padding: 11px 18px; font-size: 14px; border-radius: 15px; }
+    .btn-purple { background: var(--purple); color: #fff; border: none; box-shadow: 0 4px 0 var(--purple-dark); padding: 11px 18px; font-size: 14px; border-radius: 15px; }
+    .btn-soft { background: var(--soft); padding: 11px 15px; font-size: 14px; border-radius: 15px; }
 
     /* Sentence Box */
     .sentence-box {
-      max-width: 520px; margin: 14px auto 0; background: var(--bg);
+      max-width: 520px; margin: 14px auto 0; background: var(--soft);
       border: 1px solid var(--border); border-radius: 16px; padding: 12px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .sentence-label { font-size: 11px; color: var(--muted); font-weight: 700; }
     .sentence-text { font-size: 17px; font-weight: 800; }
 
-    /* Word Nav Footer */
+    /* Word Nav */
     .word-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
-    .dots { display: flex; gap: 6px; overflow-x: auto; max-width: 55%; padding: 4px 0; }
-    .dot { height: 10px; width: 10px; border-radius: 999px; border: none; padding: 0; flex-shrink: 0; }
-    .dot.active { width: 26px; }
+    .dots { display: flex; gap: 5px; overflow-x: auto; max-width: 56%; padding: 4px 2px; }
+    .dot { height: 9px; width: 9px; border-radius: 999px; border: none; padding: 0; flex-shrink: 0; }
+    .dot.active { width: 22px; }
 
-    /* Mode Rakit & Kuis */
+    /* Rakit & Kuis */
     .drop-zone {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
       min-height: 76px; padding: 12px; border-radius: 18px;
-      background: var(--bg); border: 2px dashed var(--border);
+      background: var(--soft); border: 2px dashed var(--border);
     }
     .slot-empty {
-      width: 84px; height: 58px; border-radius: 16px; border: 2px dashed var(--border);
-      background: var(--card); display: flex; align-items: center; justify-content: center;
+      width: 84px; height: 58px; border-radius: 16px; border: 2px dashed #94a3b8;
+      background: #fff; display: flex; align-items: center; justify-content: center;
       font-size: 13px; font-weight: 800; color: var(--muted);
     }
-    .choice-tile { font-size: 26px; padding: 10px 20px; border-radius: 16px; border-width: 2px; }
-    .feedback { max-width: 480px; margin: 10px auto 0; padding: 10px 14px; border-radius: 14px; text-align: center; font-size: 14px; font-weight: 800; }
+    .choice-tile { font-size: 25px; padding: 10px 18px; border-radius: 16px; border-width: 2px; }
+    .feedback { max-width: 500px; margin: 10px auto 0; padding: 10px 14px; border-radius: 14px; text-align: center; font-size: 13px; font-weight: 800; }
     .fb-ok { background: var(--emerald-bg); border: 1px solid var(--emerald-border); color: #065f46; }
     .fb-err { background: var(--rose-bg); border: 1px solid var(--rose-border); color: #9f1239; }
 
     .quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 640px; margin: 0 auto; }
     @media (max-width: 560px) { .quiz-grid { grid-template-columns: 1fr; } }
-    .quiz-opt { padding: 18px; border-radius: 18px; border-width: 2px; display: flex; align-items: center; justify-content: center; gap: 6px; background: var(--bg); }
+    .quiz-opt { padding: 16px; border-radius: 18px; border-width: 2px; display: flex; align-items: center; justify-content: center; gap: 6px; background: var(--soft); }
     .quiz-opt:hover { border-color: var(--primary); }
 
+    /* Story Stages (Tahapan Membaca Cerita) */
+    .story-stage-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 680px) { .story-stage-grid { grid-template-columns: repeat(2, 1fr); } }
+    .book-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+    @media (max-width: 560px) { .book-grid { grid-template-columns: 1fr; } }
+    .book-card {
+      padding: 14px; border-radius: 16px; text-align: left;
+      background: var(--soft); border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .book-card.active { border-color: var(--primary); background: #eff6ff; }
+    .story-page-box {
+      margin-top: 14px; padding: 18px; border-radius: 20px;
+      background: #fff; border: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    .story-words { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+    .story-word-btn { font-size: clamp(22px, 4.5vw, 30px); padding: 8px 14px; border-radius: 14px; border: 2px solid var(--border); background: var(--soft); }
+    .story-word-btn:hover { border-color: var(--primary); }
+
+    /* 30 Reading Sentences */
+    .kalimat-card {
+      background: var(--soft); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .kalimat-pic {
+      width: 56px; height: 56px; border-radius: 15px; border: 2px dashed #94a3b8;
+      background: #fef9c3; display: flex; align-items: center; justify-content: center;
+      font-size: 28px; flex-shrink: 0;
+    }
+    .kalimat-pic.revealed { border: 2px solid #10b981; background: #ecfdf5; font-size: 34px; animation: popReveal 0.4s ease; }
+
     /* Lab Grid */
-    .lab-stage { background: var(--bg); border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-    .lab-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px; }
+    .lab-stage { background: var(--soft); border: 1px solid var(--border); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .lab-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
     @media (max-width: 720px) { .lab-grid { grid-template-columns: 1fr; } }
     .key-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
     .key-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .key-btn { padding: 9px 4px; font-size: 14px; background: var(--bg); }
-    .tray { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .key-btn { padding: 9px 4px; font-size: 14px; background: var(--soft); }
+    .tray { background: var(--soft); border: 1px solid var(--border); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
     .tray-items { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; }
 
-    /* Stories */
-    .story-card {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 16px;
-      padding: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .story-words { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1; }
-    .story-word-btn { font-size: 22px; padding: 6px 12px; border-radius: 12px; }
-
+    /* Confetti */
+    .confetti-layer { pointer-events: none; position: absolute; inset: 0; overflow: hidden; z-index: 20; }
+    @keyframes confettiFall { 0% { transform: translateY(-10px) rotate(0deg); opacity: 1; } 100% { transform: translateY(150px) rotate(420deg); opacity: 0; } }
+    @keyframes floatSlow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes popReveal { 0% { transform: scale(0.35) rotate(-10deg); opacity: 0; } 70% { transform: scale(1.12) rotate(3deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
     @keyframes bouncePop { 0%,100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-7px) scale(1.06); } }
     @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
     .anim-bounce { animation: bouncePop 0.38s ease; }
     .anim-shake { animation: shake 0.34s ease; }
-    footer { text-align: center; font-size: 12px; color: var(--muted); padding: 6px 0 16px; }
+
+    footer {
+      text-align: center; font-size: 12px; font-weight: 700;
+      color: var(--text); background: var(--card); backdrop-filter: blur(8px);
+      padding: 8px 14px; border-radius: 14px; align-self: center;
+    }
   </style>
 </head>
-<body>
+<body class="wp-taman">
   <div class="container">
     <!-- HEADER -->
     <header class="card">
@@ -230,11 +344,12 @@
           <div class="logo">📚</div>
           <div>
             <h1>BacaCepat</h1>
-            <p>Belajar Membaca 2 Suku Kata, 3 Suku Kata &amp; Huruf Mati</p>
+            <p>30 Bacaan per Tahap • Gambar Misteri • Tahapan Membaca Cerita</p>
           </div>
         </div>
         <div class="controls">
           <div class="star-box" id="star-box">⭐ <span id="total-stars">0</span> Bintang</div>
+          <button type="button" class="pill-btn" onclick="cycleWallpaper()" title="Ganti gambar wallpaper">🎨 <span id="wp-label">Taman</span></button>
           <button type="button" class="pill-btn" onclick="toggleSpeed()"><span id="speed-icon">🐢</span> <span id="speed-label">Pelan</span></button>
           <button type="button" class="pill-btn" onclick="toggleSound()"><span id="sound-icon">🔊</span> <span id="sound-label">Suara</span></button>
           <button type="button" class="pill-btn" onclick="toggleParentPanel()">⚙️ Atur</button>
@@ -246,26 +361,38 @@
           <div class="controls">
             <button type="button" id="opt-color" class="pill-btn" onclick="toggleColor()">🎨 Warna Suku Kata: Aktif</button>
             <button type="button" id="opt-case" class="pill-btn" onclick="toggleCase()">🔤 Huruf: kecil (bo-la)</button>
-            <button type="button" id="opt-pic" class="pill-btn" onclick="toggleHidePic()">🖼️ Gambar: Tampil</button>
+            <button type="button" id="opt-pic" class="pill-btn" onclick="toggleHidePic()">🎁 Gambar: Sembunyi s.d. Benar</button>
           </div>
           <button type="button" class="pill-btn" onclick="resetProgress()">↺ Ulang Progres</button>
         </div>
-        <p class="parent-tip">💡 <strong>Tips Orang Tua:</strong> Saat anak mulai lancar, sembunyikan gambar agar anak membaca hurufnya lebih dulu, lalu coba mode polos untuk transisi ke buku biasa.</p>
+        <div class="wp-strip">
+          <span style="font-size:12px;font-weight:800;color:var(--muted);">Pilih Wallpaper:</span>
+          <button type="button" id="wp-btn-taman" class="wp-btn active" onclick="setWallpaper('taman')">🌈 Taman Pelangi</button>
+          <button type="button" id="wp-btn-angkasa" class="wp-btn" onclick="setWallpaper('angkasa')">🚀 Angkasa Ceria</button>
+          <button type="button" id="wp-btn-pantai" class="wp-btn" onclick="setWallpaper('pantai')">🌊 Pantai Ceria</button>
+          <button type="button" id="wp-btn-hutan" class="wp-btn" onclick="setWallpaper('hutan')">🌲 Hutan Dongeng</button>
+        </div>
+        <p class="parent-tip">💡 <strong>Mode Gambar Misteri Aktif:</strong> Secara default gambar disembunyikan dulu agar anak benar-benar membaca tulisannya. Gambar otomatis terbuka begitu anak memilih gambar yang tepat atau saat pendamping menekan <em>"Benar! Buka Gambar"</em>.</p>
       </div>
     </header>
 
     <!-- MAIN TABS -->
     <nav class="nav-tabs">
-      <button type="button" id="tab-belajar" class="nav-tab active" onclick="setTab('belajar')">📖 Belajar Bertahap</button>
+      <button type="button" id="tab-belajar" class="nav-tab active" onclick="setTab('belajar')">📖 Belajar Kata (5×30)</button>
+      <button type="button" id="tab-cerita" class="nav-tab" onclick="setTab('cerita')">📚 Tahapan Cerita</button>
+      <button type="button" id="tab-kalimat" class="nav-tab" onclick="setTab('kalimat')">📝 30 Bacaan Kalimat</button>
       <button type="button" id="tab-lab" class="nav-tab" onclick="setTab('lab')">🎹 Papan Suku Kata</button>
-      <button type="button" id="tab-kalimat" class="nav-tab" onclick="setTab('kalimat')">📝 Baca Kalimat</button>
     </nav>
 
-    <!-- VIEW 1: BELAJAR BERTAHAP -->
+    <!-- ========================================================= -->
+    <!-- VIEW 1: BELAJAR KATA (5 TAHAP × 30 KATA = 150 KATA)       -->
+    <!-- ========================================================= -->
     <main id="view-belajar" style="display:flex;flex-direction:column;gap:14px;">
       <section id="level-grid" class="level-grid"></section>
 
       <section class="card">
+        <div id="confetti-main" class="confetti-layer"></div>
+
         <div class="stage-head">
           <div>
             <div class="stage-title-row">
@@ -283,22 +410,22 @@
 
         <div class="progress-wrap">
           <div class="progress-meta">
-            <span id="progress-text" style="color:var(--muted);">Kata 1 dari 14</span>
-            <span id="mastered-text">0/14 Dikuasai ⭐</span>
+            <span id="progress-text" style="color:var(--muted);">Bacaan 1 dari 30</span>
+            <span id="mastered-text">0/30 Dikuasai ⭐</span>
           </div>
           <div class="progress-track"><div id="progress-fill" class="progress-fill" style="width:0%;"></div></div>
         </div>
 
-        <!-- SUB-MODE A: BACA -->
+        <!-- SUB-MODE A: BACA (GAMBAR TERSEMBUNYI DULU) -->
         <div id="panel-baca">
           <div class="center-col">
-            <div class="picture-box" onclick="revealPicture()">
-              <span id="word-emoji" class="emoji-lg">⚽</span>
-              <span id="pic-hidden" class="hidden" style="text-align:center;padding:8px;">
-                <span style="display:block;font-size:32px;">🫣</span>
-                <span style="font-size:11px;font-weight:700;color:var(--muted);">Ketuk untuk intip</span>
-              </span>
-              <span id="mastered-ribbon" class="mastered-ribbon hidden">✓ Bisa!</span>
+            <div id="picture-box" class="picture-box" onclick="onPictureBoxClick()">
+              <div id="pic-mystery">
+                <div class="mystery-icon">🎁</div>
+                <div class="mystery-caption">Baca dulu ya!<br/>Benar = Gambar Muncul</div>
+              </div>
+              <span id="word-emoji" class="emoji-lg hidden">⚽</span>
+              <span id="mastered-ribbon" class="mastered-ribbon hidden">✓ Benar!</span>
             </div>
             <p id="word-hint" class="hint-text"></p>
           </div>
@@ -310,15 +437,22 @@
             <div id="dead-steps" class="dead-steps"></div>
           </div>
 
-          <div class="cta-row">
-            <button type="button" class="btn-soft" onclick="speakBySyllable()">👆 Eja per Suku Kata</button>
-            <button type="button" class="btn-blue" onclick="speakCurrentWord()">🔊 Baca Gabung: <span id="combined-word" style="text-decoration:underline;">bola</span></button>
-            <button type="button" id="btn-master" class="btn-soft" onclick="toggleMastered()">⭐ Aku Bisa!</button>
+          <!-- Cek Pemahaman untuk Membuka Gambar Misteri -->
+          <div id="unlock-box" class="unlock-box">
+            <div class="unlock-title">🔎 Sudah dibaca? Pilih gambar yang cocok untuk membuka kotak misteri!</div>
+            <div id="unlock-choices" class="unlock-choices"></div>
+            <div id="unlock-fb" class="feedback hidden"></div>
           </div>
 
-          <div class="sentence-box">
+          <div class="cta-row">
+            <button type="button" class="btn-soft" onclick="speakBySyllable()">👆 Eja per Suku Kata</button>
+            <button type="button" class="btn-blue" onclick="speakCurrentWord()">🔊 Dengar Kata</button>
+            <button type="button" id="btn-master" class="btn-green" onclick="markCorrectAndReveal()">✅ Benar! Buka Gambar</button>
+          </div>
+
+          <div id="sentence-box" class="sentence-box hidden">
             <div>
-              <div class="sentence-label">Contoh kalimat pendek:</div>
+              <div class="sentence-label">🎉 Hebat! Sekarang coba baca kalimat pendeknya:</div>
               <div id="word-sentence" class="sentence-text"></div>
             </div>
             <button type="button" class="pill-btn" style="font-size:18px;padding:8px 12px;" onclick="speakCurrentSentence()">🔊</button>
@@ -331,20 +465,24 @@
           </div>
         </div>
 
-        <!-- SUB-MODE B: RAKIT -->
+        <!-- SUB-MODE B: RAKIT (GAMBAR TERSEMBUNYI SAMPAI BENAR!) -->
         <div id="panel-rakit" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
-          <div style="display:flex;align-items:center;justify-content:center;gap:16px;">
-            <div class="picture-box" style="width:96px;height:96px;cursor:default;">
-              <span id="rakit-emoji" style="font-size:48px;">🎈</span>
+          <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;">
+            <div id="rakit-pic-box" class="picture-box" style="width:112px;height:112px;">
+              <div id="rakit-mystery">
+                <div style="font-size:38px;">🎁</div>
+                <div style="font-size:10px;font-weight:800;color:#334155;">Susun Benar!</div>
+              </div>
+              <span id="rakit-emoji" class="emoji-lg hidden" style="font-size:56px;">🎈</span>
             </div>
             <div>
-              <button type="button" class="btn-blue" style="padding:9px 14px;font-size:13px;" onclick="speakRakit()">🔊 Dengar Kata</button>
-              <p id="rakit-clue" style="font-size:12px;color:var(--muted);margin-top:6px;max-width:210px;"></p>
+              <button type="button" class="btn-blue" style="padding:10px 16px;font-size:14px;" onclick="speakRakit()">🔊 Dengar Kata</button>
+              <p id="rakit-clue" style="font-size:12px;color:var(--muted);margin-top:6px;max-width:230px;"></p>
             </div>
           </div>
           <div id="rakit-slots" class="drop-zone"></div>
           <div id="rakit-fb" class="feedback hidden"></div>
-          <p style="text-align:center;font-size:12px;color:var(--muted);font-weight:700;">Ketuk suku kata secara berurutan:</p>
+          <p style="text-align:center;font-size:12px;color:var(--muted);font-weight:700;">Dengarkan suaranya, lalu ketuk suku kata secara berurutan:</p>
           <div id="rakit-choices" class="syl-row"></div>
           <div style="display:flex;justify-content:center;gap:10px;padding-top:10px;border-top:1px solid var(--border);">
             <button type="button" class="btn-soft" style="padding:9px 14px;font-size:13px;" onclick="resetRakit()">↺ Ulang</button>
@@ -377,7 +515,95 @@
       </section>
     </main>
 
-    <!-- VIEW 2: PAPAN SUKU KATA -->
+    <!-- ========================================================= -->
+    <!-- VIEW 2: TAHAPAN MEMBACA CERITA (4 TAHAP BERJENJANG)        -->
+    <!-- ========================================================= -->
+    <section id="view-cerita" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div id="story-stage-grid" class="story-stage-grid"></div>
+
+      <div class="card">
+        <div id="confetti-story" class="confetti-layer"></div>
+        <div class="stage-head">
+          <div>
+            <div class="stage-title-row">
+              <span id="story-stage-badge" class="stage-badge"></span>
+              <h2 id="story-stage-title" style="font-size:18px;font-weight:800;"></h2>
+            </div>
+            <p id="story-stage-desc" class="stage-desc"></p>
+          </div>
+        </div>
+
+        <!-- Book Picker for Active Story Stage -->
+        <div id="book-grid" class="book-grid"></div>
+
+        <!-- Active Story Reader -->
+        <div id="story-reader" class="story-page-box">
+          <div style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;">
+            <span id="book-title-active" style="color:var(--primary);"></span>
+            <span id="book-page-num" class="pill-btn">Halaman 1 / 4</span>
+          </div>
+
+          <!-- Hidden Scene Picture until Page Read Correctly -->
+          <div id="story-pic-box" class="picture-box" style="width:140px;height:140px;">
+            <div id="story-pic-mystery">
+              <div class="mystery-icon">📖</div>
+              <div class="mystery-caption">Baca kalimat dulu<br/>untuk buka gambar!</div>
+            </div>
+            <span id="story-pic-emoji" class="emoji-lg hidden">⚽</span>
+            <span id="story-pic-ribbon" class="mastered-ribbon hidden">✓ Terbuka!</span>
+          </div>
+
+          <!-- Interactive Syllable-Colored Sentence Words -->
+          <div id="story-page-words" class="story-words"></div>
+
+          <!-- Quick Picture Unlock Check for Story Page -->
+          <div id="story-unlock-wrap" class="unlock-box" style="width:100%;margin-top:4px;">
+            <div class="unlock-title">🔎 Gambar mana yang sesuai dengan bacaan halaman ini?</div>
+            <div id="story-unlock-choices" class="unlock-choices"></div>
+            <div id="story-unlock-fb" class="feedback hidden"></div>
+          </div>
+
+          <!-- Story End Comprehension Quiz -->
+          <div id="story-quiz-wrap" class="hidden" style="width:100%;text-align:center;padding:8px 0;">
+            <div style="font-size:44px;">🏆</div>
+            <h3 id="story-quiz-q" style="font-size:17px;font-weight:800;margin:6px 0 12px;"></h3>
+            <div id="story-quiz-opts" class="quiz-grid"></div>
+            <div id="story-quiz-fb" class="feedback hidden"></div>
+          </div>
+
+          <div class="cta-row" style="width:100%;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);">
+            <button type="button" class="btn-soft" style="padding:9px 14px;" onclick="prevStoryPage()">← Halaman Sebelumnya</button>
+            <div class="controls">
+              <button type="button" class="btn-blue" style="padding:9px 14px;font-size:13px;" onclick="playStoryPageAudio()">🔊 Baca Halaman</button>
+              <button type="button" id="btn-story-reveal" class="btn-purple" style="padding:9px 14px;font-size:13px;" onclick="revealStoryPageDirect()">✅ Benar! Buka</button>
+            </div>
+            <button type="button" id="btn-story-next" class="btn-green" style="padding:9px 16px;" onclick="nextStoryPage()">Halaman Berikutnya →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: 30 BACAAN KALIMAT PENDEK                           -->
+    <!-- ========================================================= -->
+    <section id="view-kalimat" class="card hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="stage-head">
+        <div>
+          <h2 style="font-size:18px;font-weight:800;">📝 30 Bacaan Kalimat Pendek</h2>
+          <p class="stage-desc">Tersedia <strong>30 kalimat bacaan</strong> (10 Mudah, 10 Huruf Mati, 10 Mahir). Gambar tiap kalimat tersembunyi dulu — klik <strong>✅ Sudah Baca</strong> untuk membuka gambarnya!</p>
+        </div>
+        <div class="mode-switch">
+          <button type="button" id="kt-0" class="mode-btn active" onclick="setKalimatTier(0)">1–10 Mudah</button>
+          <button type="button" id="kt-1" class="mode-btn" onclick="setKalimatTier(1)">11–20 Huruf Mati</button>
+          <button type="button" id="kt-2" class="mode-btn" onclick="setKalimatTier(2)">21–30 Mahir</button>
+        </div>
+      </div>
+      <div id="kalimat-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 4: PAPAN SUKU KATA INTERAKTIF                         -->
+    <!-- ========================================================= -->
     <section id="view-lab" class="card hidden" style="display:flex;flex-direction:column;gap:14px;">
       <div class="stage-head">
         <div>
@@ -423,175 +649,401 @@
       </div>
     </section>
 
-    <!-- VIEW 3: BACA KALIMAT -->
-    <section id="view-kalimat" class="card hidden" style="display:flex;flex-direction:column;gap:14px;">
-      <div class="stage-head">
-        <div>
-          <h2 style="font-size:18px;font-weight:800;">📝 Latihan Membaca Kalimat Pendek</h2>
-          <p class="stage-desc">Ketuk setiap kata untuk mengeja suku katanya, atau klik <strong>Baca Semua</strong>.</p>
-        </div>
-        <div class="mode-switch">
-          <button type="button" id="st-0" class="mode-btn active" onclick="setStoryTier(0)">Mudah</button>
-          <button type="button" id="st-1" class="mode-btn" onclick="setStoryTier(1)">Huruf Mati</button>
-          <button type="button" id="st-2" class="mode-btn" onclick="setStoryTier(2)">Mahir (ng/ny)</button>
-        </div>
-      </div>
-      <div id="stories-list" style="display:flex;flex-direction:column;gap:10px;"></div>
-    </section>
-
-    <footer>Ketuk suku kata untuk mendengar bunyinya • Keyboard: Spasi (Baca), ← / → (Ganti Kata)</footer>
+    <footer>Ketuk suku kata untuk mendengar bunyinya • Keyboard: Spasi (Baca), ← / → (Ganti Bacaan)</footer>
   </div>
 
   <script>
+    // =========================================================================
+    // 1. KURIKULUM 5 TAHAP × 30 KATA BACAAN (TOTAL 150 KATA KBBI)
+    // =========================================================================
     const LEVELS = [
       {
-        id: 'lvl1', short: 'Tahap 1', title: '2 Suku Kata Mudah', badge: 'KV - KV', color: '#e11d48', icon: '🌱',
-        desc: 'Mulai dari kata pendek 2 suku kata terbuka yang paling akrab di sekitar anak.',
+        id: 'lvl1', short: 'Tahap 1', title: '2 Suku Kata Mudah', badge: '30 Kata • KV-KV', color: '#e11d48', icon: '🌱',
+        desc: '30 kata pendek 2 suku kata terbuka yang paling akrab di sekitar anak.',
         words: [
-          { word: 'bola', emoji: '⚽', syls: ['bo','la'], sentence: 'Bola ini bulat.' },
-          { word: 'buku', emoji: '📖', syls: ['bu','ku'], sentence: 'Aku baca buku.' },
-          { word: 'mata', emoji: '👀', syls: ['ma','ta'], sentence: 'Mata untuk melihat.' },
-          { word: 'roti', emoji: '🍞', syls: ['ro','ti'], sentence: 'Ibu beli roti.' },
-          { word: 'sapi', emoji: '🐄', syls: ['sa','pi'], sentence: 'Sapi suka rumput.' },
-          { word: 'kuda', emoji: '🐴', syls: ['ku','da'], sentence: 'Kuda lari cepat.' },
-          { word: 'topi', emoji: '🧢', syls: ['to','pi'], sentence: 'Adik pakai topi.' },
-          { word: 'baju', emoji: '👕', syls: ['ba','ju'], sentence: 'Baju baru biru.' },
-          { word: 'meja', emoji: '🪑', syls: ['me','ja'], sentence: 'Buku di meja.' },
-          { word: 'nasi', emoji: '🍚', syls: ['na','si'], sentence: 'Aku makan nasi.' },
-          { word: 'dadu', emoji: '🎲', syls: ['da','du'], sentence: 'Dadu ada enam.' },
-          { word: 'gula', emoji: '🍬', syls: ['gu','la'], sentence: 'Rasa gula manis.' },
-          { word: 'gigi', emoji: '🦷', syls: ['gi','gi'], sentence: 'Gigi putih bersih.' },
-          { word: 'kaki', emoji: '🦶', syls: ['ka','ki'], sentence: 'Kaki untuk jalan.' }
+          { word:'bola', emoji:'⚽', syls:['bo','la'], sentence:'Bola ini bulat.' },
+          { word:'buku', emoji:'📖', syls:['bu','ku'], sentence:'Aku baca buku.' },
+          { word:'mata', emoji:'👀', syls:['ma','ta'], sentence:'Mata untuk melihat.' },
+          { word:'roti', emoji:'🍞', syls:['ro','ti'], sentence:'Ibu beli roti.' },
+          { word:'sapi', emoji:'🐄', syls:['sa','pi'], sentence:'Sapi suka rumput.' },
+          { word:'kuda', emoji:'🐴', syls:['ku','da'], sentence:'Kuda lari cepat.' },
+          { word:'topi', emoji:'🧢', syls:['to','pi'], sentence:'Adik pakai topi.' },
+          { word:'baju', emoji:'👕', syls:['ba','ju'], sentence:'Baju baru biru.' },
+          { word:'meja', emoji:'🪑', syls:['me','ja'], sentence:'Buku di meja.' },
+          { word:'nasi', emoji:'🍚', syls:['na','si'], sentence:'Aku makan nasi.' },
+          { word:'dadu', emoji:'🎲', syls:['da','du'], sentence:'Dadu ada enam.' },
+          { word:'gula', emoji:'🍬', syls:['gu','la'], sentence:'Rasa gula manis.' },
+          { word:'gigi', emoji:'🦷', syls:['gi','gi'], sentence:'Gigi putih bersih.' },
+          { word:'kaki', emoji:'🦶', syls:['ka','ki'], sentence:'Kaki untuk jalan.' },
+          { word:'palu', emoji:'🔨', syls:['pa','lu'], sentence:'Ayah bawa palu.' },
+          { word:'batu', emoji:'🪨', syls:['ba','tu'], sentence:'Batu itu keras.' },
+          { word:'kopi', emoji:'☕', syls:['ko','pi'], sentence:'Ayah minum kopi.' },
+          { word:'susu', emoji:'🥛', syls:['su','su'], sentence:'Adik minum susu.' },
+          { word:'paku', emoji:'🔩', syls:['pa','ku'], sentence:'Paku dari besi.' },
+          { word:'madu', emoji:'🍯', syls:['ma','du'], sentence:'Rasa madu manis.' },
+          { word:'pipa', emoji:'🧪', syls:['pi','pa'], sentence:'Air lewat pipa.' },
+          { word:'kado', emoji:'🎁', syls:['ka','do'], sentence:'Kado ulang tahun.' },
+          { word:'rusa', emoji:'🦌', syls:['ru','sa'], sentence:'Rusa lari lincah.' },
+          { word:'labu', emoji:'🎃', syls:['la','bu'], sentence:'Labu warna oranye.' },
+          { word:'keju', emoji:'🧀', syls:['ke','ju'], sentence:'Roti isi keju.' },
+          { word:'sofa', emoji:'🛋️', syls:['so','fa'], sentence:'Duduk di sofa.' },
+          { word:'tali', emoji:'🪢', syls:['ta','li'], sentence:'Ikat pakai tali.' },
+          { word:'tisu', emoji:'🧻', syls:['ti','su'], sentence:'Lap pakai tisu.' },
+          { word:'dasi', emoji:'👔', syls:['da','si'], sentence:'Ayah pakai dasi.' },
+          { word:'pita', emoji:'🎀', syls:['pi','ta'], sentence:'Pita rambut merah.' }
         ]
       },
       {
-        id: 'lvl2', short: 'Tahap 2', title: '3 Suku Kata Lancar', badge: 'KV - KV - KV', color: '#0369a1', icon: '🌿',
-        desc: 'Melatih kelancaran menyambung 3 suku kata terbuka tanpa mengeja huruf satu per satu.',
+        id: 'lvl2', short: 'Tahap 2', title: '3 Suku Kata Lancar', badge: '30 Kata • KV-KV-KV', color: '#0369a1', icon: '🌿',
+        desc: '30 kata 3 suku kata terbuka untuk melatih kelancaran membaca tanpa mengeja.',
         words: [
-          { word: 'sepatu', emoji: '👟', syls: ['se','pa','tu'], sentence: 'Sepatu adik baru.' },
-          { word: 'sepeda', emoji: '🚲', syls: ['se','pe','da'], sentence: 'Budi naik sepeda.' },
-          { word: 'kelapa', emoji: '🥥', syls: ['ke','la','pa'], sentence: 'Air kelapa segar.' },
-          { word: 'perahu', emoji: '⛵', syls: ['pe','ra','hu'], sentence: 'Perahu di laut.' },
-          { word: 'gurita', emoji: '🐙', syls: ['gu','ri','ta'], sentence: 'Gurita hidup di laut.' },
-          { word: 'kereta', emoji: '🚂', syls: ['ke','re','ta'], sentence: 'Kereta api cepat.' },
-          { word: 'kamera', emoji: '📷', syls: ['ka','me','ra'], sentence: 'Ayah bawa kamera.' },
-          { word: 'pepaya', emoji: '🥭', syls: ['pe','pa','ya'], sentence: 'Buah pepaya manis.' },
-          { word: 'celana', emoji: '👖', syls: ['ce','la','na'], sentence: 'Celana warna biru.' },
-          { word: 'lemari', emoji: '🗄️', syls: ['le','ma','ri'], sentence: 'Baju di lemari.' },
-          { word: 'kepala', emoji: '🙂', syls: ['ke','pa','la'], sentence: 'Topi di kepala.' },
-          { word: 'kemeja', emoji: '👔', syls: ['ke','me','ja'], sentence: 'Kemeja ayah rapi.' },
-          { word: 'menara', emoji: '🗼', syls: ['me','na','ra'], sentence: 'Menara itu tinggi.' },
-          { word: 'petani', emoji: '👨‍🌾', syls: ['pe','ta','ni'], sentence: 'Petani tanam padi.' }
+          { word:'sepatu', emoji:'👟', syls:['se','pa','tu'], sentence:'Sepatu adik baru.' },
+          { word:'sepeda', emoji:'🚲', syls:['se','pe','da'], sentence:'Budi naik sepeda.' },
+          { word:'kelapa', emoji:'🥥', syls:['ke','la','pa'], sentence:'Air kelapa segar.' },
+          { word:'perahu', emoji:'⛵', syls:['pe','ra','hu'], sentence:'Perahu di laut.' },
+          { word:'gurita', emoji:'🐙', syls:['gu','ri','ta'], sentence:'Gurita hidup di laut.' },
+          { word:'kereta', emoji:'🚂', syls:['ke','re','ta'], sentence:'Kereta api cepat.' },
+          { word:'kamera', emoji:'📷', syls:['ka','me','ra'], sentence:'Ayah bawa kamera.' },
+          { word:'pepaya', emoji:'🥭', syls:['pe','pa','ya'], sentence:'Buah pepaya manis.' },
+          { word:'celana', emoji:'👖', syls:['ce','la','na'], sentence:'Celana warna biru.' },
+          { word:'lemari', emoji:'🗄️', syls:['le','ma','ri'], sentence:'Baju di lemari.' },
+          { word:'kepala', emoji:'🙂', syls:['ke','pa','la'], sentence:'Topi di kepala.' },
+          { word:'kemeja', emoji:'👔', syls:['ke','me','ja'], sentence:'Kemeja ayah rapi.' },
+          { word:'menara', emoji:'🗼', syls:['me','na','ra'], sentence:'Menara itu tinggi.' },
+          { word:'petani', emoji:'👨‍🌾', syls:['pe','ta','ni'], sentence:'Petani tanam padi.' },
+          { word:'delima', emoji:'🍎', syls:['de','li','ma'], sentence:'Buah delima merah.' },
+          { word:'kebaya', emoji:'👘', syls:['ke','ba','ya'], sentence:'Ibu pakai kebaya.' },
+          { word:'pelita', emoji:'🏮', syls:['pe','li','ta'], sentence:'Cahaya pelita hangat.' },
+          { word:'tenaga', emoji:'💪', syls:['te','na','ga'], sentence:'Makan memberi tenaga.' },
+          { word:'cerita', emoji:'📚', syls:['ce','ri','ta'], sentence:'Ibu baca cerita.' },
+          { word:'juara', emoji:'🏆', syls:['ju','a','ra'], sentence:'Kakak jadi juara.' },
+          { word:'piano', emoji:'🎹', syls:['pi','a','no'], sentence:'Main musik piano.' },
+          { word:'biola', emoji:'🎻', syls:['bi','o','la'], sentence:'Suara biola merdu.' },
+          { word:'radio', emoji:'📻', syls:['ra','di','o'], sentence:'Dengar lagu radio.' },
+          { word:'ketela', emoji:'🍠', syls:['ke','te','la'], sentence:'Ketela rebus hangat.' },
+          { word:'kemudi', emoji:'☸️', syls:['ke','mu','di'], sentence:'Pegang kemudi kapal.' },
+          { word:'penari', emoji:'💃', syls:['pe','na','ri'], sentence:'Penari menari indah.' },
+          { word:'bahasa', emoji:'💬', syls:['ba','ha','sa'], sentence:'Belajar bahasa baru.' },
+          { word:'melati', emoji:'🌼', syls:['me','la','ti'], sentence:'Bunga melati putih.' },
+          { word:'kenari', emoji:'🐤', syls:['ke','na','ri'], sentence:'Burung kenari berkicau.' },
+          { word:'boneka', emoji:'🧸', syls:['bo','ne','ka'], sentence:'Boneka beruang lucu.' }
         ]
       },
       {
-        id: 'lvl3', short: 'Tahap 3', title: 'Huruf Mati di Akhir', badge: 'Akhiran Konsonan', color: '#b45309', icon: '🌻',
-        desc: 'Mengenal huruf mati (konsonan penutup) di akhir kata seperti -n, -l, -r, -t, -h, -k, -s, -m.',
+        id: 'lvl3', short: 'Tahap 3', title: 'Huruf Mati Akhir', badge: '30 Kata • Akhiran', color: '#b45309', icon: '🌻',
+        desc: '30 kata dengan huruf mati (konsonan penutup) di akhir seperti -n, -l, -r, -t, -h, -k, -s, -m.',
         words: [
-          { word: 'balon', emoji: '🎈', syls: ['ba', { base:'lo', dead:'n' }], sentence: 'Balon terbang tinggi.' },
-          { word: 'bulan', emoji: '🌙', syls: ['bu', { base:'la', dead:'n' }], sentence: 'Bulan bersinar terang.' },
-          { word: 'mobil', emoji: '🚗', syls: ['mo', { base:'bi', dead:'l' }], sentence: 'Mobil ayah merah.' },
-          { word: 'apel', emoji: '🍎', syls: ['a', { base:'pe', dead:'l' }], sentence: 'Apel merah manis.' },
-          { word: 'kasur', emoji: '🛏️', syls: ['ka', { base:'su', dead:'r' }], sentence: 'Kasur ini empuk.' },
-          { word: 'telur', emoji: '🥚', syls: ['te', { base:'lu', dead:'r' }], sentence: 'Ibu goreng telur.' },
-          { word: 'roket', emoji: '🚀', syls: ['ro', { base:'ke', dead:'t' }], sentence: 'Roket ke angkasa.' },
-          { word: 'donat', emoji: '🍩', syls: ['do', { base:'na', dead:'t' }], sentence: 'Donat rasa cokelat.' },
-          { word: 'gajah', emoji: '🐘', syls: ['ga', { base:'ja', dead:'h' }], sentence: 'Gajah badan besar.' },
-          { word: 'rumah', emoji: '🏠', syls: ['ru', { base:'ma', dead:'h' }], sentence: 'Rumah kami bersih.' },
-          { word: 'bebek', emoji: '🦆', syls: ['be', { base:'be', dead:'k' }], sentence: 'Bebek berenang pagi.' },
-          { word: 'gelas', emoji: '🥛', syls: ['ge', { base:'la', dead:'s' }], sentence: 'Gelas isi susu.' },
-          { word: 'jarum', emoji: '🪡', syls: ['ja', { base:'ru', dead:'m' }], sentence: 'Jarum untuk jahit.' },
-          { word: 'ikan', emoji: '🐟', syls: ['i', { base:'ka', dead:'n' }], sentence: 'Ikan hidup di air.' }
+          { word:'balon', emoji:'🎈', syls:['ba',{base:'lo',dead:'n'}], sentence:'Balon terbang tinggi.' },
+          { word:'bulan', emoji:'🌙', syls:['bu',{base:'la',dead:'n'}], sentence:'Bulan bersinar terang.' },
+          { word:'mobil', emoji:'🚗', syls:['mo',{base:'bi',dead:'l'}], sentence:'Mobil ayah merah.' },
+          { word:'apel', emoji:'🍎', syls:['a',{base:'pe',dead:'l'}], sentence:'Apel merah manis.' },
+          { word:'kasur', emoji:'🛏️', syls:['ka',{base:'su',dead:'r'}], sentence:'Kasur ini empuk.' },
+          { word:'telur', emoji:'🥚', syls:['te',{base:'lu',dead:'r'}], sentence:'Ibu goreng telur.' },
+          { word:'roket', emoji:'🚀', syls:['ro',{base:'ke',dead:'t'}], sentence:'Roket ke angkasa.' },
+          { word:'donat', emoji:'🍩', syls:['do',{base:'na',dead:'t'}], sentence:'Donat rasa cokelat.' },
+          { word:'gajah', emoji:'🐘', syls:['ga',{base:'ja',dead:'h'}], sentence:'Gajah badan besar.' },
+          { word:'rumah', emoji:'🏠', syls:['ru',{base:'ma',dead:'h'}], sentence:'Rumah kami bersih.' },
+          { word:'bebek', emoji:'🦆', syls:['be',{base:'be',dead:'k'}], sentence:'Bebek berenang pagi.' },
+          { word:'gelas', emoji:'🥛', syls:['ge',{base:'la',dead:'s'}], sentence:'Gelas isi susu.' },
+          { word:'jarum', emoji:'🪡', syls:['ja',{base:'ru',dead:'m'}], sentence:'Jarum untuk jahit.' },
+          { word:'ikan', emoji:'🐟', syls:['i',{base:'ka',dead:'n'}], sentence:'Ikan hidup di air.' },
+          { word:'ayam', emoji:'🐔', syls:['a',{base:'ya',dead:'m'}], sentence:'Ayam berkokok pagi.' },
+          { word:'kapal', emoji:'🚢', syls:['ka',{base:'pa',dead:'l'}], sentence:'Kapal berlayar jauh.' },
+          { word:'hujan', emoji:'🌧️', syls:['hu',{base:'ja',dead:'n'}], sentence:'Hujan turun deras.' },
+          { word:'awan', emoji:'☁️', syls:['a',{base:'wa',dead:'n'}], sentence:'Awan putih lembut.' },
+          { word:'tikus', emoji:'🐭', syls:['ti',{base:'ku',dead:'s'}], sentence:'Tikus suka keju.' },
+          { word:'beras', emoji:'🌾', syls:['be',{base:'ra',dead:'s'}], sentence:'Beras dimasak nasi.' },
+          { word:'nanas', emoji:'🍍', syls:['na',{base:'na',dead:'s'}], sentence:'Buah nanas segar.' },
+          { word:'jeruk', emoji:'🍊', syls:['je',{base:'ru',dead:'k'}], sentence:'Jeruk kaya vitamin.' },
+          { word:'tomat', emoji:'🍅', syls:['to',{base:'ma',dead:'t'}], sentence:'Tomat warna merah.' },
+          { word:'semut', emoji:'🐜', syls:['se',{base:'mu',dead:'t'}], sentence:'Semut jalan berbaris.' },
+          { word:'kipas', emoji:'🪭', syls:['ki',{base:'pa',dead:'s'}], sentence:'Kipas angin sejuk.' },
+          { word:'sabun', emoji:'🧼', syls:['sa',{base:'bu',dead:'n'}], sentence:'Cuci tangan pakai sabun.' },
+          { word:'badak', emoji:'🦏', syls:['ba',{base:'da',dead:'k'}], sentence:'Badak punya cula.' },
+          { word:'pohon', emoji:'🌳', syls:['po',{base:'ho',dead:'n'}], sentence:'Pohon rindang hijau.' },
+          { word:'dapur', emoji:'🍳', syls:['da',{base:'pu',dead:'r'}], sentence:'Ibu masak di dapur.' },
+          { word:'pagar', emoji:'🏡', syls:['pa',{base:'ga',dead:'r'}], sentence:'Pagar rumah rapi.' }
         ]
       },
       {
-        id: 'lvl4', short: 'Tahap 4', title: 'Huruf Mati di Tengah', badge: 'KVK - KV / KVK', color: '#047857', icon: '🌳',
-        desc: 'Belajar berhenti sejenak pada huruf mati di tengah kata dan kombinasi dua huruf mati.',
+        id: 'lvl4', short: 'Tahap 4', title: 'Huruf Mati Tengah', badge: '30 Kata • KVK', color: '#047857', icon: '🌳',
+        desc: '30 kata dengan huruf mati di tengah kata dan kombinasi dua huruf mati.',
         words: [
-          { word: 'lampu', emoji: '💡', syls: [{ base:'la', dead:'m' }, 'pu'], sentence: 'Lampu kamar terang.' },
-          { word: 'kursi', emoji: '🪑', syls: [{ base:'ku', dead:'r' }, 'si'], sentence: 'Duduk di kursi.' },
-          { word: 'pintu', emoji: '🚪', syls: [{ base:'pi', dead:'n' }, 'tu'], sentence: 'Tutup pintu kamar.' },
-          { word: 'panda', emoji: '🐼', syls: [{ base:'pa', dead:'n' }, 'da'], sentence: 'Panda suka bambu.' },
-          { word: 'bambu', emoji: '🎋', syls: [{ base:'ba', dead:'m' }, 'bu'], sentence: 'Pohon bambu hijau.' },
-          { word: 'domba', emoji: '🐑', syls: [{ base:'do', dead:'m' }, 'ba'], sentence: 'Bulu domba lembut.' },
-          { word: 'kunci', emoji: '🔑', syls: [{ base:'ku', dead:'n' }, 'ci'], sentence: 'Kunci pintu rumah.' },
-          { word: 'pensil', emoji: '✏️', syls: [{ base:'pe', dead:'n' }, { base:'si', dead:'l' }], sentence: 'Tulis pakai pensil.' },
-          { word: 'sendok', emoji: '🥄', syls: [{ base:'se', dead:'n' }, { base:'do', dead:'k' }], sentence: 'Makan pakai sendok.' },
-          { word: 'bantal', emoji: '🛋️', syls: [{ base:'ba', dead:'n' }, { base:'ta', dead:'l' }], sentence: 'Bantal tidur empuk.' },
-          { word: 'kertas', emoji: '📄', syls: [{ base:'ke', dead:'r' }, { base:'ta', dead:'s' }], sentence: 'Gambar di kertas.' },
-          { word: 'kompor', emoji: '🔥', syls: [{ base:'ko', dead:'m' }, { base:'po', dead:'r' }], sentence: 'Ibu masak di kompor.' },
-          { word: 'bendera', emoji: '🇮🇩', syls: [{ base:'be', dead:'n' }, 'de', 'ra'], sentence: 'Bendera merah putih.' },
-          { word: 'wortel', emoji: '🥕', syls: [{ base:'wo', dead:'r' }, { base:'te', dead:'l' }], sentence: 'Kelinci makan wortel.' }
+          { word:'lampu', emoji:'💡', syls:[{base:'la',dead:'m'},'pu'], sentence:'Lampu kamar terang.' },
+          { word:'kursi', emoji:'🪑', syls:[{base:'ku',dead:'r'},'si'], sentence:'Duduk di kursi.' },
+          { word:'pintu', emoji:'🚪', syls:[{base:'pi',dead:'n'},'tu'], sentence:'Tutup pintu kamar.' },
+          { word:'panda', emoji:'🐼', syls:[{base:'pa',dead:'n'},'da'], sentence:'Panda suka bambu.' },
+          { word:'bambu', emoji:'🎋', syls:[{base:'ba',dead:'m'},'bu'], sentence:'Pohon bambu hijau.' },
+          { word:'domba', emoji:'🐑', syls:[{base:'do',dead:'m'},'ba'], sentence:'Bulu domba lembut.' },
+          { word:'kunci', emoji:'🔑', syls:[{base:'ku',dead:'n'},'ci'], sentence:'Kunci pintu rumah.' },
+          { word:'pensil', emoji:'✏️', syls:[{base:'pe',dead:'n'},{base:'si',dead:'l'}], sentence:'Tulis pakai pensil.' },
+          { word:'sendok', emoji:'🥄', syls:[{base:'se',dead:'n'},{base:'do',dead:'k'}], sentence:'Makan pakai sendok.' },
+          { word:'bantal', emoji:'🛋️', syls:[{base:'ba',dead:'n'},{base:'ta',dead:'l'}], sentence:'Bantal tidur empuk.' },
+          { word:'kertas', emoji:'📄', syls:[{base:'ke',dead:'r'},{base:'ta',dead:'s'}], sentence:'Gambar di kertas.' },
+          { word:'kompor', emoji:'🔥', syls:[{base:'ko',dead:'m'},{base:'po',dead:'r'}], sentence:'Ibu masak di kompor.' },
+          { word:'bendera', emoji:'🇮🇩', syls:[{base:'be',dead:'n'},'de','ra'], sentence:'Bendera merah putih.' },
+          { word:'wortel', emoji:'🥕', syls:[{base:'wo',dead:'r'},{base:'te',dead:'l'}], sentence:'Kelinci makan wortel.' },
+          { word:'garpu', emoji:'🍴', syls:[{base:'ga',dead:'r'},'pu'], sentence:'Garpu di samping piring.' },
+          { word:'jambu', emoji:'🍐', syls:[{base:'ja',dead:'m'},'bu'], sentence:'Buah jambu manis.' },
+          { word:'mandi', emoji:'🛁', syls:[{base:'ma',dead:'n'},'di'], sentence:'Mandi pagi segar.' },
+          { word:'tenda', emoji:'⛺', syls:[{base:'te',dead:'n'},'da'], sentence:'Kemah pakai tenda.' },
+          { word:'panci', emoji:'🍲', syls:[{base:'pa',dead:'n'},'ci'], sentence:'Masak sup di panci.' },
+          { word:'cincin', emoji:'💍', syls:[{base:'ci',dead:'n'},{base:'ci',dead:'n'}], sentence:'Cincin ibu berkilau.' },
+          { word:'dokter', emoji:'🩺', syls:[{base:'do',dead:'k'},{base:'te',dead:'r'}], sentence:'Dokter periksa pasien.' },
+          { word:'kantor', emoji:'🏢', syls:[{base:'ka',dead:'n'},{base:'to',dead:'r'}], sentence:'Ayah kerja di kantor.' },
+          { word:'masjid', emoji:'🕌', syls:[{base:'ma',dead:'s'},{base:'ji',dead:'d'}], sentence:'Pergi ke masjid.' },
+          { word:'dompet', emoji:'👛', syls:[{base:'do',dead:'m'},{base:'pe',dead:'t'}], sentence:'Uang di dompet.' },
+          { word:'rompi', emoji:'🦺', syls:[{base:'ro',dead:'m'},'pi'], sentence:'Pakai rompi aman.' },
+          { word:'permen', emoji:'🍬', syls:[{base:'pe',dead:'r'},{base:'me',dead:'n'}], sentence:'Permen rasa buah.' },
+          { word:'sandal', emoji:'🩴', syls:[{base:'sa',dead:'n'},{base:'da',dead:'l'}], sentence:'Pakai sandal di rumah.' },
+          { word:'handuk', emoji:'🧣', syls:[{base:'ha',dead:'n'},{base:'du',dead:'k'}], sentence:'Handuk kering lembut.' },
+          { word:'kelinci', emoji:'🐰', syls:['ke',{base:'li',dead:'n'},'ci'], sentence:'Kelinci lompat tinggi.' },
+          { word:'jendela', emoji:'🪟', syls:[{base:'je',dead:'n'},'de','la'], sentence:'Buka jendela pagi.' }
         ]
       },
       {
-        id: 'lvl5', short: 'Tahap 5', title: 'Bunyi ng & ny', badge: 'Huruf Rangkap', color: '#7c3aed', icon: '🌟',
-        desc: 'Menguasai bunyi khusus Bahasa Indonesia: ng di akhir/tengah serta ny agar siap membaca buku cerita!',
+        id: 'lvl5', short: 'Tahap 5', title: 'Bunyi ng & ny', badge: '30 Kata • Rangkap', color: '#7c3aed', icon: '🌟',
+        desc: '30 kata dengan bunyi sengau ng & ny agar anak siap membaca buku cerita!',
         words: [
-          { word: 'burung', emoji: '🐦', syls: ['bu', { base:'ru', dead:'ng' }], sentence: 'Burung terbang bebas.' },
-          { word: 'kucing', emoji: '🐱', syls: ['ku', { base:'ci', dead:'ng' }], sentence: 'Kucing lucu sekali.' },
-          { word: 'pisang', emoji: '🍌', syls: ['pi', { base:'sa', dead:'ng' }], sentence: 'Pisang kuning manis.' },
-          { word: 'jagung', emoji: '🌽', syls: ['ja', { base:'gu', dead:'ng' }], sentence: 'Jagung bakar enak.' },
-          { word: 'payung', emoji: '☂️', syls: ['pa', { base:'yu', dead:'ng' }], sentence: 'Payung saat hujan.' },
-          { word: 'kacang', emoji: '🥜', syls: ['ka', { base:'ca', dead:'ng' }], sentence: 'Kacang goreng gurih.' },
-          { word: 'bintang', emoji: '⭐', syls: [{ base:'bi', dead:'n' }, { base:'ta', dead:'ng' }], sentence: 'Bintang di langit.' },
-          { word: 'semangka', emoji: '🍉', syls: ['se', { base:'ma', dead:'ng' }, 'ka'], sentence: 'Semangka merah segar.' },
-          { word: 'bunga', emoji: '🌸', syls: ['bu', { base:'', dead:'ng', tail:'a' }], sentence: 'Bunga mawar harum.' },
-          { word: 'pelangi', emoji: '🌈', syls: ['pe', 'la', { base:'', dead:'ng', tail:'i' }], sentence: 'Pelangi indah sekali.' },
-          { word: 'penyu', emoji: '🐢', syls: ['pe', { base:'', dead:'ny', tail:'u' }], sentence: 'Penyu berenang di laut.' },
-          { word: 'nyamuk', emoji: '🦟', syls: [{ base:'', dead:'ny', tail:'a' }, { base:'mu', dead:'k' }], sentence: 'Nyamuk suka terbang.' }
+          { word:'burung', emoji:'🐦', syls:['bu',{base:'ru',dead:'ng'}], sentence:'Burung terbang bebas.' },
+          { word:'kucing', emoji:'🐱', syls:['ku',{base:'ci',dead:'ng'}], sentence:'Kucing lucu sekali.' },
+          { word:'pisang', emoji:'🍌', syls:['pi',{base:'sa',dead:'ng'}], sentence:'Pisang kuning manis.' },
+          { word:'jagung', emoji:'🌽', syls:['ja',{base:'gu',dead:'ng'}], sentence:'Jagung bakar enak.' },
+          { word:'payung', emoji:'☂️', syls:['pa',{base:'yu',dead:'ng'}], sentence:'Payung saat hujan.' },
+          { word:'kacang', emoji:'🥜', syls:['ka',{base:'ca',dead:'ng'}], sentence:'Kacang goreng gurih.' },
+          { word:'bintang', emoji:'⭐', syls:[{base:'bi',dead:'n'},{base:'ta',dead:'ng'}], sentence:'Bintang di langit.' },
+          { word:'semangka', emoji:'🍉', syls:['se',{base:'ma',dead:'ng'},'ka'], sentence:'Semangka merah segar.' },
+          { word:'bunga', emoji:'🌸', syls:['bu',{base:'',dead:'ng',tail:'a'}], sentence:'Bunga mawar harum.' },
+          { word:'pelangi', emoji:'🌈', syls:['pe','la',{base:'',dead:'ng',tail:'i'}], sentence:'Pelangi indah sekali.' },
+          { word:'penyu', emoji:'🐢', syls:['pe',{base:'',dead:'ny',tail:'u'}], sentence:'Penyu berenang di laut.' },
+          { word:'nyamuk', emoji:'🦟', syls:[{base:'',dead:'ny',tail:'a'},{base:'mu',dead:'k'}], sentence:'Nyamuk suka terbang.' },
+          { word:'terung', emoji:'🍆', syls:['te',{base:'ru',dead:'ng'}], sentence:'Sayur terung ungu.' },
+          { word:'gunung', emoji:'⛰️', syls:['gu',{base:'nu',dead:'ng'}], sentence:'Gunung sangat tinggi.' },
+          { word:'piring', emoji:'🍽️', syls:['pi',{base:'ri',dead:'ng'}], sentence:'Piring makan bersih.' },
+          { word:'kalung', emoji:'📿', syls:['ka',{base:'lu',dead:'ng'}], sentence:'Kalung mutiara indah.' },
+          { word:'patung', emoji:'🗿', syls:['pa',{base:'tu',dead:'ng'}], sentence:'Patung di museum.' },
+          { word:'gedung', emoji:'🏙️', syls:['ge',{base:'du',dead:'ng'}], sentence:'Gedung bertingkat tinggi.' },
+          { word:'udang', emoji:'🦐', syls:['u',{base:'da',dead:'ng'}], sentence:'Udang goreng renyah.' },
+          { word:'kerang', emoji:'🐚', syls:['ke',{base:'ra',dead:'ng'}], sentence:'Kerang di tepi laut.' },
+          { word:'warung', emoji:'🏪', syls:['wa',{base:'ru',dead:'ng'}], sentence:'Beli jajan di warung.' },
+          { word:'sarung', emoji:'🧣', syls:['sa',{base:'ru',dead:'ng'}], sentence:'Kakek pakai sarung.' },
+          { word:'singa', emoji:'🦁', syls:['si',{base:'',dead:'ng',tail:'a'}], sentence:'Singa raja hutan.' },
+          { word:'tangan', emoji:'✋', syls:['ta',{base:'',dead:'ng',tail:'a'},{base:'',dead:'n'}], sentence:'Cuci tangan bersih.' },
+          { word:'langit', emoji:'🌤️', syls:['la',{base:'',dead:'ng',tail:'i'},{base:'',dead:'t'}], sentence:'Langit biru cerah.' },
+          { word:'mangga', emoji:'🥭', syls:[{base:'ma',dead:'ng'},'ga'], sentence:'Mangga matang manis.' },
+          { word:'tangga', emoji:'🪜', syls:[{base:'ta',dead:'ng'},'ga'], sentence:'Naik tangga hati-hati.' },
+          { word:'kambing', emoji:'🐐', syls:[{base:'ka',dead:'m'},{base:'bi',dead:'ng'}], sentence:'Kambing makan daun.' },
+          { word:'kentang', emoji:'🥔', syls:[{base:'ke',dead:'n'},{base:'ta',dead:'ng'}], sentence:'Kentang goreng enak.' },
+          { word:'menyanyi', emoji:'🎤', syls:['me',{base:'',dead:'ny',tail:'a'},{base:'',dead:'ny',tail:'i'}], sentence:'Adik suka menyanyi.' }
         ]
       }
     ];
+    // Perbaiki suku kata tangan & langit agar 2 suku kata baku KBBI: ta-ngan & la-ngit
+    LEVELS[4].words[23].syls = ['ta', { base: '', dead: 'ng', tail: 'an' }];
+    LEVELS[4].words[24].syls = ['la', { base: '', dead: 'ng', tail: 'it' }];
 
-    const STORIES = [
+    // =========================================================================
+    // 2. 30 BACAAN KALIMAT PENDEK (3 TINGKAT × 10 KALIMAT = 30 BACAAN)
+    // =========================================================================
+    const KALIMAT_TIERS = [
       [
-        { emoji: '⚽', words: [['bu','di'],['ba','wa'],['bo','la'],['bi','ru']] },
-        { emoji: '🍞', words: [['i','bu'],['be','li'],['ro','ti'],['gu','la']] },
-        { emoji: '👟', words: [['se','pa','tu'],['ba','ru'],['ra','pi']] },
-        { emoji: '🥥', words: [['pe','ta','ni'],['ba','wa'],['ke','la','pa']] },
-        { emoji: '🚲', words: [['ra','ni'],['su','ka'],['se','pe','da']] }
+        { emoji:'⚽', words:[['bu','di'],['ba','wa'],['bo','la'],['bi','ru']] },
+        { emoji:'🍞', words:[['i','bu'],['be','li'],['ro','ti'],['gu','la']] },
+        { emoji:'👟', words:[['se','pa','tu'],['ba','ru'],['ra','pi']] },
+        { emoji:'🥥', words:[['pe','ta','ni'],['ba','wa'],['ke','la','pa']] },
+        { emoji:'🚲', words:[['ra','ni'],['su','ka'],['se','pe','da']] },
+        { emoji:'🥛', words:[['a','dik'],['su','ka'],['su','su'],['ma','du']] },
+        { emoji:'🧸', words:[['bo','ne','ka'],['ni','na'],['lu','cu']] },
+        { emoji:'🚂', words:[['ke','re','ta'],['la','ju'],['ke','ko','ta']] },
+        { emoji:'🧀', words:[['ro','ti'],['ke','ju'],['ra','sa'],['gu','rih']] },
+        { emoji:'🌼', words:[['me','la','ti'],['pu','tih'],['di','me','ja']] }
       ],
       [
-        { emoji: '🎈', words: [['a','dik'],['be','li'],['ba','lon'],['me','rah']] },
-        { emoji: '🚗', words: [['mo','bil'],['a','yah'],['war','na'],['bi','ru']] },
-        { emoji: '🐘', words: [['ga','jah'],['ma','kan'],['a','pel'],['ma','nis']] },
-        { emoji: '💡', words: [['lam','pu'],['ka','mar'],['sa','ngat'],['te','rang']] },
-        { emoji: '✏️', words: [['a','ku'],['tu','lis'],['pa','kai'],['pen','sil']] }
+        { emoji:'🎈', words:[['a','dik'],['be','li'],['ba','lon'],['me','rah']] },
+        { emoji:'🚗', words:[['mo','bil'],['a','yah'],['war','na'],['bi','ru']] },
+        { emoji:'🐘', words:[['ga','jah'],['ma','kan'],['a','pel'],['ma','nis']] },
+        { emoji:'💡', words:[['lam','pu'],['ka','mar'],['te','rang'],['se','ka','li']] },
+        { emoji:'✏️', words:[['a','ku'],['tu','lis'],['pa','kai'],['pen','sil']] },
+        { emoji:'🥚', words:[['i','bu'],['ma','sak'],['te','lur'],['di'],['da','pur']] },
+        { emoji:'🚀', words:[['ro','ket'],['ter','bang'],['ke'],['bu','lan']] },
+        { emoji:'🥕', words:[['ke','lin','ci'],['ma','kan'],['wor','tel'],['se','gar']] },
+        { emoji:'🧼', words:[['cu','ci'],['ta','ngan'],['pa','kai'],['sa','bun']] },
+        { emoji:'⛺', words:[['ka','kak'],['ti','dur'],['di'],['ten','da']] }
       ],
       [
-        { emoji: '🐱', words: [['ku','cing'],['ti','dur'],['di'],['ka','sur']] },
-        { emoji: '🐦', words: [['bu','rung'],['ter','bang'],['ke'],['a','wan']] },
-        { emoji: '🐼', words: [['pan','da'],['ma','kan'],['bam','bu'],['hi','jau']] },
-        { emoji: '🌈', words: [['pe','la','ngi'],['in','dah'],['di'],['la','ngit']] },
-        { emoji: '🍉', words: [['i','bu'],['po','tong'],['se','mang','ka'],['se','gar']] }
+        { emoji:'🐱', words:[['ku','cing'],['ti','dur'],['di'],['ka','sur']] },
+        { emoji:'🐦', words:[['bu','rung'],['ter','bang'],['ke'],['a','wan']] },
+        { emoji:'🐼', words:[['pan','da'],['ma','kan'],['bam','bu'],['hi','jau']] },
+        { emoji:'🌈', words:[['pe','la','ngi'],['in','dah'],['di'],['la','ngit']] },
+        { emoji:'🍉', words:[['i','bu'],['po','tong'],['se','mang','ka'],['se','gar']] },
+        { emoji:'🍌', words:[['mo','nyet'],['su','ka'],['pi','sang'],['ku','ning']] },
+        { emoji:'☂️', words:[['pa','kai'],['pa','yung'],['sa','at'],['hu','jan']] },
+        { emoji:'🐢', words:[['pe','nyu'],['be','re','nang'],['di'],['la','ut']] },
+        { emoji:'🐐', words:[['kam','bing'],['ma','kan'],['da','un'],['hi','jau']] },
+        { emoji:'🎤', words:[['a','dik'],['su','ka'],['me','nya','nyi'],['la','gu']] }
       ]
+    ];
+
+    // =========================================================================
+    // 3. TAHAPAN MEMBACA CERITA (4 TAHAP BERJENJANG × 2 BUKU CERITA)
+    // =========================================================================
+    const STORY_STAGES = [
+      {
+        id: 'cs1', short: 'Cerita 1', title: 'Cerita 2 Suku Kata', badge: 'Pemula', color: '#e11d48', icon: '🐣',
+        desc: 'Cerita super singkat memakai kata 2 suku kata terbuka.',
+        books: [
+          {
+            id: 'b1a', title: 'Bola Baru Budi', cover: '⚽',
+            pages: [
+              { emoji:'⚽', wrong:['🍞','🧢'], words:[['bu','di'],['ba','wa'],['bo','la'],['ba','ru']] },
+              { emoji:'👕', wrong:['🚗','🐟'], words:[['bu','di'],['pa','kai'],['ba','ju'],['bi','ru']] },
+              { emoji:'🦶', wrong:['🛏️','🎈'], words:[['ka','ki'],['bu','di'],['la','ri'],['la','ju']] },
+              { emoji:'🥛', wrong:['🔨','🪨'], words:[['la','lu'],['bu','di'],['mi','num'],['su','su']] }
+            ],
+            quiz: { q: 'Apa warna baju yang dipakai Budi?', answer: '👕 Baju biru', opts: ['👕 Baju biru', '🧢 Topi merah', '🍞 Roti gula'] }
+          },
+          {
+            id: 'b1b', title: 'Roti Madu Ibu', cover: '🍞',
+            pages: [
+              { emoji:'🍞', wrong:['⚽','🐴'], words:[['i','bu'],['be','li'],['ro','ti'],['ba','ru']] },
+              { emoji:'🍯', wrong:['🪑','🎲'], words:[['i','bu'],['be','ri'],['ma','du'],['gu','la']] },
+              { emoji:'🧀', wrong:['👟','🎈'], words:[['a','da'],['ju','ga'],['ke','ju'],['sa','tu']] },
+              { emoji:'🪑', wrong:['🚲','⛵'], words:[['ro','ti'],['i','tu'],['di'],['me','ja']] }
+            ],
+            quiz: { q: 'Di mana ibu meletakkan roti itu?', answer: '🪑 Di meja', opts: ['🪑 Di meja', '🛏️ Di kasur', '🚗 Di mobil'] }
+          }
+        ]
+      },
+      {
+        id: 'cs2', short: 'Cerita 2', title: 'Cerita 3 Suku Kata', badge: 'Mulai Lancar', color: '#0369a1', icon: '🚲',
+        desc: 'Cerita pendek yang mulai memadukan 2 dan 3 suku kata terbuka.',
+        books: [
+          {
+            id: 'b2a', title: 'Sepeda Baru Rani', cover: '🚲',
+            pages: [
+              { emoji:'🚲', wrong:['⛵','🚂'], words:[['ra','ni'],['pu','nya'],['se','pe','da'],['ba','ru']] },
+              { emoji:'👟', wrong:['📷','🥭'], words:[['ra','ni'],['pa','kai'],['se','pa','tu'],['bi','ru']] },
+              { emoji:'🥥', wrong:['🎸','🧸'], words:[['di'],['ja','lan'],['a','da'],['ke','la','pa']] },
+              { emoji:'🏆', wrong:['🗄️','👖'], words:[['ra','ni'],['ja','di'],['ju','a','ra'],['la','ju']] }
+            ],
+            quiz: { q: 'Apa yang baru dimiliki oleh Rani?', answer: '🚲 Sepeda baru', opts: ['🚲 Sepeda baru', '⛵ Perahu biru', '📷 Kamera baru'] }
+          },
+          {
+            id: 'b2b', title: 'Perahu di Laut', cover: '⛵',
+            pages: [
+              { emoji:'⛵', wrong:['🚂','🚗'], words:[['a','da'],['pe','ra','hu'],['di'],['la','ut']] },
+              { emoji:'🐙', wrong:['🐮','🐴'], words:[['gu','ri','ta'],['lu','cu'],['di'],['ba','wah']] },
+              { emoji:'📷', wrong:['🎹','👔'], words:[['a','yah'],['ba','wa'],['ka','me','ra'],['ba','ru']] },
+              { emoji:'🥭', wrong:['🔨','🎲'], words:[['ka','mi'],['ma','kan'],['pe','pa','ya'],['ma','nis']] }
+            ],
+            quiz: { q: 'Hewan apa yang terlihat di bawah laut?', answer: '🐙 Gurita lucu', opts: ['🐙 Gurita lucu', '🐴 Kuda cepat', '🐄 Sapi gemuk'] }
+          }
+        ]
+      },
+      {
+        id: 'cs3', short: 'Cerita 3', title: 'Cerita Huruf Mati', badge: 'Lancar', color: '#047857', icon: '🎈',
+        desc: 'Cerita seru dengan kata berhuruf mati akhir dan tengah.',
+        books: [
+          {
+            id: 'b3a', title: 'Balon Merah Adik', cover: '🎈',
+            pages: [
+              { emoji:'🎈', wrong:['🚗','🍎'], words:[['a','dik'],['be','li'],['ba','lon'],['me','rah']] },
+              { emoji:'☁️', wrong:['🛏️','🥄'], words:[['ba','lon'],['ter','bang'],['ke'],['a','wan']] },
+              { emoji:'🌳', wrong:['🏠','🚪'], words:[['ba','lon'],['ke','na'],['po','hon'],['be','sar']] },
+              { emoji:'🍩', wrong:['🧼','✏️'], words:[['i','bu'],['be','ri'],['do','nat'],['ma','nis']] }
+            ],
+            quiz: { q: 'Ke mana balon merah adik terbang?', answer: '☁️ Ke awan', opts: ['☁️ Ke awan', '🏠 Ke dapur', '🚗 Ke mobil'] }
+          },
+          {
+            id: 'b3b', title: 'Panda Suka Bambu', cover: '🐼',
+            pages: [
+              { emoji:'🐼', wrong:['🦆','🐘'], words:[['pan','da'],['du','duk'],['di'],['ta','man']] },
+              { emoji:'🎋', wrong:['🥕','🍎'], words:[['pan','da'],['ma','kan'],['bam','bu'],['hi','jau']] },
+              { emoji:'🐰', wrong:['🐭','🐔'], words:[['ke','lin','ci'],['ma','kan'],['wor','tel'],['se','gar']] },
+              { emoji:'🌙', wrong:['☀️','🔥'], words:[['ma','lam'],['ti','ba'],['bu','lan'],['te','rang']] }
+            ],
+            quiz: { q: 'Makanan apa yang dimakan oleh panda?', answer: '🎋 Bambu hijau', opts: ['🎋 Bambu hijau', '🥕 Wortel segar', '🍩 Donat manis'] }
+          }
+        ]
+      },
+      {
+        id: 'cs4', short: 'Cerita 4', title: 'Cerita Lengkap ng & ny', badge: 'Mahir', color: '#7c3aed', icon: '🌈',
+        desc: 'Cerita lengkap berjenjang dengan bunyi ng, ny, dan huruf mati.',
+        books: [
+          {
+            id: 'b4a', title: 'Kucing di Bawah Pelangi', cover: '🌈',
+            pages: [
+              { emoji:'🌧️', wrong:['☀️','🌙'], words:[['hu','jan'],['tu','run'],['pa','gi'],['i','ni']] },
+              { emoji:'☂️', wrong:['🎈','🔑'], words:[['ra','ni'],['pa','kai'],['pa','yung'],['ku','ning']] },
+              { emoji:'🌈', wrong:['⭐','⛰️'], words:[['pe','la','ngi'],['mun','cul'],['di'],['la','ngit']] },
+              { emoji:'🐱', wrong:['🐦','🐢'], words:[['ku','cing'],['ke','cil'],['se','nang'],['se','ka','li']] }
+            ],
+            quiz: { q: 'Apa yang muncul di langit setelah hujan?', answer: '🌈 Pelangi', opts: ['🌈 Pelangi', '⭐ Bintang', '🚀 Roket'] }
+          },
+          {
+            id: 'b4b', title: 'Burung dan Semangka', cover: '🍉',
+            pages: [
+              { emoji:'🐦', wrong:['🦁','🐐'], words:[['bu','rung'],['ter','bang'],['di'],['ke','bun']] },
+              { emoji:'🍉', wrong:['🍌','🌽'], words:[['a','da'],['bu','ah'],['se','mang','ka'],['me','rah']] },
+              { emoji:'🌸', wrong:['🪜','🍽️'], words:[['bu','nga'],['ma','war'],['ha','rum'],['se','ka','li']] },
+              { emoji:'🎤', wrong:['🛏️','🚪'], words:[['bu','rung'],['me','nya','nyi'],['de','ngan'],['ri','ang']] }
+            ],
+            quiz: { q: 'Buah apa yang ada di kebun dalam cerita?', answer: '🍉 Semangka merah', opts: ['🍉 Semangka merah', '🍌 Pisang kuning', '🌽 Jagung bakar'] }
+          }
+        ]
+      }
     ];
 
     const LAB_CONS = ['','b','c','d','f','g','h','j','k','l','m','n','p','r','s','t','w','y','ng','ny'];
     const LAB_VOWS = ['a','i','u','e','o'];
     const LAB_CODAS = ['','n','r','l','s','t','k','m','p','h','ng'];
+    const WP_NAMES = { taman: 'Taman', angkasa: 'Angkasa', pantai: 'Pantai', hutan: 'Hutan' };
+    const WP_ORDER = ['taman', 'angkasa', 'pantai', 'hutan'];
 
+    // =========================================================================
+    // 4. STATE & STORAGE
+    // =========================================================================
     const S = {
-      tab: 'belajar', lvl: 0, word: 0, mode: 'baca',
-      slow: true, sound: true, color: true, upper: false, hidePic: false, tempPic: false,
-      stars: 0, mastered: {}, storyTier: 0,
-      labC: 'b', labV: 'a', labD: '', customSyls: [],
+      tab: 'belajar',
+      lvl: 0, word: 0, mode: 'baca',
+      slow: true, sound: true, color: true, upper: false,
+      hidePic: true,            // DEFAULT TERSEMBUNYI DULU!
+      revealedWords: {},        // { 'lvl1:bola': true } — terbuka setelah benar
+      unlockChoices: [],
+      wallpaper: 'taman',
+      stars: 0, mastered: {},
+      // Rakit
       rakitIdx: 0, rakitTiles: [], rakitPicked: [], rakitDone: false,
-      quizQ: [], quizI: 0, quizScore: 0, quizLock: false
+      // Kuis
+      quizQ: [], quizI: 0, quizScore: 0, quizLock: false,
+      // Tahapan Cerita
+      storyStage: 0, bookIdx: 0, pageIdx: 0,
+      storyRevealed: {}, storyDone: {}, storyQuizAnswered: false,
+      // 30 Kalimat
+      kalimatTier: 0, kalimatRevealed: {},
+      // Lab
+      labC: 'b', labV: 'a', labD: '', customSyls: []
     };
 
     try {
-      const saved = JSON.parse(localStorage.getItem('bacacepat_v1') || '{}');
+      const saved = JSON.parse(localStorage.getItem('bacacepat_v2') || '{}');
       if (saved.stars) S.stars = saved.stars;
       if (saved.mastered) S.mastered = saved.mastered;
+      if (saved.storyDone) S.storyDone = saved.storyDone;
+      if (saved.wallpaper && WP_NAMES[saved.wallpaper]) S.wallpaper = saved.wallpaper;
     } catch (e) {}
 
     function save() {
-      try { localStorage.setItem('bacacepat_v1', JSON.stringify({ stars: S.stars, mastered: S.mastered })); } catch (e) {}
+      try {
+        localStorage.setItem('bacacepat_v2', JSON.stringify({
+          stars: S.stars, mastered: S.mastered, storyDone: S.storyDone, wallpaper: S.wallpaper
+        }));
+      } catch (e) {}
     }
 
-    // Audio Engine
+    // =========================================================================
+    // 5. AUDIO & EFFECTS
+    // =========================================================================
     let actx = null, idVoice = null, timers = [];
     function loadVoices() {
       if (!('speechSynthesis' in window)) return;
@@ -613,7 +1065,7 @@
       g.gain.exponentialRampToValueAtTime(0.001, t + dur);
       o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur + 0.02);
     }
-    function chimeOk() { beep(523, 0.11, 0); beep(659, 0.11, 0.09); beep(784, 0.2, 0.18); }
+    function chimeOk() { beep(523, 0.11, 0); beep(659, 0.11, 0.09); beep(784, 0.22, 0.18); }
     function chimeErr() { beep(250, 0.14, 0); beep(210, 0.18, 0.11); }
     function speak(text, rate) {
       if (!S.sound || !('speechSynthesis' in window)) return;
@@ -629,6 +1081,18 @@
     }
     function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 
+    function spawnConfetti(layerId = 'confetti-main') {
+      const layer = $(layerId);
+      if (!layer) return;
+      const cols = ['#e11d48', '#0284c7', '#059669', '#f59e0b', '#7c3aed'];
+      for (let i = 0; i < 18; i++) {
+        const d = document.createElement('span');
+        d.style.cssText = `position:absolute;left:${15 + Math.random()*70}%;top:${8 + Math.random()*18}%;width:${7 + Math.random()*6}px;height:${7 + Math.random()*6}px;border-radius:99px;background:${cols[i%cols.length]};animation:confettiFall ${0.7 + Math.random()*0.45}s ease-out forwards;`;
+        layer.appendChild(d);
+        setTimeout(() => d.remove(), 1250);
+      }
+    }
+
     // Helpers
     const $ = id => document.getElementById(id);
     const fmt = s => S.upper ? s.toUpperCase() : s.toLowerCase();
@@ -641,15 +1105,34 @@
     const doneCount = l => l.words.filter(w => S.mastered[`${l.id}:${w.word}`]).length;
     function addStars(n) { S.stars += n; save(); $('total-stars').textContent = S.stars; }
 
-    // Controls
+    // =========================================================================
+    // 6. WALLPAPER & GLOBAL CONTROLS
+    // =========================================================================
+    function setWallpaper(wp) {
+      S.wallpaper = wp;
+      document.body.className = 'wp-' + wp;
+      $('wp-label').textContent = WP_NAMES[wp];
+      WP_ORDER.forEach(w => {
+        const b = $('wp-btn-' + w);
+        if (b) b.classList.toggle('active', w === wp);
+      });
+      save();
+      beep(620);
+    }
+    function cycleWallpaper() {
+      const next = WP_ORDER[(WP_ORDER.indexOf(S.wallpaper) + 1) % WP_ORDER.length];
+      setWallpaper(next);
+    }
+
     function setTab(t) {
       S.tab = t;
-      ['belajar','lab','kalimat'].forEach(x => {
+      ['belajar','cerita','kalimat','lab'].forEach(x => {
         $('view-' + x).classList.toggle('hidden', x !== t);
         $('tab-' + x).classList.toggle('active', x === t);
       });
+      if (t === 'cerita') renderStoryStages();
+      if (t === 'kalimat') renderKalimat();
       if (t === 'lab') renderLab();
-      if (t === 'kalimat') renderStories();
     }
     function toggleSpeed() {
       S.slow = !S.slow;
@@ -666,17 +1149,32 @@
     function toggleParentPanel() { $('parent-panel').classList.toggle('hidden'); }
     function toggleColor() { S.color = !S.color; $('opt-color').textContent = S.color ? '🎨 Warna Suku Kata: Aktif' : '🎨 Warna Suku Kata: Polos'; refreshAll(); }
     function toggleCase() { S.upper = !S.upper; $('opt-case').textContent = S.upper ? '🔤 Huruf: BESAR (BO-LA)' : '🔤 Huruf: kecil (bo-la)'; refreshAll(); }
-    function toggleHidePic() { S.hidePic = !S.hidePic; S.tempPic = false; $('opt-pic').textContent = S.hidePic ? '🫣 Gambar: Sembunyi' : '🖼️ Gambar: Tampil'; renderBaca(); }
-    function resetProgress() { S.stars = 0; S.mastered = {}; save(); $('total-stars').textContent = 0; renderLevels(); renderBaca(); }
+    function toggleHidePic() {
+      S.hidePic = !S.hidePic;
+      $('opt-pic').textContent = S.hidePic ? '🎁 Gambar: Sembunyi s.d. Benar' : '🖼️ Gambar: Selalu Tampil';
+      renderBaca();
+      if (S.tab === 'cerita') renderStoryPage();
+      if (S.tab === 'kalimat') renderKalimat();
+    }
+    function resetProgress() {
+      S.stars = 0; S.mastered = {}; S.revealedWords = {}; S.storyRevealed = {}; S.storyDone = {}; S.kalimatRevealed = {};
+      save(); $('total-stars').textContent = 0;
+      renderLevels(); renderBaca();
+      if (S.tab === 'cerita') renderStoryStages();
+      if (S.tab === 'kalimat') renderKalimat();
+    }
     function refreshAll() {
       if (S.mode === 'baca') renderBaca();
       else if (S.mode === 'rakit') renderRakit();
       else if (S.mode === 'kuis') renderQuiz();
+      if (S.tab === 'cerita') renderStoryPage();
+      if (S.tab === 'kalimat') renderKalimat();
       if (S.tab === 'lab') renderLab();
-      if (S.tab === 'kalimat') renderStories();
     }
 
-    // Level & Mode
+    // =========================================================================
+    // 7. BELAJAR KATA (5 TAHAP × 30 KATA + GAMBAR TERSEMBUNYI SAMPAI BENAR)
+    // =========================================================================
     function renderLevels() {
       $('level-grid').innerHTML = LEVELS.map((l, i) => {
         const d = doneCount(l), pct = Math.round((d / l.words.length) * 100);
@@ -697,9 +1195,9 @@
       }).join('');
     }
     function selectLevel(i) {
-      S.lvl = i; S.word = 0; S.tempPic = false;
+      S.lvl = i; S.word = 0;
       renderLevels(); renderStageHead();
-      if (S.mode === 'baca') renderBaca();
+      if (S.mode === 'baca') prepareBacaWord();
       else if (S.mode === 'rakit') initRakit();
       else startQuiz();
       beep(523 + i * 40);
@@ -718,34 +1216,48 @@
         $('panel-' + x).classList.toggle('hidden', x !== m);
         $('mode-' + x).classList.toggle('active', x === m);
       });
-      if (m === 'baca') renderBaca();
+      if (m === 'baca') prepareBacaWord();
       else if (m === 'rakit') initRakit();
       else startQuiz();
     }
 
-    // MODE BACA
+    function prepareBacaWord() {
+      const l = LEVELS[S.lvl], w = l.words[S.word];
+      const others = shuffle(l.words.filter(x => x.word !== w.word && x.emoji !== w.emoji)).slice(0, 2);
+      S.unlockChoices = shuffle([w, ...others]);
+      renderBaca();
+    }
+
     function renderBaca() {
-      const l = LEVELS[S.lvl], w = l.words[S.word], key = `${l.id}:${w.word}`, done = !!S.mastered[key];
-      $('progress-text').textContent = `Kata ${S.word + 1} dari ${l.words.length}`;
+      const l = LEVELS[S.lvl], w = l.words[S.word], key = `${l.id}:${w.word}`;
+      const isRevealed = !S.hidePic || !!S.revealedWords[key];
+
+      $('progress-text').textContent = `Bacaan ${S.word + 1} dari ${l.words.length}`;
       $('mastered-text').textContent = `${doneCount(l)}/${l.words.length} Dikuasai ⭐`;
       $('progress-fill').style.width = Math.round(((S.word + 1) / l.words.length) * 100) + '%';
 
-      const showPic = !S.hidePic || S.tempPic;
+      // Mystery Picture Box
+      const box = $('picture-box');
+      box.classList.toggle('revealed', isRevealed);
+      $('pic-mystery').classList.toggle('hidden', isRevealed);
       $('word-emoji').textContent = w.emoji;
-      $('word-emoji').classList.toggle('hidden', !showPic);
-      $('pic-hidden').classList.toggle('hidden', showPic);
-      $('mastered-ribbon').classList.toggle('hidden', !done);
+      $('word-emoji').classList.toggle('hidden', !isRevealed);
+      $('mastered-ribbon').classList.toggle('hidden', !isRevealed);
 
       const hasDead = w.syls.some(s => typeof s === 'object' && s.dead);
-      $('word-hint').textContent = hasDead
-        ? `${w.syls.length} Suku Kata • Kotak kuning adalah huruf mati / bunyi khusus`
-        : `${w.syls.length} Suku Kata • Ketuk setiap kotak warna untuk mendengarnya`;
+      $('word-hint').textContent = isRevealed
+        ? `🎉 Yeay! Ini gambar "${fmt(w.word)}"! Ketuk gambar atau lanjut ke bacaan berikutnya.`
+        : (hasDead
+            ? `${w.syls.length} Suku Kata • Kotak kuning adalah huruf mati. Baca dulu agar gambarnya muncul!`
+            : `${w.syls.length} Suku Kata • Baca suku katanya dulu, baru gambarnya akan muncul!`);
 
+      // Syllable tiles
       $('syl-row').innerHTML = w.syls.map((s, i) => `
         <button id="syl-${i}" type="button" class="syl-tile ${sylCls(i)}" onclick="tapSyl(${i})">${sylHtml(s)}</button>
         ${i < w.syls.length - 1 ? '<span class="syl-dot">·</span>' : ''}
       `).join('');
 
+      // Dead-letter breakdown
       const deadSyls = w.syls.filter(s => typeof s === 'object' && s.dead);
       $('dead-helper').classList.toggle('hidden', !deadSyls.length);
       if (deadSyls.length) {
@@ -758,18 +1270,85 @@
         }).join('');
       }
 
-      $('combined-word').textContent = fmt(w.word);
-      $('word-sentence').textContent = w.sentence;
-      const mb = $('btn-master');
-      mb.textContent = done ? '✅ Sudah Bisa!' : '⭐ Aku Bisa!';
-      mb.classList.toggle('btn-mastered', done);
+      // Unlock mini-choice box (shown while hidden!)
+      $('unlock-box').classList.toggle('hidden', isRevealed);
+      $('unlock-fb').classList.add('hidden');
+      if (!isRevealed) {
+        $('unlock-choices').innerHTML = S.unlockChoices.map((opt, idx) => `
+          <button id="uopt-${idx}" type="button" class="unlock-opt" onclick="tryUnlockPicture(${idx})" aria-label="Pilihan gambar ${idx + 1}">
+            ${opt.emoji}
+          </button>
+        `).join('');
+      }
 
+      // Sentence box appears after revealing!
+      $('sentence-box').classList.toggle('hidden', !isRevealed);
+      $('word-sentence').textContent = w.sentence;
+
+      const mb = $('btn-master');
+      mb.textContent = isRevealed ? '🔄 Sembunyikan Lagi' : '✅ Benar! Buka Gambar';
+      mb.className = isRevealed ? 'btn-soft' : 'btn-green';
+
+      // Quick Jump Dots
       $('word-dots').innerHTML = l.words.map((x, idx) => {
         const bg = idx === S.word ? l.color : (S.mastered[`${l.id}:${x.word}`] ? '#059669' : '#cbd5e1');
-        return `<button type="button" class="dot ${idx === S.word ? 'active' : ''}" style="background:${bg};" onclick="jumpWord(${idx})" title="${x.word}"></button>`;
+        return `<button type="button" class="dot ${idx === S.word ? 'active' : ''}" style="background:${bg};" onclick="jumpWord(${idx})" title="Bacaan ${idx + 1}"></button>`;
       }).join('');
     }
-    function revealPicture() { if (S.hidePic && !S.tempPic) { S.tempPic = true; renderBaca(); } speakCurrentWord(); }
+
+    function tryUnlockPicture(idx) {
+      const l = LEVELS[S.lvl], w = l.words[S.word], chosen = S.unlockChoices[idx];
+      const fb = $('unlock-fb');
+      fb.classList.remove('hidden', 'fb-ok', 'fb-err');
+      if (chosen.word === w.word) {
+        unlockCurrentWord(true);
+      } else {
+        const btn = $('uopt-' + idx);
+        if (btn) { btn.style.borderColor = '#e11d48'; btn.classList.add('anim-shake'); }
+        fb.classList.add('fb-err');
+        fb.textContent = 'Belum tepat, yuk baca lagi suku katanya pelan-pelan ya 😊';
+        chimeErr();
+      }
+    }
+
+    function unlockCurrentWord(giveBonus = true) {
+      const l = LEVELS[S.lvl], w = l.words[S.word], key = `${l.id}:${w.word}`;
+      S.revealedWords[key] = true;
+      if (!S.mastered[key]) {
+        S.mastered[key] = true;
+        if (giveBonus) addStars(1);
+      }
+      save();
+      chimeOk();
+      spawnConfetti('confetti-main');
+      renderLevels();
+      renderBaca();
+      speak(w.word);
+    }
+
+    function markCorrectAndReveal() {
+      const l = LEVELS[S.lvl], w = l.words[S.word], key = `${l.id}:${w.word}`;
+      const isRevealed = !S.hidePic || !!S.revealedWords[key];
+      if (!isRevealed) {
+        unlockCurrentWord(true);
+      } else if (S.hidePic) {
+        delete S.revealedWords[key];
+        renderBaca();
+        beep(440);
+      }
+    }
+
+    function onPictureBoxClick() {
+      const l = LEVELS[S.lvl], w = l.words[S.word], key = `${l.id}:${w.word}`;
+      if (!S.hidePic || S.revealedWords[key]) {
+        speakCurrentWord();
+      } else {
+        const box = $('picture-box');
+        box.classList.remove('anim-shake'); void box.offsetWidth; box.classList.add('anim-shake');
+        beep(360);
+      }
+    }
+
     function tapSyl(i) {
       const s = LEVELS[S.lvl].words[S.word].syls[i], el = $('syl-' + i);
       if (el) { el.classList.remove('anim-bounce'); void el.offsetWidth; el.classList.add('anim-bounce'); }
@@ -787,17 +1366,13 @@
       timers.push(setTimeout(speakCurrentWord, w.syls.length * gap + 220));
     }
     function speakCurrentSentence() { speak(LEVELS[S.lvl].words[S.word].sentence); }
-    function toggleMastered() {
-      const l = LEVELS[S.lvl], w = l.words[S.word], k = `${l.id}:${w.word}`;
-      if (!S.mastered[k]) { S.mastered[k] = true; addStars(1); chimeOk(); S.tempPic = true; }
-      else { delete S.mastered[k]; save(); beep(440); }
-      renderLevels(); renderBaca();
-    }
-    function prevWord() { clearTimers(); const n = LEVELS[S.lvl].words.length; S.word = (S.word - 1 + n) % n; S.tempPic = false; renderBaca(); beep(480); }
-    function nextWord() { clearTimers(); const n = LEVELS[S.lvl].words.length; S.word = (S.word + 1) % n; S.tempPic = false; renderBaca(); beep(560); }
-    function jumpWord(i) { clearTimers(); S.word = i; S.tempPic = false; renderBaca(); beep(520); }
+    function prevWord() { clearTimers(); const n = LEVELS[S.lvl].words.length; S.word = (S.word - 1 + n) % n; prepareBacaWord(); beep(480); }
+    function nextWord() { clearTimers(); const n = LEVELS[S.lvl].words.length; S.word = (S.word + 1) % n; prepareBacaWord(); beep(560); }
+    function jumpWord(i) { clearTimers(); S.word = i; prepareBacaWord(); beep(520); }
 
-    // MODE RAKIT
+    // =========================================================================
+    // 8. MODE RAKIT (GAMBAR TERSEMBUNYI SAMPAI SUSUNAN BENAR!)
+    // =========================================================================
     function initRakit() { S.rakitIdx = S.word % LEVELS[S.lvl].words.length; setupRakit(); }
     function setupRakit() {
       const l = LEVELS[S.lvl], w = l.words[S.rakitIdx];
@@ -815,10 +1390,17 @@
     }
     function renderRakit() {
       const l = LEVELS[S.lvl], w = l.words[S.rakitIdx];
+      const showPic = !S.hidePic || S.rakitDone;
+      $('rakit-pic-box').classList.toggle('revealed', showPic);
+      $('rakit-mystery').classList.toggle('hidden', showPic);
       $('rakit-emoji').textContent = w.emoji;
-      $('rakit-clue').textContent = `Susun ${w.syls.length} suku kata untuk membentuk kata ini.`;
+      $('rakit-emoji').classList.toggle('hidden', !showPic);
+      $('rakit-clue').textContent = S.rakitDone
+        ? `🎉 Hebat! Gambar "${fmt(w.word)}" sudah terbuka!`
+        : `Susun ${w.syls.length} suku kata dengan benar agar gambarnya muncul.`;
       $('progress-text').textContent = `Rakit Kata ${S.rakitIdx + 1} dari ${l.words.length}`;
       $('mastered-text').textContent = `${doneCount(l)}/${l.words.length} Dikuasai ⭐`;
+
       $('rakit-slots').innerHTML = w.syls.map((_, i) => S.rakitPicked[i]
         ? `<button type="button" class="syl-tile ${sylCls(i)}" style="font-size:30px;padding:10px 18px;" onclick="unpickRakit(${i})">${sylHtml(S.rakitPicked[i].syl)}</button>`
         : `<div class="slot-empty">${i + 1}</div>`
@@ -836,10 +1418,13 @@
         const res = S.rakitPicked.map(x => x.text).join(''), fb = $('rakit-fb');
         fb.classList.remove('hidden', 'fb-ok', 'fb-err');
         if (res === w.word) {
-          S.rakitDone = true; S.mastered[`${l.id}:${w.word}`] = true; addStars(2); renderLevels();
-          $('mastered-text').textContent = `${doneCount(l)}/${l.words.length} Dikuasai ⭐`;
-          fb.classList.add('fb-ok'); fb.textContent = `🎉 Benar! Ini kata "${fmt(w.word)}"! +2 Bintang ⭐`;
-          chimeOk(); setTimeout(() => speak(w.word), 400);
+          S.rakitDone = true;
+          S.mastered[`${l.id}:${w.word}`] = true;
+          S.revealedWords[`${l.id}:${w.word}`] = true;
+          addStars(2); renderLevels(); renderRakit();
+          fb.classList.add('fb-ok'); fb.textContent = `🎉 Benar! Gambar "${fmt(w.word)}" terbuka! +2 Bintang ⭐`;
+          chimeOk(); spawnConfetti('confetti-main');
+          setTimeout(() => speak(w.word), 400);
         } else {
           fb.classList.add('fb-err'); fb.textContent = 'Hampir tepat! Coba ketuk suku kata untuk menukar ya 😊';
           chimeErr(); $('rakit-slots').classList.remove('anim-shake'); void $('rakit-slots').offsetWidth; $('rakit-slots').classList.add('anim-shake');
@@ -851,12 +1436,14 @@
     function speakRakit() { speak(LEVELS[S.lvl].words[S.rakitIdx].word); }
     function nextRakit() { S.rakitIdx = (S.rakitIdx + 1) % LEVELS[S.lvl].words.length; setupRakit(); }
 
-    // MODE KUIS
+    // =========================================================================
+    // 9. MODE KUIS CEPAT
+    // =========================================================================
     function startQuiz() {
       const l = LEVELS[S.lvl], picked = shuffle(l.words).slice(0, 5);
       S.quizQ = picked.map((t, i) => ({
         target: t, type: i % 2 === 0 ? 'w2p' : 'p2w',
-        opts: shuffle([t, ...shuffle(l.words.filter(x => x.word !== t.word)).slice(0, 2)])
+        opts: shuffle([t, ...shuffle(l.words.filter(x => x.word !== t.word && x.emoji !== t.emoji)).slice(0, 2)])
       }));
       S.quizI = 0; S.quizScore = 0; S.quizLock = false;
       $('kuis-active').classList.remove('hidden'); $('kuis-result').classList.add('hidden');
@@ -874,8 +1461,8 @@
         $('kuis-stim').innerHTML = q.target.syls.map((s, i) => `<span class="syl-tile ${sylCls(i)}" style="font-size:38px;padding:10px 20px;">${sylHtml(s)}</span>`).join('');
         $('kuis-opts').innerHTML = q.opts.map((o, i) => `<button id="qo-${i}" type="button" class="quiz-opt" onclick="answerQuiz(${i})"><span style="font-size:56px;">${o.emoji}</span></button>`).join('');
       } else {
-        $('kuis-prompt').textContent = 'Lihat gambar & dengarkan, lalu pilih tulisan yang benar!';
-        $('kuis-stim').innerHTML = `<div class="picture-box" style="width:96px;height:96px;cursor:default;"><span style="font-size:48px;">${q.target.emoji}</span></div><button type="button" class="btn-blue" style="padding:10px 14px;font-size:13px;" onclick="speak('${q.target.word}')">🔊 Dengar Suara</button>`;
+        $('kuis-prompt').textContent = 'Dengarkan suaranya & pilih tulisan yang benar!';
+        $('kuis-stim').innerHTML = `<button type="button" class="btn-blue" style="padding:12px 20px;font-size:15px;" onclick="speak('${q.target.word}')">🔊 Dengar Suara Kata</button>`;
         setTimeout(() => speak(q.target.word), 250);
         $('kuis-opts').innerHTML = q.opts.map((o, i) => `
           <button id="qo-${i}" type="button" class="quiz-opt" onclick="answerQuiz(${i})">
@@ -889,7 +1476,8 @@
       fb.classList.remove('hidden', 'fb-ok', 'fb-err');
       if (ok) {
         S.quizScore++; addStars(2); $('qo-' + i).style.borderColor = '#059669'; $('qo-' + i).style.background = '#d1fae5';
-        fb.classList.add('fb-ok'); fb.textContent = `🌟 Tepat sekali! Itu "${fmt(q.target.word)}"!`; chimeOk();
+        fb.classList.add('fb-ok'); fb.textContent = `🌟 Tepat sekali! Itu "${fmt(q.target.word)}" (${q.target.emoji})!`;
+        chimeOk(); spawnConfetti('confetti-main');
       } else {
         $('qo-' + i).style.borderColor = '#e11d48'; $('qo-' + i).style.background = '#ffe4e6';
         const ri = q.opts.findIndex(o => o.word === q.target.word);
@@ -905,12 +1493,240 @@
           $('kuis-trophy').textContent = S.quizScore >= 4 ? '🏆' : (S.quizScore >= 3 ? '🌟' : '💪');
           $('kuis-res-title').textContent = S.quizScore === S.quizQ.length ? 'Sempurna! Jago Membaca!' : 'Hebat! Terus Berlatih!';
           $('kuis-res-desc').textContent = `Kamu menjawab benar ${S.quizScore} dari ${S.quizQ.length} soal di ${LEVELS[S.lvl].title}.`;
-          if (S.quizScore >= 4) chimeOk();
+          if (S.quizScore >= 4) { chimeOk(); spawnConfetti('confetti-main'); }
         } else renderQuiz();
       }, 1450);
     }
 
-    // PAPAN SUKU KATA
+    // =========================================================================
+    // 10. TAHAPAN MEMBACA CERITA (4 TAHAP BERJENJANG + BUKA GAMBAR PER HALAMAN)
+    // =========================================================================
+    function renderStoryStages() {
+      $('story-stage-grid').innerHTML = STORY_STAGES.map((st, idx) => {
+        const doneBooks = st.books.filter(b => S.storyDone[b.id]).length;
+        return `
+          <button type="button" class="lvl-btn ${idx === S.storyStage ? 'active' : ''}" style="${idx === S.storyStage ? `border-color:${st.color}` : ''}" onclick="selectStoryStage(${idx})">
+            <div class="lvl-head">
+              <span style="font-size:20px;">${st.icon}</span>
+              <span class="lvl-tag" style="background:${st.color};">${st.short}</span>
+            </div>
+            <div>
+              <div class="lvl-name">${st.title}</div>
+              <div class="mini-count" style="margin-top:4px;">${doneBooks}/${st.books.length} Cerita Selesai ⭐</div>
+            </div>
+          </button>`;
+      }).join('');
+
+      const st = STORY_STAGES[S.storyStage];
+      $('story-stage-badge').textContent = `${st.icon} ${st.badge}`;
+      $('story-stage-badge').style.background = st.color;
+      $('story-stage-title').textContent = st.title;
+      $('story-stage-desc').textContent = st.desc;
+
+      $('book-grid').innerHTML = st.books.map((b, bi) => `
+        <button type="button" class="book-card ${bi === S.bookIdx ? 'active' : ''}" onclick="selectBook(${bi})">
+          <div>
+            <div style="font-size:15px;font-weight:800;">${b.title}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${b.pages.length} Halaman + 1 Kuis Cerita</div>
+          </div>
+          <span style="font-size:30px;">${S.storyDone[b.id] ? '🏆' : b.cover}</span>
+        </button>`).join('');
+
+      renderStoryPage();
+    }
+
+    function selectStoryStage(idx) {
+      S.storyStage = idx; S.bookIdx = 0; S.pageIdx = 0; S.storyQuizAnswered = false;
+      renderStoryStages(); beep(540);
+    }
+    function selectBook(bi) {
+      S.bookIdx = bi; S.pageIdx = 0; S.storyQuizAnswered = false;
+      renderStoryStages(); beep(600);
+    }
+
+    function renderStoryPage() {
+      const book = STORY_STAGES[S.storyStage].books[S.bookIdx];
+      const isQuizStep = S.pageIdx >= book.pages.length;
+      $('book-title-active').textContent = `📖 ${book.title}`;
+      $('book-page-num').textContent = isQuizStep
+        ? 'Kuis Cerita 🏆'
+        : `Halaman ${S.pageIdx + 1} / ${book.pages.length}`;
+
+      $('story-pic-box').classList.toggle('hidden', isQuizStep);
+      $('story-page-words').classList.toggle('hidden', isQuizStep);
+      $('story-unlock-wrap').classList.toggle('hidden', isQuizStep);
+      $('btn-story-reveal').classList.toggle('hidden', isQuizStep);
+      $('story-quiz-wrap').classList.toggle('hidden', !isQuizStep);
+
+      if (isQuizStep) {
+        $('story-quiz-q').textContent = book.quiz.q;
+        $('story-quiz-fb').classList.add('hidden');
+        $('story-quiz-opts').innerHTML = book.quiz.opts.map((opt, idx) => `
+          <button id="sq-${idx}" type="button" class="quiz-opt" style="font-size:15px;font-weight:800;" onclick="answerStoryQuiz(${idx})">${opt}</button>
+        `).join('');
+        $('btn-story-next').textContent = 'Cerita Berikutnya →';
+        return;
+      }
+
+      const page = book.pages[S.pageIdx];
+      const pKey = `${book.id}:${S.pageIdx}`;
+      const revealed = !S.hidePic || !!S.storyRevealed[pKey];
+
+      $('story-pic-box').classList.toggle('revealed', revealed);
+      $('story-pic-mystery').classList.toggle('hidden', revealed);
+      $('story-pic-emoji').textContent = page.emoji;
+      $('story-pic-emoji').classList.toggle('hidden', !revealed);
+      $('story-pic-ribbon').classList.toggle('hidden', !revealed);
+
+      const cols = ['#e11d48', '#0369a1', '#047857'];
+      $('story-page-words').innerHTML = page.words.map((arr, wi) => `
+        <button id="spw-${wi}" type="button" class="story-word-btn" onclick="speakStoryPageWord(${wi}, '${arr.join('')}')">
+          ${arr.map((s, k) => `<span style="${S.color ? `color:${cols[k % 3]}` : ''}">${fmt(s)}</span>${k < arr.length - 1 && S.color ? '<span style="opacity:0.35;">·</span>' : ''}`).join('')}
+        </button>`).join('');
+
+      $('story-unlock-wrap').classList.toggle('hidden', revealed);
+      $('story-unlock-fb').classList.add('hidden');
+      if (!revealed) {
+        const opts = shuffle([page.emoji, ...page.wrong]);
+        $('story-unlock-choices').innerHTML = opts.map((em, idx) => `
+          <button id="suo-${idx}" type="button" class="unlock-opt" onclick="tryUnlockStoryPage('${em}', ${idx})">${em}</button>
+        `).join('');
+      }
+      $('btn-story-next').textContent = S.pageIdx === book.pages.length - 1 ? 'Lanjut Kuis Cerita 🏆' : 'Halaman Berikutnya →';
+    }
+
+    function speakStoryPageWord(wi, word) {
+      const el = $('spw-' + wi);
+      if (el) { el.classList.remove('anim-bounce'); void el.offsetWidth; el.classList.add('anim-bounce'); }
+      beep(540); speak(word);
+    }
+    function playStoryPageAudio() {
+      const book = STORY_STAGES[S.storyStage].books[S.bookIdx];
+      if (S.pageIdx >= book.pages.length) { speak(book.quiz.q); return; }
+      clearTimers();
+      const page = book.pages[S.pageIdx], gap = S.slow ? 880 : 620;
+      page.words.forEach((arr, wi) => timers.push(setTimeout(() => speakStoryPageWord(wi, arr.join('')), wi * gap)));
+    }
+    function tryUnlockStoryPage(emoji, idx) {
+      const book = STORY_STAGES[S.storyStage].books[S.bookIdx], page = book.pages[S.pageIdx];
+      const fb = $('story-unlock-fb');
+      fb.classList.remove('hidden', 'fb-ok', 'fb-err');
+      if (emoji === page.emoji) {
+        revealStoryPageDirect();
+      } else {
+        const b = $('suo-' + idx);
+        if (b) { b.style.borderColor = '#e11d48'; b.classList.add('anim-shake'); }
+        fb.classList.add('fb-err'); fb.textContent = 'Coba baca lagi kalimatnya pelan-pelan ya 😊';
+        chimeErr();
+      }
+    }
+    function revealStoryPageDirect() {
+      const book = STORY_STAGES[S.storyStage].books[S.bookIdx];
+      if (S.pageIdx >= book.pages.length) return;
+      const pKey = `${book.id}:${S.pageIdx}`;
+      if (!S.storyRevealed[pKey]) {
+        S.storyRevealed[pKey] = true;
+        addStars(1);
+      }
+      chimeOk(); spawnConfetti('confetti-story');
+      renderStoryPage();
+      playStoryPageAudio();
+    }
+    function answerStoryQuiz(idx) {
+      if (S.storyQuizAnswered) return;
+      const book = STORY_STAGES[S.storyStage].books[S.bookIdx];
+      const chosen = book.quiz.opts[idx], fb = $('story-quiz-fb');
+      fb.classList.remove('hidden', 'fb-ok', 'fb-err');
+      if (chosen === book.quiz.answer) {
+        S.storyQuizAnswered = true;
+        S.storyDone[book.id] = true;
+        addStars(3);
+        $('sq-' + idx).style.borderColor = '#059669'; $('sq-' + idx).style.background = '#d1fae5';
+        fb.classList.add('fb-ok'); fb.textContent = '🏆 Luar biasa! Kamu berhasil menamatkan cerita ini! +3 Bintang ⭐';
+        chimeOk(); spawnConfetti('confetti-story');
+        renderStoryStages();
+      } else {
+        $('sq-' + idx).style.borderColor = '#e11d48'; $('sq-' + idx).style.background = '#ffe4e6';
+        fb.classList.add('fb-err'); fb.textContent = 'Coba ingat kembali isi ceritanya ya 😊';
+        chimeErr();
+      }
+    }
+    function prevStoryPage() {
+      clearTimers();
+      if (S.pageIdx > 0) { S.pageIdx--; S.storyQuizAnswered = false; renderStoryPage(); beep(480); }
+    }
+    function nextStoryPage() {
+      clearTimers();
+      const st = STORY_STAGES[S.storyStage], book = st.books[S.bookIdx];
+      if (S.pageIdx < book.pages.length) {
+        S.pageIdx++; renderStoryPage(); beep(580);
+      } else {
+        // Move to next book or next story stage
+        if (S.bookIdx < st.books.length - 1) S.bookIdx++;
+        else { S.storyStage = (S.storyStage + 1) % STORY_STAGES.length; S.bookIdx = 0; }
+        S.pageIdx = 0; S.storyQuizAnswered = false;
+        renderStoryStages(); beep(659);
+      }
+    }
+
+    // =========================================================================
+    // 11. 30 BACAAN KALIMAT PENDEK (GAMBAR TERSEMBUNYI DULU)
+    // =========================================================================
+    function setKalimatTier(i) { S.kalimatTier = i; renderKalimat(); beep(523 + i * 60); }
+    function renderKalimat() {
+      [0,1,2].forEach(i => $('kt-' + i).classList.toggle('active', i === S.kalimatTier));
+      const cols = ['#e11d48', '#0369a1', '#047857'];
+      const offset = S.kalimatTier * 10;
+      $('kalimat-list').innerHTML = KALIMAT_TIERS[S.kalimatTier].map((st, si) => {
+        const kKey = `${S.kalimatTier}:${si}`;
+        const rev = !S.hidePic || !!S.kalimatRevealed[kKey];
+        return `
+          <div class="kalimat-card">
+            <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:220px;">
+              <div class="kalimat-pic ${rev ? 'revealed' : ''}" title="${rev ? 'Gambar terbuka!' : 'Baca dulu lalu klik Sudah Baca'}">
+                ${rev ? st.emoji : '🎁'}
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                <span style="font-size:11px;font-weight:800;color:var(--muted);">Bacaan #${offset + si + 1}</span>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  ${st.words.map((arr, wi) => `
+                    <button id="kw-${si}-${wi}" type="button" style="font-size:20px;padding:5px 10px;" onclick="speakKalimatWord(${si},${wi},'${arr.join('')}')">
+                      ${arr.map((s, k) => `<span style="${S.color ? `color:${cols[k % 3]}` : ''}">${fmt(s)}</span>${k < arr.length - 1 && S.color ? '<span style="opacity:0.35;">·</span>' : ''}`).join('')}
+                    </button>`).join('')}
+                </div>
+              </div>
+            </div>
+            <div class="controls">
+              <button type="button" class="btn-blue" style="padding:8px 12px;font-size:12px;" onclick="playKalimat(${si})">🔊 Baca</button>
+              <button type="button" class="${rev ? 'btn-soft' : 'btn-green'}" style="padding:8px 12px;font-size:12px;" onclick="revealKalimat(${si})">
+                ${rev ? '✓ Terbuka' : '✅ Benar! Buka'}
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+    function speakKalimatWord(si, wi, w) {
+      const el = $(`kw-${si}-${wi}`); if (el) { el.classList.remove('anim-bounce'); void el.offsetWidth; el.classList.add('anim-bounce'); }
+      beep(540); speak(w);
+    }
+    function playKalimat(si) {
+      clearTimers();
+      const gap = S.slow ? 860 : 620;
+      KALIMAT_TIERS[S.kalimatTier][si].words.forEach((arr, wi) => timers.push(setTimeout(() => speakKalimatWord(si, wi, arr.join('')), wi * gap)));
+    }
+    function revealKalimat(si) {
+      const kKey = `${S.kalimatTier}:${si}`;
+      if (!S.kalimatRevealed[kKey]) {
+        S.kalimatRevealed[kKey] = true;
+        addStars(1); chimeOk();
+      }
+      renderKalimat();
+      playKalimat(si);
+    }
+
+    // =========================================================================
+    // 12. PAPAN SUKU KATA
+    // =========================================================================
     function renderLab() {
       $('lab-cons').innerHTML = LAB_CONS.map(c => `<button type="button" class="key-btn" style="${c === S.labC ? 'background:#e11d48;color:#fff;border-color:#e11d48;' : ''}" onclick="S.labC='${c}';renderLab();speakLab();">${c === '' ? '—' : fmt(c)}</button>`).join('');
       $('lab-vows').innerHTML = LAB_VOWS.map(v => `<button type="button" class="key-btn" style="padding:12px 4px;font-size:16px;${v === S.labV ? 'background:#0369a1;color:#fff;border-color:#0369a1;' : ''}" onclick="S.labV='${v}';renderLab();speakLab();">${fmt(v)}</button>`).join('');
@@ -939,33 +1755,6 @@
     function speakCustom() { if (S.customSyls.length) speak(S.customSyls.map(sylText).join('')); }
     function clearCustom() { S.customSyls = []; renderCustomTray(); }
 
-    // BACA KALIMAT
-    function setStoryTier(i) { S.storyTier = i; renderStories(); beep(523 + i * 60); }
-    function renderStories() {
-      [0,1,2].forEach(i => $('st-' + i).classList.toggle('active', i === S.storyTier));
-      const cols = ['#e11d48', '#0369a1', '#047857'];
-      $('stories-list').innerHTML = STORIES[S.storyTier].map((st, si) => `
-        <div class="story-card">
-          <span style="font-size:34px;">${st.emoji}</span>
-          <div class="story-words">
-            ${st.words.map((arr, wi) => `
-              <button id="sw-${si}-${wi}" type="button" class="story-word-btn" onclick="speakStoryWord(${si},${wi},'${arr.join('')}')">
-                ${arr.map((s, k) => `<span style="${S.color ? `color:${cols[k % 3]}` : ''}">${fmt(s)}</span>${k < arr.length - 1 && S.color ? '<span style="opacity:0.35;">·</span>' : ''}`).join('')}
-              </button>`).join('')}
-          </div>
-          <button type="button" class="btn-blue" style="padding:8px 14px;font-size:12px;" onclick="playStory(${si})">🔊 Baca Semua</button>
-        </div>`).join('');
-    }
-    function speakStoryWord(si, wi, w) {
-      const el = $(`sw-${si}-${wi}`); if (el) { el.classList.remove('anim-bounce'); void el.offsetWidth; el.classList.add('anim-bounce'); }
-      beep(540); speak(w);
-    }
-    function playStory(si) {
-      clearTimers();
-      const gap = S.slow ? 880 : 620;
-      STORIES[S.storyTier][si].words.forEach((arr, wi) => timers.push(setTimeout(() => speakStoryWord(si, wi, arr.join('')), wi * gap)));
-    }
-
     // Keyboard shortcuts
     document.addEventListener('keydown', e => {
       if (S.tab !== 'belajar' || S.mode !== 'baca') return;
@@ -974,9 +1763,10 @@
       else if (e.code === 'Space') { e.preventDefault(); speakCurrentWord(); }
     });
 
-    // Init
+    // Boot
     $('total-stars').textContent = S.stars;
-    renderLevels(); renderStageHead(); renderBaca();
+    setWallpaper(S.wallpaper);
+    renderLevels(); renderStageHead(); prepareBacaWord();
   </script>
 </body>
 </html>

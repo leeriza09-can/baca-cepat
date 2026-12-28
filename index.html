@@ -115,11 +115,30 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
       transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
     button:active { transform: translateY(2px) scale(0.98); }
     button:disabled { opacity: 0.32; cursor: not-allowed; }
     .hidden { display: none !important; }
+
+    @media (max-width: 768px) {
+      body { background-attachment: scroll; padding: 10px; }
+      .card { padding: 14px; border-radius: 18px; }
+      .word-nav { flex-wrap: wrap; }
+      .dots { order: 3; max-width: 100%; width: 100%; justify-content: flex-start; margin-top: 4px; }
+      .btn-blue, .btn-green, .btn-school, .btn-gold, .btn-soft { min-height: 44px; }
+    }
+
+    .toast-bar {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; font-size: 13px; font-weight: 700;
+      padding: 10px 16px; border-radius: 14px; z-index: 200;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.32);
+      max-width: 92vw; text-align: center;
+    }
 
     /* Header & School Branding */
     .header-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
@@ -372,7 +391,8 @@
     }
     .modal-card {
       background: #fff; border-radius: 26px; max-width: 460px; width: 100%;
-      padding: 24px 22px; text-align: center; position: relative; overflow: hidden;
+      max-height: 92vh; overflow-y: auto;
+      padding: 24px 22px; text-align: center; position: relative;
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
       border: 3px solid var(--school-gold);
       animation: popReveal 0.32s ease-out;
@@ -408,7 +428,7 @@
     <header class="card">
       <div class="header-top">
         <div class="brand">
-          <img src="./logo-sekolah.png" alt="Logo MI Muhammadiyah Basin" class="school-logo" />
+          <img src="./logo-sekolah.png" alt="Logo MI Muhammadiyah Basin" class="school-logo" onerror="this.style.display='none'" />
           <div>
             <span class="school-badge">MI MUHAMMADIYAH BASIN • TERAKREDITASI A</span>
             <h1>BacaCepat — Belajar Membaca Anak</h1>
@@ -431,6 +451,8 @@
             <button type="button" id="opt-color" class="pill-btn" onclick="toggleColor()">Warna Suku Kata: Aktif</button>
             <button type="button" id="opt-case" class="pill-btn" onclick="toggleCase()">Huruf: kecil (bo-la)</button>
             <button type="button" id="opt-pic" class="pill-btn" onclick="toggleHidePic()">Gambar: Sembunyi s.d. Benar</button>
+            <button type="button" id="opt-voice" class="pill-btn" onclick="cycleVoiceMode()">Mesin Suara: Otomatis</button>
+            <button type="button" class="btn-blue" style="padding:7px 12px;font-size:12px;box-shadow:none;" onclick="testVoice()">Tes Suara</button>
           </div>
           <button type="button" class="pill-btn" style="background:var(--rose-soft);border-color:#fda4af;color:#9f1239;" onclick="resetProgress()">Ulang Semua Progres</button>
         </div>
@@ -729,7 +751,7 @@
     <section id="view-dashboard" class="card hidden">
       <div class="dash-hero">
         <div style="display:flex;align-items:center;gap:14px;">
-          <img src="./logo-sekolah.png" alt="Logo MI Muhammadiyah Basin" style="width:66px;height:76px;object-fit:contain;background:rgba(255,255,255,0.95);padding:5px;border-radius:14px;" />
+          <img src="./logo-sekolah.png" alt="Logo MI Muhammadiyah Basin" style="width:66px;height:76px;object-fit:contain;background:rgba(255,255,255,0.95);padding:5px;border-radius:14px;" onerror="this.style.display='none'" />
           <div>
             <div style="font-size:11px;font-weight:800;letter-spacing:0.05em;color:#fde047;">RAPOR PENILAIAN MEMBACA • TERAKREDITASI A</div>
             <h2 style="font-size:20px;font-weight:800;">MI Muhammadiyah Basin</h2>
@@ -740,7 +762,7 @@
           </div>
         </div>
         <div class="no-print">
-          <button type="button" class="btn-gold" onclick="window.print()">Cetak Rapor</button>
+          <button type="button" class="btn-gold" onclick="printRapor()">Cetak Rapor</button>
         </div>
       </div>
 
@@ -771,11 +793,11 @@
   </div>
 
   <!-- MODAL PENILAIAN TAHAP (1–5 BINTANG) -->
-  <div id="eval-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div id="eval-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" onclick="if(event.target===this)closeEvalModal()">
     <div class="modal-card">
       <div id="confetti-modal" class="confetti-layer"></div>
       <div class="modal-school-bar">
-        <img src="./logo-sekolah.png" alt="Logo MI Muhammadiyah Basin" style="width:40px;height:46px;object-fit:contain;" />
+        <img src="./logo-sekolah.png" alt="Logo MI Muhammadiyah Basin" style="width:40px;height:46px;object-fit:contain;" onerror="this.style.display='none'" />
         <div style="text-align:left;">
           <div style="font-size:10px;font-weight:800;color:var(--school);">MI MUHAMMADIYAH BASIN</div>
           <div style="font-size:14px;font-weight:800;">Kartu Penilaian Tahap Membaca</div>
@@ -806,6 +828,9 @@
       </div>
     </div>
   </div>
+
+  <audio id="tts-audio" preload="none" playsinline referrerpolicy="no-referrer"></audio>
+  <div id="toast-bar" class="toast-bar hidden" role="status" aria-live="polite"></div>
 
   <script>
     // =========================================================================
@@ -1216,6 +1241,7 @@
       tab: 'belajar',
       lvl: 0, word: 0, mode: 'baca',
       slow: true, sound: true, color: true, upper: false,
+      voiceMode: 'auto',
       hidePic: true,
       revealedWords: {},
       unlockChoices: [],
@@ -1246,7 +1272,8 @@
         stageRatings: saved.stageRatings || {},
         studentName: saved.studentName || '',
         studentClass: saved.studentClass || '',
-        wallpaper: (saved.wallpaper && WP_NAMES[saved.wallpaper]) ? saved.wallpaper : 'taman'
+        wallpaper: (saved.wallpaper && WP_NAMES[saved.wallpaper]) ? saved.wallpaper : 'taman',
+        voiceMode: ['auto', 'device', 'online'].includes(saved.voiceMode) ? saved.voiceMode : 'auto'
       });
     } catch (e) {}
 
@@ -1256,7 +1283,8 @@
           stars: S.stars, mastered: S.mastered, storyDone: S.storyDone,
           kalimatRevealed: S.kalimatRevealed, stageStats: S.stageStats,
           stageRatings: S.stageRatings, studentName: S.studentName,
-          studentClass: S.studentClass, wallpaper: S.wallpaper
+          studentClass: S.studentClass, wallpaper: S.wallpaper,
+          voiceMode: S.voiceMode
         }));
       } catch (e) {}
     }
@@ -1337,44 +1365,313 @@
     }
 
     // =========================================================================
-    // 5. AUDIO & CONFETTI
+    // 5. MESIN SUARA LINTAS PERANGKAT (HP ANDROID/iOS, WHATSAPP, WINDOWS/MAC)
     // =========================================================================
-    let actx = null, idVoice = null, timers = [];
-    function loadVoices() {
-      if (!('speechSynthesis' in window)) return;
-      const v = speechSynthesis.getVoices();
-      idVoice = v.find(x => x.lang.toLowerCase() === 'id-id') || v.find(x => x.lang.toLowerCase().startsWith('id')) || null;
+    let actx = null, idVoice = null, timers = [], utterPool = [];
+    let audioUnlocked = false, activeSeqId = 0, toastTimer = null;
+    const SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+
+    function showToast(msg, ms = 2600) {
+      const el = $('toast-bar');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), ms);
     }
-    if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return null;
+      let voices = [];
+      try { voices = window.speechSynthesis.getVoices() || []; } catch (e) { return null; }
+      if (!voices.length) return idVoice;
+      const norm = v => (v.lang || '').replace(/_/g, '-').toLowerCase();
+      const isId = v => {
+        const l = norm(v);
+        const n = (v.name || '').toLowerCase();
+        return l === 'id-id' || l.startsWith('id-') || l === 'id' || l === 'in-id' || l.startsWith('in-') || n.includes('indonesia') || n.includes('damayanti') || n.includes('gadis') || n.includes('ardi');
+      };
+      const idList = voices.filter(isId);
+      idVoice =
+        idList.find(v => /google|damayanti|gadis|ardi|andika/i.test(v.name || '')) ||
+        idList.find(v => norm(v) === 'id-id') ||
+        idList[0] ||
+        null;
+      return idVoice;
+    }
+
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      try { window.speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
+    }
+
+    // Membuka kunci Web Audio, SpeechSynthesis, dan HTML5 Audio pada sentuhan pertama (wajib untuk iOS Safari & Chrome Mobile)
+    function unlockAudio() {
+      if (audioUnlocked) {
+        if (actx && actx.state === 'suspended') {
+          try { const p = actx.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+        }
+        return;
+      }
+      audioUnlocked = true;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) {
+          if (!actx) actx = new Ctx();
+          if (actx.state === 'suspended') {
+            const p = actx.resume();
+            if (p && p.catch) p.catch(() => {});
+          }
+          const buf = actx.createBuffer(1, 1, 22050);
+          const src = actx.createBufferSource();
+          src.buffer = buf;
+          src.connect(actx.destination);
+          src.start(0);
+        }
+      } catch (e) {}
+      try {
+        if ('speechSynthesis' in window) {
+          loadVoices();
+          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        }
+      } catch (e) {}
+      try {
+        const a = $('tts-audio');
+        if (a && !a.src) {
+          a.dataset.unlocking = '1';
+          a.src = SILENT_WAV;
+          const p = a.play();
+          if (p && p.then) {
+            p.then(() => {
+              if (a.dataset.unlocking === '1') {
+                a.dataset.unlocking = '';
+                a.pause();
+                a.currentTime = 0;
+              }
+            }).catch(() => { a.dataset.unlocking = ''; });
+          }
+        }
+      } catch (e) {}
+    }
+    ['pointerdown', 'touchstart', 'click'].forEach(ev => {
+      document.addEventListener(ev, unlockAudio, { passive: true, capture: true });
+    });
 
     function beep(freq, dur = 0.11, delay = 0) {
       if (!S.sound) return;
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!actx) actx = new Ctx();
-      if (actx.state === 'suspended') actx.resume().catch(() => {});
-      const t = actx.currentTime + delay, o = actx.createOscillator(), g = actx.createGain();
-      o.type = 'triangle'; o.frequency.setValueAtTime(freq, t);
-      g.gain.setValueAtTime(0.001, t);
-      g.gain.exponentialRampToValueAtTime(0.14, t + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur + 0.02);
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!actx) actx = new Ctx();
+        if (actx.state === 'suspended') {
+          const p = actx.resume();
+          if (p && p.catch) p.catch(() => {});
+        }
+        const t = actx.currentTime + delay, o = actx.createOscillator(), g = actx.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.exponentialRampToValueAtTime(0.14, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur + 0.02);
+      } catch (e) {}
     }
     function chimeOk() { beep(523, 0.11, 0); beep(659, 0.11, 0.09); beep(784, 0.22, 0.18); }
     function chimeErr() { beep(250, 0.14, 0); beep(210, 0.18, 0.11); }
-    function speak(text, rate) {
-      if (!S.sound || !('speechSynthesis' in window)) return;
+
+    function clearTimers() {
+      activeSeqId++;
+      timers.forEach(clearTimeout);
+      timers = [];
       try {
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text.toLowerCase());
+        const a = $('tts-audio');
+        if (a) { a.dataset.unlocking = ''; a.onended = null; a.onerror = null; a.pause(); }
+      } catch (e) {}
+    }
+
+    function playOnlineTTS(text, rate, onDone, allowNativeFallback = true) {
+      const a = $('tts-audio');
+      if (!a) { if (onDone) onDone(); return; }
+      let finished = false;
+      const done = () => { if (!finished) { finished = true; if (onDone) onDone(); } };
+      const fail = () => {
+        if (finished) return;
+        if (allowNativeFallback && S.voiceMode === 'auto' && 'speechSynthesis' in window) {
+          finished = true;
+          speakOneNative(text, rate, null, onDone, false);
+        } else {
+          done();
+        }
+      };
+      const q = encodeURIComponent(String(text).trim().toLowerCase());
+      const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=id&client=tw-ob&q=${q}`;
+      try {
+        a.dataset.unlocking = '';
+        a.onended = null;
+        a.onerror = null;
+        a.pause();
+        a.src = url;
+        a.playbackRate = Math.max(0.7, Math.min(1.15, rate || (S.slow ? 0.85 : 1.0)));
+        a.onended = done;
+        a.onerror = fail;
+        const safety = setTimeout(done, 3500);
+        timers.push(safety);
+        const p = a.play();
+        if (p && p.catch) p.catch(fail);
+      } catch (e) {
+        fail();
+      }
+    }
+
+    function shouldUseNativeVoice() {
+      if (S.voiceMode === 'online') return false;
+      if (!('speechSynthesis' in window)) return false;
+      loadVoices();
+      if (S.voiceMode === 'device') return true;
+      // Mode 'auto': pakai suara bawaan perangkat jika ada suara Bahasa Indonesia, kalau tidak ada pakai suara online
+      return !!idVoice;
+    }
+
+    function speakOneNative(text, rate, onStart, onDone, allowFallback) {
+      let started = false, finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        if (onDone) onDone();
+      };
+      try {
+        const synth = window.speechSynthesis;
+        if (synth.paused) synth.resume();
+        const u = new SpeechSynthesisUtterance(String(text).trim().toLowerCase());
         u.lang = 'id-ID';
         if (idVoice) u.voice = idVoice;
         u.rate = rate || (S.slow ? 0.72 : 0.96);
-        u.pitch = 1.06;
-        speechSynthesis.speak(u);
-      } catch (e) {}
+        u.pitch = 1.04;
+        // Simpan di pool agar tidak terhapus garbage collector di Android Chrome/Safari
+        utterPool.push(u);
+        if (utterPool.length > 20) utterPool.shift();
+
+        const wd = setTimeout(() => {
+          if (!started && !finished) {
+            if (allowFallback && S.voiceMode === 'auto') {
+              try { synth.cancel(); } catch (e) {}
+              playOnlineTTS(text, rate, finish, false);
+            } else {
+              finish();
+            }
+          }
+        }, 750);
+        timers.push(wd);
+
+        const maxT = setTimeout(finish, 3600);
+        timers.push(maxT);
+
+        u.onstart = () => { started = true; clearTimeout(wd); if (onStart) onStart(); };
+        u.onend = () => { clearTimeout(wd); clearTimeout(maxT); finish(); };
+        u.onerror = () => {
+          clearTimeout(wd); clearTimeout(maxT);
+          if (!started && allowFallback && S.voiceMode === 'auto') {
+            playOnlineTTS(text, rate, finish, false);
+          } else {
+            finish();
+          }
+        };
+        synth.speak(u);
+      } catch (e) {
+        if (allowFallback) playOnlineTTS(text, rate, finish, false);
+        else finish();
+      }
     }
-    function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+    function speak(text, rate) {
+      if (!S.sound || !text) return;
+      unlockAudio();
+      clearTimers();
+      if (shouldUseNativeVoice()) {
+        const synth = window.speechSynthesis;
+        const wasBusy = synth.speaking || synth.pending;
+        if (wasBusy) {
+          try { synth.cancel(); } catch (e) {}
+          const t = setTimeout(() => speakOneNative(text, rate, null, null, true), 45);
+          timers.push(t);
+        } else {
+          speakOneNative(text, rate, null, null, true);
+        }
+      } else {
+        playOnlineTTS(text, rate, null);
+      }
+    }
+
+    // Pemutaran beruntun aman untuk iOS Safari, Android Chrome, dan PC (tidak terblokir autoplay!)
+    function speakSequence(steps) {
+      if (!steps || !steps.length) return;
+      unlockAudio();
+      clearTimers();
+      const mySeq = activeSeqId;
+
+      if (!S.sound) {
+        steps.forEach((st, i) => {
+          const t = setTimeout(() => { if (mySeq === activeSeqId && st.onStart) st.onStart(); }, i * 550);
+          timers.push(t);
+        });
+        return;
+      }
+
+      if (shouldUseNativeVoice()) {
+        const synth = window.speechSynthesis;
+        try { if (synth.speaking || synth.pending) synth.cancel(); } catch (e) {}
+        if (synth.paused) synth.resume();
+
+        // Antrekan semua ucapan secara sinkron dalam 1 interaksi sentuhan agar iOS Safari tidak memblokir!
+        let anyStarted = false;
+        steps.forEach((st, idx) => {
+          const u = new SpeechSynthesisUtterance(String(st.text).trim().toLowerCase());
+          u.lang = 'id-ID';
+          if (idVoice) u.voice = idVoice;
+          u.rate = st.rate || (S.slow ? 0.72 : 0.96);
+          u.pitch = 1.04;
+          utterPool.push(u);
+          if (utterPool.length > 24) utterPool.shift();
+          u.onstart = () => {
+            if (mySeq !== activeSeqId) return;
+            anyStarted = true;
+            if (st.onStart) st.onStart();
+          };
+          u.onerror = () => {
+            if (mySeq !== activeSeqId) return;
+            if (!anyStarted && idx === 0 && S.voiceMode === 'auto') {
+              runOnlineSequence(steps, mySeq);
+            }
+          };
+          try { synth.speak(u); } catch (e) {}
+        });
+
+        // Watchdog: jika native TTS diam (misal WebView WhatsApp / PC tanpa voice), otomatis pindah ke Online TTS!
+        const wd = setTimeout(() => {
+          if (mySeq === activeSeqId && !anyStarted && S.voiceMode === 'auto') {
+            try { synth.cancel(); } catch (e) {}
+            runOnlineSequence(steps, mySeq);
+          }
+        }, 700);
+        timers.push(wd);
+      } else {
+        runOnlineSequence(steps, mySeq);
+      }
+    }
+
+    function runOnlineSequence(steps, mySeq) {
+      let idx = 0;
+      function next() {
+        if (mySeq !== activeSeqId || idx >= steps.length) return;
+        const st = steps[idx++];
+        if (st.onStart) st.onStart();
+        playOnlineTTS(st.text, st.rate, () => {
+          if (mySeq !== activeSeqId) return;
+          const gap = setTimeout(next, S.slow ? 220 : 120);
+          timers.push(gap);
+        });
+      }
+      next();
+    }
 
     function spawnConfetti(layerId = 'confetti-main') {
       const layer = $(layerId);
@@ -1403,16 +1700,44 @@
     // =========================================================================
     // 6. GLOBAL CONTROLS
     // =========================================================================
-    function setWallpaper(wp) {
+    const VOICE_LABELS = { auto: 'Otomatis', device: 'Perangkat', online: 'Online (ID)' };
+    function cycleVoiceMode() {
+      const order = ['auto', 'device', 'online'];
+      S.voiceMode = order[(order.indexOf(S.voiceMode || 'auto') + 1) % order.length];
+      $('opt-voice').textContent = 'Mesin Suara: ' + VOICE_LABELS[S.voiceMode];
+      save();
+      beep(620);
+      showToast('Mesin suara diubah ke: ' + VOICE_LABELS[S.voiceMode]);
+    }
+    function testVoice() {
+      if (!S.sound) toggleSound();
+      loadVoices();
+      const modeInfo = shouldUseNativeVoice()
+        ? `Suara Perangkat (${idVoice ? idVoice.name : 'Bawaan'})`
+        : 'Suara Bahasa Indonesia Online';
+      showToast('Menguji suara: ' + modeInfo);
+      speak('Halo, ayo belajar membaca bersama!');
+    }
+    function printRapor() {
+      const ua = navigator.userAgent || '';
+      if (/WhatsApp|FBAN|FBAV|Instagram|Line/i.test(ua)) {
+        showToast('Browser aplikasi ini membatasi cetak. Buka link di Chrome atau Safari untuk mencetak rapor.', 4200);
+      }
+      try { window.print(); } catch (e) { showToast('Fitur cetak tidak tersedia di browser ini.'); }
+    }
+
+    function setWallpaper(wp, silent = false) {
       S.wallpaper = wp;
       document.body.className = 'wp-' + wp;
       $('wp-label').textContent = WP_NAMES[wp];
       WP_ORDER.forEach(w => { const b = $('wp-btn-' + w); if (b) b.classList.toggle('active', w === wp); });
-      save(); beep(620);
+      save();
+      if (!silent) beep(620);
     }
     function cycleWallpaper() { setWallpaper(WP_ORDER[(WP_ORDER.indexOf(S.wallpaper) + 1) % WP_ORDER.length]); }
 
     function setTab(t) {
+      clearTimers();
       S.tab = t;
       ['belajar','cerita','kalimat','lab','dashboard'].forEach(x => {
         $('view-' + x).classList.toggle('hidden', x !== t);
@@ -1424,7 +1749,16 @@
       if (t === 'dashboard') renderDashboard();
     }
     function toggleSpeed() { S.slow = !S.slow; $('speed-label').textContent = S.slow ? 'Pelan' : 'Normal'; beep(587); }
-    function toggleSound() { S.sound = !S.sound; $('sound-label').textContent = S.sound ? 'Aktif' : 'Bisu'; if (S.sound) beep(659); }
+    function toggleSound() {
+      S.sound = !S.sound;
+      $('sound-label').textContent = S.sound ? 'Aktif' : 'Bisu';
+      if (!S.sound) {
+        clearTimers();
+        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      } else {
+        beep(659);
+      }
+    }
     function toggleParentPanel() { $('parent-panel').classList.toggle('hidden'); }
     function toggleColor() { S.color = !S.color; $('opt-color').textContent = S.color ? 'Warna Suku Kata: Aktif' : 'Warna Suku Kata: Polos'; refreshAll(); }
     function toggleCase() { S.upper = !S.upper; $('opt-case').textContent = S.upper ? 'Huruf: BESAR (BO-LA)' : 'Huruf: kecil (bo-la)'; refreshAll(); }
@@ -1443,6 +1777,7 @@
       if (S.tab === 'cerita') renderStoryStages();
       if (S.tab === 'kalimat') renderKalimat();
       if (S.tab === 'dashboard') renderDashboard();
+      showToast('Semua progres dan bintang sudah diulang dari awal.');
     }
     function refreshAll() {
       if (S.mode === 'baca') renderBaca();
@@ -1633,10 +1968,26 @@
       speak(w.word);
     }
     function speakBySyllable() {
-      clearTimers();
-      const w = LEVELS[S.lvl].words[S.word], gap = S.slow ? 880 : 620;
-      w.syls.forEach((_, i) => timers.push(setTimeout(() => tapSyl(i), i * gap)));
-      timers.push(setTimeout(speakCurrentWord, w.syls.length * gap + 220));
+      const w = LEVELS[S.lvl].words[S.word];
+      const steps = w.syls.map((s, i) => ({
+        text: sylText(s),
+        rate: S.slow ? 0.68 : 0.88,
+        onStart: () => {
+          const el = $('syl-' + i);
+          if (el) { el.classList.remove('anim-bounce'); void el.offsetWidth; el.classList.add('anim-bounce'); }
+          beep(523 + i * 70);
+        }
+      }));
+      steps.push({
+        text: w.word,
+        onStart: () => {
+          w.syls.forEach((_, i) => {
+            const el = $('syl-' + i);
+            if (el) { el.classList.remove('anim-bounce'); void el.offsetWidth; el.classList.add('anim-bounce'); }
+          });
+        }
+      });
+      speakSequence(steps);
     }
     function speakCurrentSentence() { speak(LEVELS[S.lvl].words[S.word].sentence); }
     function prevWord() { clearTimers(); const n = LEVELS[S.lvl].words.length; S.word = (S.word - 1 + n) % n; prepareBacaWord(); beep(480); }
@@ -1659,7 +2010,7 @@
       const dist = shuffle(pool).slice(0, 2).map((d, i) => ({ id: 'd' + i, syl: d.syl, text: d.text, used: false }));
       S.rakitTiles = shuffle([...targets, ...dist]);
       renderRakit();
-      setTimeout(speakRakit, 250);
+      speakRakit();
     }
     function renderRakit() {
       const l = LEVELS[S.lvl], w = l.words[S.rakitIdx];
@@ -1686,7 +2037,8 @@
     function pickRakit(id) {
       const l = LEVELS[S.lvl], w = l.words[S.rakitIdx], tile = S.rakitTiles.find(t => t.id === id);
       if (S.rakitDone || !tile || tile.used || S.rakitPicked.length >= w.syls.length) return;
-      tile.used = true; S.rakitPicked.push(tile); beep(560); speak(tile.text, 0.8); renderRakit();
+      tile.used = true; S.rakitPicked.push(tile); beep(560);
+      renderRakit();
       if (S.rakitPicked.length === w.syls.length) {
         const res = S.rakitPicked.map(x => x.text).join(''), fb = $('rakit-fb');
         fb.classList.remove('hidden', 'fb-ok', 'fb-err');
@@ -1698,12 +2050,15 @@
           addStars(2); renderLevels(); renderRakit();
           fb.classList.add('fb-ok'); fb.textContent = `Benar! Gambar "${fmt(w.word)}" terbuka! +2 Bintang`;
           chimeOk(); spawnConfetti('confetti-main');
-          setTimeout(() => speak(w.word), 400);
+          speakSequence([{ text: tile.text, rate: 0.8 }, { text: w.word }]);
         } else {
           recordAttempt(l.id, false);
           fb.classList.add('fb-err'); fb.textContent = 'Hampir tepat! Ketuk suku kata di kotak atas untuk menukarnya.';
           chimeErr(); $('rakit-slots').classList.remove('anim-shake'); void $('rakit-slots').offsetWidth; $('rakit-slots').classList.add('anim-shake');
+          speak(tile.text, 0.8);
         }
+      } else {
+        speak(tile.text, 0.8);
       }
     }
     function unpickRakit(i) { if (S.rakitDone) return; const r = S.rakitPicked.splice(i, 1)[0]; if (r) r.used = false; renderRakit(); }
@@ -1741,7 +2096,7 @@
       } else {
         $('kuis-prompt').textContent = 'Dengarkan suaranya & pilih tulisan yang benar!';
         $('kuis-stim').innerHTML = `<button type="button" class="btn-blue" style="padding:12px 22px;font-size:15px;" onclick="speak('${q.target.word}')">Dengar Suara Kata</button>`;
-        setTimeout(() => speak(q.target.word), 250);
+        speak(q.target.word);
         $('kuis-opts').innerHTML = q.opts.map((o, i) => `
           <button id="qo-${i}" type="button" class="quiz-opt" onclick="answerQuiz(${i})">
             ${o.syls.map((s, si) => `<span class="syl-tile ${sylCls(si)}" style="font-size:24px;padding:6px 10px;box-shadow:none;">${sylHtml(s)}</span>`).join('')}
@@ -1877,17 +2232,22 @@
       $('btn-story-next').textContent = S.pageIdx === book.pages.length - 1 ? 'Lanjut Kuis Cerita' : 'Halaman Berikutnya';
     }
 
-    function speakStoryPageWord(wi, word) {
-      const el = $('spw-' + wi);
+    function bounceEl(id) {
+      const el = $(id);
       if (el) { el.classList.remove('anim-bounce'); void el.offsetWidth; el.classList.add('anim-bounce'); }
+    }
+    function speakStoryPageWord(wi, word) {
+      bounceEl('spw-' + wi);
       beep(540); speak(word);
     }
     function playStoryPageAudio() {
       const book = STORY_STAGES[S.storyStage].books[S.bookIdx];
       if (S.pageIdx >= book.pages.length) { speak(book.quiz.q); return; }
-      clearTimers();
-      const page = book.pages[S.pageIdx], gap = S.slow ? 880 : 620;
-      page.words.forEach((arr, wi) => timers.push(setTimeout(() => speakStoryPageWord(wi, arr.join('')), wi * gap)));
+      const page = book.pages[S.pageIdx];
+      speakSequence(page.words.map((arr, wi) => ({
+        text: arr.join(''),
+        onStart: () => { bounceEl('spw-' + wi); beep(540); }
+      })));
     }
     function tryUnlockStoryPage(picId, idx) {
       const st = STORY_STAGES[S.storyStage], book = st.books[S.bookIdx], page = book.pages[S.pageIdx];
@@ -1984,13 +2344,16 @@
       }).join('');
     }
     function speakKalimatWord(si, wi, w) {
-      const el = $(`kw-${si}-${wi}`); if (el) { el.classList.remove('anim-bounce'); void el.offsetWidth; el.classList.add('anim-bounce'); }
+      bounceEl(`kw-${si}-${wi}`);
       beep(540); speak(w);
     }
     function playKalimat(si) {
-      clearTimers();
-      const gap = S.slow ? 860 : 620;
-      KALIMAT_TIERS[S.kalimatTier][si].words.forEach((arr, wi) => timers.push(setTimeout(() => speakKalimatWord(si, wi, arr.join('')), wi * gap)));
+      const item = KALIMAT_TIERS[S.kalimatTier][si];
+      if (!item) return;
+      speakSequence(item.words.map((arr, wi) => ({
+        text: arr.join(''),
+        onStart: () => { bounceEl(`kw-${si}-${wi}`); beep(540); }
+      })));
     }
     function revealKalimat(si) {
       const kKey = `${S.kalimatTier}:${si}`;
@@ -2006,10 +2369,15 @@
     // =========================================================================
     // 12. PAPAN SUKU KATA
     // =========================================================================
+    function pickLabCons(c) { S.labC = c; renderLab(); speakLab(); }
+    function pickLabVow(v) { S.labV = v; renderLab(); speakLab(); }
+    function pickLabCoda(d) { S.labD = d; renderLab(); speakLab(); }
+    function removeCustomSyl(i) { S.customSyls.splice(i, 1); renderCustomTray(); beep(440); }
+
     function renderLab() {
-      $('lab-cons').innerHTML = LAB_CONS.map(c => `<button type="button" class="key-btn" style="${c === S.labC ? 'background:#e11d48;color:#fff;border-color:#e11d48;' : ''}" onclick="S.labC='${c}';renderLab();speakLab();">${c === '' ? '—' : fmt(c)}</button>`).join('');
-      $('lab-vows').innerHTML = LAB_VOWS.map(v => `<button type="button" class="key-btn" style="padding:12px 4px;font-size:16px;${v === S.labV ? 'background:#0369a1;color:#fff;border-color:#0369a1;' : ''}" onclick="S.labV='${v}';renderLab();speakLab();">${fmt(v)}</button>`).join('');
-      $('lab-codas').innerHTML = LAB_CODAS.map(d => `<button type="button" class="key-btn" style="${d === S.labD ? 'background:#b45309;color:#fff;border-color:#b45309;' : ''}" onclick="S.labD='${d}';renderLab();speakLab();">${d === '' ? 'Tanpa' : '+' + fmt(d)}</button>`).join('');
+      $('lab-cons').innerHTML = LAB_CONS.map(c => `<button type="button" class="key-btn" style="${c === S.labC ? 'background:#e11d48;color:#fff;border-color:#e11d48;' : ''}" onclick="pickLabCons('${c}')">${c === '' ? '—' : fmt(c)}</button>`).join('');
+      $('lab-vows').innerHTML = LAB_VOWS.map(v => `<button type="button" class="key-btn" style="padding:12px 4px;font-size:16px;${v === S.labV ? 'background:#0369a1;color:#fff;border-color:#0369a1;' : ''}" onclick="pickLabVow('${v}')">${fmt(v)}</button>`).join('');
+      $('lab-codas').innerHTML = LAB_CODAS.map(d => `<button type="button" class="key-btn" style="${d === S.labD ? 'background:#b45309;color:#fff;border-color:#b45309;' : ''}" onclick="pickLabCoda('${d}')">${d === '' ? 'Tanpa' : '+' + fmt(d)}</button>`).join('');
 
       const base = S.labC + S.labV, full = base + S.labD;
       const parts = [S.labC, S.labV, S.labD].filter(Boolean).map(fmt);
@@ -2018,14 +2386,20 @@
       renderCustomTray();
     }
     function speakLab() {
-      const el = $('lab-tile'); el.classList.remove('anim-bounce'); void el.offsetWidth; el.classList.add('anim-bounce');
+      bounceEl('lab-tile');
       beep(587); speak(S.labC + S.labV + S.labD, S.slow ? 0.68 : 0.88);
     }
-    function playVowelRow() { clearTimers(); LAB_VOWS.forEach((v, i) => timers.push(setTimeout(() => { S.labV = v; renderLab(); speakLab(); }, i * (S.slow ? 820 : 600)))); }
+    function playVowelRow() {
+      speakSequence(LAB_VOWS.map(v => ({
+        text: S.labC + v + S.labD,
+        rate: S.slow ? 0.68 : 0.88,
+        onStart: () => { S.labV = v; renderLab(); bounceEl('lab-tile'); beep(587); }
+      })));
+    }
     function addLabWord() { if (S.customSyls.length < 4) { S.customSyls.push({ base: S.labC + S.labV, dead: S.labD }); beep(659); renderCustomTray(); } }
     function renderCustomTray() {
       $('custom-tray').innerHTML = S.customSyls.length
-        ? S.customSyls.map((s, i) => `<button type="button" class="syl-tile ${sylCls(i)}" style="font-size:24px;padding:8px 14px;" onclick="S.customSyls.splice(${i},1);renderCustomTray();">${sylHtml(s)}</button>`).join('<span class="syl-dot" style="font-size:20px;">·</span>')
+        ? S.customSyls.map((s, i) => `<button type="button" class="syl-tile ${sylCls(i)}" style="font-size:24px;padding:8px 14px;" onclick="removeCustomSyl(${i})">${sylHtml(s)}</button>`).join('<span class="syl-dot" style="font-size:20px;">·</span>')
         : '<span style="font-size:12px;color:var(--muted);font-style:italic;">Klik "+ Tambahkan ke Papan Kata" untuk menyusun katamu sendiri (misal: ba + lon).</span>';
     }
     function speakCustom() { if (S.customSyls.length) speak(S.customSyls.map(sylText).join('')); }
@@ -2039,6 +2413,11 @@
       S.studentClass = $('inp-class').value;
       save();
     }
+    function goFromDashboard(tab, idx) {
+      setTab(tab);
+      if (tab === 'belajar' && typeof idx === 'number') selectLevel(idx);
+      else if (tab === 'cerita' && typeof idx === 'number') selectStoryStage(idx);
+    }
 
     function renderDashboard() {
       $('inp-student').value = S.studentName;
@@ -2048,17 +2427,17 @@
         ...LEVELS.map((l, idx) => ({
           id: l.id, title: `${l.short}: ${l.title}`, color: l.color,
           done: doneCount(l), total: l.words.length,
-          go: `setTab('belajar');selectLevel(${idx});`
+          go: `goFromDashboard('belajar',${idx})`
         })),
         ...STORY_STAGES.map((st, idx) => ({
           id: st.id, title: `${st.short}: ${st.title}`, color: st.color,
           done: st.books.filter(b => S.storyDone[b.id]).length, total: st.books.length,
-          go: `setTab('cerita');selectStoryStage(${idx});`
+          go: `goFromDashboard('cerita',${idx})`
         })),
         {
           id: 'kalimat', title: '30 Bacaan Kalimat Pendek', color: '#2e2585',
           done: Object.keys(S.kalimatRevealed).length, total: 30,
-          go: `setTab('kalimat');`
+          go: `goFromDashboard('kalimat')`
         }
       ];
 
@@ -2109,7 +2488,8 @@
 
     // Boot Application
     $('total-stars').textContent = S.stars;
-    setWallpaper(S.wallpaper);
+    if ($('opt-voice')) $('opt-voice').textContent = 'Mesin Suara: ' + (VOICE_LABELS[S.voiceMode] || 'Otomatis');
+    setWallpaper(S.wallpaper, true);
     renderLevels(); renderStageHead(); prepareBacaWord();
   </script>
 </body>

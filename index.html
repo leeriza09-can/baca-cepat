@@ -4,33 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BacaCepat — MI Muhammadiyah Basin | Belajar Membaca &amp; Penilaian Bintang</title>
-  <meta name="description" content="Aplikasi belajar membaca cepat MI Muhammadiyah Basin: 30 bacaan per tahap, tahapan cerita, ilustrasi kartun animasi, gambar misteri, dan dashboard penilaian 1-5 bintang." />
+  <meta name="description" content="Aplikasi belajar membaca cepat MI Muhammadiyah Basin: 30 bacaan per tahap, tahapan cerita, foto asli untuk setiap bacaan, gambar tersembunyi sampai benar, dan dashboard penilaian 1-5 bintang." />
   <link rel="icon" href="./logo-sekolah.png" />
   <style>
     :root {
       --card: rgba(255, 255, 255, 0.94);
       --card-solid: #ffffff;
-      --soft: rgba(248, 250, 252, 0.94);
-      --border: rgba(148, 163, 184, 0.35);
+      --soft: #f8fafc;
+      --border: #dbe3ee;
       --text: #0f172a;
       --muted: #475569;
       --school: #2e2585;
+      --school-soft: #eef2ff;
+      --school-border: #c7d2fe;
       --school-gold: #eab308;
       --primary: #0284c7;
       --primary-dark: #075985;
+      --primary-soft: #e0f2fe;
       --green: #059669;
       --green-dark: #065f46;
+      --green-soft: #d1fae5;
       --rose: #e11d48;
       --rose-dark: #9f1239;
-      --purple: #7c3aed;
-      --purple-dark: #5b21b6;
+      --rose-soft: #ffe4e6;
+      --purple: #6d28d9;
+      --purple-dark: #4c1d95;
+      --purple-soft: #ede9fe;
       --amber: #b45309;
       --amber-bg: #fef3c7;
       --amber-border: #fcd34d;
-      --emerald-bg: #d1fae5;
-      --emerald-border: #6ee7b7;
-      --rose-bg: #ffe4e6;
-      --rose-border: #fda4af;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -57,7 +59,7 @@
     }
     body.wp-angkasa {
       background-color: #1e1b4b;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231e1b4b'/%3E%3Cstop offset='0.55' stop-color='%23312e81'/%3E%3Cstop offset='1' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='700' fill='url(%23g)'/%3E%3Cg fill='%23fef08a' opacity='0.85'%3E%3Ccircle cx='120' cy='90' r='3'/%3E%3Ccircle cx='280' cy='150' r='2.5'/%3E%3Ccircle cx='460' cy='70' r='4'/%3E%3Ccircle cx='690' cy='120' r='3'/%3E%3Ccircle cx='910' cy='80' r='3.5'/%3E%3Ccircle cx='1080' cy='160' r='2.5'/%3E%3Ccircle cx='190' cy='340' r='3'/%3E%3Ccircle cx='1040' cy='420' r='3.5'/%3E%3C/g%3E%3Ccircle cx='140' cy='180' r='46' fill='%23fde68a' opacity='0.85'/%3E%3Ccircle cx='158' cy='168' r='38' fill='%231e1b4b' opacity='0.85'/%3E%3Cg transform='translate(1010,230)'%3E%3Ccircle r='52' fill='%23f9a8d4' opacity='0.75'/%3E%3Cellipse rx='92' ry='22' fill='none' stroke='%23fde68a' stroke-width='8' opacity='0.65' transform='rotate(-18)'/%3E%3C/g%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231e1b4b'/%3E%3Cstop offset='0.55' stop-color='%23312e81'/%3E%3Cstop offset='1' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='700' fill='url(%23g)'/%3E%3Cg fill='%23fef08a' opacity='0.85'%3E%3Ccircle cx='120' cy='90' r='3'/%3E%3Ccircle cx='280' cy='150' r='2.5'/%3E%3Ccircle cx='460' cy='70' r='4'/%3E%3Ccircle cx='690' cy='120' r='3'/%3E%3Ccircle cx='910' cy='80' r='3.5'/%3E%3Ccircle cx='1080' cy='160' r='2.5'/%3E%3Ccircle cx='190' cy='340' r='3'/%3E%3Ccircle cx='1040' cy='420' r='3.5'/%3E%3C/g%3E%3Ccircle cx='140' cy='180' r='46' fill='%23fde68a' opacity='0.85'/%3E%3Ccircle cx='158' cy='168' r='38' fill='%231e1b4b' opacity='0.85'/%3E%3C/svg%3E");
     }
     body.wp-pantai {
       background-color: #e0f2fe;
@@ -68,36 +70,24 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='h' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d1fae5'/%3E%3Cstop offset='0.55' stop-color='%23fefce8'/%3E%3Cstop offset='1' stop-color='%23bbf7d0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='700' fill='url(%23h)'/%3E%3Ccircle cx='170' cy='115' r='52' fill='%23fde047' opacity='0.8'/%3E%3Cpath d='M0 510 Q280 440 580 510 T1200 485 L1200 700 L0 700 Z' fill='%2386efac'/%3E%3Cpath d='M0 595 Q420 535 840 595 T1200 575 L1200 700 L0 700 Z' fill='%234ade80' opacity='0.6'/%3E%3C/svg%3E");
     }
 
-    /* Animated Cartoon SVG Helpers */
-    .cartoon-wrap, .ui-icon-wrap { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; vertical-align: middle; }
-    .cartoon-svg, .ui-cartoon { width: 100%; height: 100%; display: block; overflow: visible; }
-    .stars-row { display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; }
-    .star-item { display: inline-flex; }
-    .star-pop { animation: starPop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    /* Rating Stars (1-5 Bintang) */
+    .stars-row { display: inline-flex; align-items: center; gap: 3px; vertical-align: middle; }
+    .star-svg { display: block; flex-shrink: 0; }
+    .star-pop { animation: starPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 
-    @keyframes cFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-    @keyframes cBounce { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.03); } }
-    @keyframes cWiggle { 0%,100% { transform: rotate(0deg); } 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
-    @keyframes cSway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
-    @keyframes cPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-    @keyframes cSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes cBlink { 0%,92%,100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
-    @keyframes starPop { 0% { transform: scale(0) rotate(-35deg); opacity: 0; } 70% { transform: scale(1.25) rotate(8deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+    /* Real Photo Frames */
+    .real-photo {
+      width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit;
+    }
+
+    @keyframes starPop { 0% { transform: scale(0) rotate(-30deg); opacity: 0; } 70% { transform: scale(1.22) rotate(6deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
     @keyframes confettiFall { 0% { transform: translateY(-10px) rotate(0deg); opacity: 1; } 100% { transform: translateY(160px) rotate(420deg); opacity: 0; } }
-    @keyframes popReveal { 0% { transform: scale(0.35) rotate(-10deg); opacity: 0; } 70% { transform: scale(1.1) rotate(3deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
-    @keyframes bouncePop { 0%,100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-7px) scale(1.06); } }
+    @keyframes popReveal { 0% { transform: scale(0.82); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes bouncePop { 0%,100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-6px) scale(1.05); } }
     @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-
-    .c-float { animation: cFloat 2.6s ease-in-out infinite; transform-origin: center; }
-    .c-bounce { animation: cBounce 2.1s ease-in-out infinite; transform-origin: center; }
-    .c-wiggle { animation: cWiggle 2.4s ease-in-out infinite; transform-origin: center; }
-    .c-sway { animation: cSway 2.8s ease-in-out infinite; transform-origin: bottom center; }
-    .c-pulse { animation: cPulse 1.9s ease-in-out infinite; transform-origin: center; }
-    .c-spin-slow { animation: cSpin 9s linear infinite; transform-origin: center; }
-    .c-blink { animation: cBlink 3.6s ease-in-out infinite; transform-origin: center; }
-    .anim-bounce { animation: bouncePop 0.38s ease; }
+    .anim-bounce { animation: bouncePop 0.36s ease; }
     .anim-shake { animation: shake 0.34s ease; }
-    .anim-reveal { animation: popReveal 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .anim-reveal { animation: popReveal 0.35s ease-out; }
 
     .container { max-width: 940px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
 
@@ -105,7 +95,7 @@
       background: var(--card);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.88);
       border-radius: 22px;
       padding: 18px;
       box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
@@ -119,13 +109,13 @@
       border: 1px solid var(--border);
       background: var(--card-solid);
       color: var(--text);
-      border-radius: 13px;
+      border-radius: 12px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
     button:active { transform: translateY(2px) scale(0.98); }
     button:disabled { opacity: 0.32; cursor: not-allowed; }
@@ -140,111 +130,123 @@
     }
     .school-badge {
       display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.04em;
-      color: #fff; background: var(--school); padding: 2px 8px; border-radius: 999px; margin-bottom: 3px;
+      color: #fff; background: var(--school); padding: 2px 9px; border-radius: 999px; margin-bottom: 3px;
     }
     .brand h1 { font-size: 19px; font-weight: 800; line-height: 1.15; color: var(--school); }
     .brand p { font-size: 12px; color: var(--muted); }
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-    .pill-btn { padding: 7px 11px; font-size: 12px; background: var(--soft); }
-    .pill-btn:hover { border-color: var(--primary); }
+
+    /* Color-harmonized control buttons (NO icons!) */
+    .pill-btn { padding: 7px 13px; font-size: 12px; background: var(--school-soft); border-color: var(--school-border); color: var(--school); }
+    .pill-btn:hover { background: #e0e7ff; }
     .star-box {
       background: var(--amber-bg); border: 1px solid var(--amber-border); color: #78350f;
-      padding: 6px 12px; border-radius: 12px; font-size: 13px; font-weight: 800;
-      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+      padding: 7px 13px; border-radius: 12px; font-size: 12px; font-weight: 800;
     }
 
     .parent-panel { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
     .parent-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .parent-tip { font-size: 12px; color: var(--muted); }
     .wp-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .wp-btn { padding: 5px 11px; font-size: 12px; border-radius: 999px; }
-    .wp-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .wp-btn { padding: 5px 12px; font-size: 12px; border-radius: 999px; background: var(--soft); }
+    .wp-btn.active { background: var(--school); color: #fff; border-color: var(--school); }
 
-    /* Main Tabs */
+    /* Main Tabs — clean harmonious color blocks, zero icons */
     .nav-tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; -ms-overflow-style: none; }
     .nav-tabs::-webkit-scrollbar { display: none; }
     .nav-tab {
-      padding: 9px 12px; font-size: 13px; white-space: nowrap;
+      padding: 10px 15px; font-size: 13px; white-space: nowrap;
       background: var(--card); backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--school-border); color: var(--school);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
     }
-    .nav-tab.active { background: var(--school); color: #fff; border-color: var(--school); box-shadow: 0 4px 14px rgba(46, 37, 133, 0.3); }
+    .nav-tab:hover { background: var(--school-soft); }
+    .nav-tab.active { background: var(--school); color: #fff; border-color: var(--school); box-shadow: 0 4px 14px rgba(46, 37, 133, 0.28); }
 
-    /* Level Grid */
+    /* Level Grid — harmonious tinted stage cards, no icons */
     .level-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
     @media (max-width: 720px) { .level-grid { grid-template-columns: repeat(2, 1fr); } }
     .lvl-btn {
-      text-align: left; padding: 11px; border-radius: 16px;
+      text-align: left; padding: 12px; border-radius: 16px;
       background: var(--card); backdrop-filter: blur(8px);
-      display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 6px; opacity: 0.92;
+      border: 2px solid transparent;
+      display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 7px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
     }
-    .lvl-btn.active { opacity: 1; border-width: 2px; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12); transform: translateY(-1px); }
-    .lvl-head { display: flex; justify-content: space-between; align-items: center; width: 100%; }
-    .lvl-tag { font-size: 11px; color: #fff; padding: 2px 8px; border-radius: 999px; font-weight: 800; }
+    .lvl-btn.active { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12); transform: translateY(-1px); }
+    .lvl-tag { font-size: 11px; color: #fff; padding: 3px 9px; border-radius: 999px; font-weight: 800; align-self: flex-start; }
     .lvl-name { font-size: 13px; font-weight: 800; line-height: 1.25; }
     .mini-bar-wrap { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
-    .mini-bar { flex: 1; height: 6px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .mini-bar { flex: 1; height: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.28); overflow: hidden; }
     .mini-bar > div { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
     .mini-count { font-size: 11px; color: var(--muted); font-weight: 700; }
 
     /* Stage Header */
     .stage-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .stage-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .stage-badge { font-size: 12px; font-weight: 800; color: #fff; padding: 3px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; }
+    .stage-badge { font-size: 12px; font-weight: 800; color: #fff; padding: 4px 11px; border-radius: 999px; }
     .stage-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    .mode-switch { display: inline-flex; gap: 4px; background: var(--soft); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
-    .mode-btn { border: none; background: transparent; padding: 6px 11px; font-size: 12px; border-radius: 9px; }
-    .mode-btn.active { background: var(--primary); color: #fff; }
+    .mode-switch { display: inline-flex; gap: 4px; background: var(--school-soft); padding: 4px; border-radius: 12px; border: 1px solid var(--school-border); }
+    .mode-btn { border: none; background: transparent; color: var(--school); padding: 6px 13px; font-size: 12px; border-radius: 9px; }
+    .mode-btn.active { background: var(--school); color: #fff; }
 
     .progress-wrap { margin: 12px 0 16px; }
     .progress-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
     .progress-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.25s ease; }
 
-    /* Mystery Picture Box */
+    /* Mystery Picture Box -> Reveals Real Photograph! */
     .center-col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .picture-box {
-      width: 158px; height: 158px; border-radius: 28px;
-      border: 3px dashed #94a3b8; background: linear-gradient(145deg, #fef9c3, #e0f2fe);
+      width: 176px; height: 176px; border-radius: 24px;
+      border: 3px dashed var(--school-border); background: var(--school-soft);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      position: relative; user-select: none; padding: 10px; text-align: center;
-      transition: transform 0.3s ease, border-color 0.25s ease, background 0.25s ease;
+      position: relative; user-select: none; padding: 12px; text-align: center;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
     }
     .picture-box.revealed {
-      border: 3px solid #10b981;
-      background: linear-gradient(145deg, #ecfdf5, #ffffff);
-      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.22);
+      padding: 0; overflow: hidden;
+      border: 3px solid var(--green);
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.22);
       cursor: pointer;
     }
-    .mystery-caption { font-size: 11px; font-weight: 800; color: #334155; margin-top: 4px; line-height: 1.25; }
+    .mystery-q {
+      width: 54px; height: 54px; border-radius: 16px;
+      background: var(--school); color: #fff;
+      font-size: 28px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 8px;
+    }
+    .mystery-caption { font-size: 12px; font-weight: 800; color: var(--school); line-height: 1.3; }
     .mastered-ribbon {
-      position: absolute; top: -10px; right: -10px;
-      background: #10b981; color: #fff; font-size: 11px; font-weight: 800;
-      padding: 4px 10px; border-radius: 999px; box-shadow: 0 3px 8px rgba(16, 185, 129, 0.35);
+      position: absolute; top: 8px; right: 8px; z-index: 2;
+      background: var(--green); color: #fff; font-size: 11px; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
     }
     .hint-text { font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; }
 
-    /* Unlock Choices */
+    /* Unlock Real Photo Choices */
     .unlock-box {
-      max-width: 520px; margin: 12px auto 0; padding: 12px 14px;
-      border-radius: 18px; background: var(--soft); border: 1px solid var(--border);
+      max-width: 540px; margin: 12px auto 0; padding: 14px;
+      border-radius: 18px; background: var(--school-soft); border: 1px solid var(--school-border);
       text-align: center;
     }
-    .unlock-title { font-size: 12px; font-weight: 800; color: var(--text); margin-bottom: 10px; }
-    .unlock-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .unlock-title { font-size: 13px; font-weight: 800; color: var(--school); margin-bottom: 10px; }
+    .unlock-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .unlock-opt {
-      padding: 10px; border-radius: 18px; border: 2px solid var(--border);
-      background: #fff; min-height: 92px;
+      padding: 4px; border-radius: 16px; border: 3px solid #fff;
+      background: #fff; aspect-ratio: 1 / 1; overflow: hidden;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
     }
-    .unlock-opt:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .unlock-opt:hover { border-color: var(--school); transform: translateY(-2px); }
 
     /* Syllables */
     .syl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 11px; padding: 10px 0; }
     .syl-dot { font-size: 28px; font-weight: 900; color: var(--muted); opacity: 0.45; user-select: none; }
     .syl-tile {
       font-size: clamp(34px, 7vw, 56px); font-weight: 800; letter-spacing: 0.03em;
-      padding: 13px 24px; border-radius: 22px; border: none; color: #fff; user-select: none;
+      padding: 13px 24px; border-radius: 20px; border: none; color: #fff; user-select: none;
     }
     .syl-0 { background: var(--rose); box-shadow: 0 5px 0 var(--rose-dark); }
     .syl-1 { background: #0369a1; box-shadow: 0 5px 0 #0c4a6e; }
@@ -263,26 +265,26 @@
       background: var(--amber-bg); border: 1px solid var(--amber-border);
       text-align: center; display: flex; flex-direction: column; gap: 6px;
     }
-    .dead-helper-title { font-size: 12px; font-weight: 800; color: #78350f; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .dead-helper-title { font-size: 12px; font-weight: 800; color: #78350f; }
     .dead-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-    .dead-chip { padding: 5px 12px; font-size: 14px; }
+    .dead-chip { padding: 6px 14px; font-size: 14px; background: #fff; border-color: var(--amber-border); color: #78350f; }
     .dead-mini { background: #fde047; color: #78350f; padding: 1px 6px; border-radius: 6px; }
 
-    /* CTA Buttons */
-    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 8px; }
-    .btn-blue { background: var(--primary); color: #fff; border: none; box-shadow: 0 4px 0 var(--primary-dark); padding: 10px 16px; font-size: 13px; border-radius: 15px; }
-    .btn-green { background: var(--green); color: #fff; border: none; box-shadow: 0 4px 0 var(--green-dark); padding: 10px 16px; font-size: 13px; border-radius: 15px; }
-    .btn-purple { background: var(--purple); color: #fff; border: none; box-shadow: 0 4px 0 var(--purple-dark); padding: 10px 16px; font-size: 13px; border-radius: 15px; }
-    .btn-gold { background: #d97706; color: #fff; border: none; box-shadow: 0 4px 0 #92400e; padding: 10px 16px; font-size: 13px; border-radius: 15px; }
-    .btn-soft { background: var(--soft); padding: 10px 14px; font-size: 13px; border-radius: 15px; }
+    /* Harmonious Color-Coded Action Buttons (Zero Icons!) */
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 10px; }
+    .btn-blue { background: var(--primary); color: #fff; border: none; box-shadow: 0 4px 0 var(--primary-dark); padding: 11px 18px; font-size: 13px; border-radius: 14px; }
+    .btn-green { background: var(--green); color: #fff; border: none; box-shadow: 0 4px 0 var(--green-dark); padding: 11px 18px; font-size: 13px; border-radius: 14px; }
+    .btn-school { background: var(--school); color: #fff; border: none; box-shadow: 0 4px 0 #1e175c; padding: 11px 18px; font-size: 13px; border-radius: 14px; }
+    .btn-gold { background: #d97706; color: #fff; border: none; box-shadow: 0 4px 0 #92400e; padding: 11px 18px; font-size: 13px; border-radius: 14px; }
+    .btn-soft { background: var(--school-soft); border-color: var(--school-border); color: var(--school); padding: 11px 16px; font-size: 13px; border-radius: 14px; }
 
     .sentence-box {
-      max-width: 540px; margin: 14px auto 0; background: var(--soft);
-      border: 1px solid var(--border); border-radius: 16px; padding: 12px 16px;
+      max-width: 540px; margin: 14px auto 0; background: var(--green-soft);
+      border: 1px solid #6ee7b7; border-radius: 16px; padding: 12px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .sentence-label { font-size: 11px; color: var(--muted); font-weight: 700; }
-    .sentence-text { font-size: 17px; font-weight: 800; }
+    .sentence-label { font-size: 11px; color: #065f46; font-weight: 800; }
+    .sentence-text { font-size: 17px; font-weight: 800; color: var(--text); }
 
     .word-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
     .dots { display: flex; gap: 5px; overflow-x: auto; max-width: 56%; padding: 4px 2px; }
@@ -290,36 +292,42 @@
     .dot.active { width: 22px; }
 
     /* Rakit & Kuis */
-    .drop-zone { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; min-height: 76px; padding: 12px; border-radius: 18px; background: var(--soft); border: 2px dashed var(--border); }
-    .slot-empty { width: 84px; height: 58px; border-radius: 16px; border: 2px dashed #94a3b8; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: var(--muted); }
-    .choice-tile { font-size: 25px; padding: 10px 18px; border-radius: 16px; border-width: 2px; }
+    .drop-zone { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; min-height: 76px; padding: 12px; border-radius: 18px; background: var(--school-soft); border: 2px dashed var(--school-border); }
+    .slot-empty { width: 84px; height: 58px; border-radius: 14px; border: 2px dashed #94a3b8; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: var(--muted); }
+    .choice-tile { font-size: 25px; padding: 10px 18px; border-radius: 15px; border: 2px solid var(--school-border); background: #fff; }
     .feedback { max-width: 520px; margin: 10px auto 0; padding: 10px 14px; border-radius: 14px; text-align: center; font-size: 13px; font-weight: 800; }
-    .fb-ok { background: var(--emerald-bg); border: 1px solid var(--emerald-border); color: #065f46; }
-    .fb-err { background: var(--rose-bg); border: 1px solid var(--rose-border); color: #9f1239; }
+    .fb-ok { background: var(--green-soft); border: 1px solid #6ee7b7; color: #065f46; }
+    .fb-err { background: var(--rose-soft); border: 1px solid #fda4af; color: #9f1239; }
 
-    .quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 640px; margin: 0 auto; }
+    .quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 600px; margin: 0 auto; }
     @media (max-width: 560px) { .quiz-grid { grid-template-columns: 1fr; } }
-    .quiz-opt { padding: 14px; border-radius: 18px; border-width: 2px; background: var(--soft); min-height: 86px; }
-    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt { padding: 10px; border-radius: 18px; border: 3px solid var(--border); background: #fff; min-height: 92px; }
+    .quiz-opt:hover { border-color: var(--school); }
+    .quiz-photo-opt { padding: 4px; aspect-ratio: 1 / 1; overflow: hidden; }
 
     /* Story Stages */
     .story-stage-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     @media (max-width: 680px) { .story-stage-grid { grid-template-columns: repeat(2, 1fr); } }
     .book-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
     @media (max-width: 560px) { .book-grid { grid-template-columns: 1fr; } }
-    .book-card { padding: 14px; border-radius: 16px; text-align: left; background: var(--soft); border: 2px solid var(--border); justify-content: space-between; }
-    .book-card.active { border-color: var(--primary); background: #eff6ff; }
+    .book-card { padding: 12px 14px; border-radius: 16px; text-align: left; background: var(--soft); border: 2px solid var(--border); justify-content: space-between; }
+    .book-card.active { border-color: var(--school); background: var(--school-soft); }
+    .book-thumb { width: 54px; height: 54px; border-radius: 12px; overflow: hidden; flex-shrink: 0; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
     .story-page-box { margin-top: 14px; padding: 18px; border-radius: 20px; background: #fff; border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 14px; }
     .story-words { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
     .story-word-btn { font-size: clamp(22px, 4.5vw, 30px); padding: 8px 14px; border-radius: 14px; border: 2px solid var(--border); background: var(--soft); }
 
     /* 30 Kalimat */
     .kalimat-card { background: var(--soft); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .kalimat-pic { width: 64px; height: 64px; border-radius: 16px; border: 2px dashed #94a3b8; background: #fef9c3; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .kalimat-pic.revealed { border: 2px solid #10b981; background: #ecfdf5; animation: popReveal 0.4s ease; }
+    .kalimat-pic {
+      width: 68px; height: 68px; border-radius: 14px; border: 2px dashed var(--school-border);
+      background: var(--school-soft); color: var(--school); font-size: 22px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
+    }
+    .kalimat-pic.revealed { border: 2px solid var(--green); background: #fff; animation: popReveal 0.35s ease; }
 
     /* Lab */
-    .lab-stage { background: var(--soft); border: 1px solid var(--border); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .lab-stage { background: var(--school-soft); border: 1px solid var(--school-border); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
     .lab-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
     @media (max-width: 720px) { .lab-grid { grid-template-columns: 1fr; } }
     .key-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
@@ -343,7 +351,7 @@
     .student-inputs input::placeholder { color: rgba(255,255,255,0.75); }
     .dash-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
     @media (max-width: 600px) { .dash-summary { grid-template-columns: 1fr; } }
-    .stat-box { background: var(--soft); border: 1px solid var(--border); border-radius: 16px; padding: 14px; text-align: center; }
+    .stat-box { background: var(--school-soft); border: 1px solid var(--school-border); border-radius: 16px; padding: 14px; text-align: center; }
     .stat-val { font-size: 24px; font-weight: 800; color: var(--school); margin: 4px 0; }
     .stat-lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
 
@@ -352,6 +360,7 @@
     .report-row {
       background: var(--soft); border: 1px solid var(--border); border-radius: 16px;
       padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border-left: 5px solid var(--school);
     }
     .predikat-pill { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; display: inline-block; margin-top: 4px; }
 
@@ -366,24 +375,24 @@
       padding: 24px 22px; text-align: center; position: relative; overflow: hidden;
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
       border: 3px solid var(--school-gold);
-      animation: popReveal 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: popReveal 0.32s ease-out;
     }
     .modal-school-bar {
       display: flex; align-items: center; justify-content: center; gap: 10px;
-      padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
     }
-    .modal-stars-big { margin: 12px 0; display: flex; justify-content: center; }
+    .modal-stars-big { margin: 14px 0; display: flex; justify-content: center; }
     .modal-stats {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
-      margin: 12px 0 16px; background: var(--soft); padding: 10px; border-radius: 14px;
+      margin: 14px 0 18px; background: var(--school-soft); padding: 12px; border-radius: 14px;
     }
 
     .confetti-layer { pointer-events: none; position: absolute; inset: 0; overflow: hidden; z-index: 20; }
 
     footer {
       text-align: center; font-size: 12px; font-weight: 700;
-      color: var(--text); background: var(--card); backdrop-filter: blur(8px);
-      padding: 8px 14px; border-radius: 14px; align-self: center;
+      color: var(--school); background: var(--card); backdrop-filter: blur(8px);
+      padding: 8px 16px; border-radius: 14px; align-self: center;
     }
 
     @media print {
@@ -403,26 +412,17 @@
           <div>
             <span class="school-badge">MI MUHAMMADIYAH BASIN • TERAKREDITASI A</span>
             <h1>BacaCepat — Belajar Membaca Anak</h1>
-            <p>30 Bacaan per Tahap • Ilustrasi Kartun Animasi • Penilaian 1–5 Bintang</p>
+            <p>30 Bacaan per Tahap • Foto Asli • Penilaian 1–5 Bintang</p>
           </div>
         </div>
         <div class="controls">
           <button type="button" class="star-box" onclick="setTab('dashboard')" title="Buka Dashboard Penilaian Bintang">
-            <span id="hdr-star-icon"></span>
             <span id="total-stars">0</span> Bintang
           </button>
-          <button type="button" class="pill-btn" onclick="cycleWallpaper()" title="Ganti gambar wallpaper">
-            <span id="hdr-wp-icon"></span> <span id="wp-label">Taman</span>
-          </button>
-          <button type="button" class="pill-btn" onclick="toggleSpeed()">
-            <span id="speed-icon"></span> <span id="speed-label">Pelan</span>
-          </button>
-          <button type="button" class="pill-btn" onclick="toggleSound()">
-            <span id="sound-icon"></span> <span id="sound-label">Suara</span>
-          </button>
-          <button type="button" class="pill-btn" onclick="toggleParentPanel()">
-            <span id="hdr-gear-icon"></span> Atur
-          </button>
+          <button type="button" class="pill-btn" onclick="cycleWallpaper()">Wallpaper: <span id="wp-label">Taman</span></button>
+          <button type="button" class="pill-btn" onclick="toggleSpeed()">Kecepatan: <span id="speed-label">Pelan</span></button>
+          <button type="button" class="pill-btn" onclick="toggleSound()">Suara: <span id="sound-label">Aktif</span></button>
+          <button type="button" class="pill-btn" onclick="toggleParentPanel()">Pengaturan</button>
         </div>
       </div>
 
@@ -433,7 +433,7 @@
             <button type="button" id="opt-case" class="pill-btn" onclick="toggleCase()">Huruf: kecil (bo-la)</button>
             <button type="button" id="opt-pic" class="pill-btn" onclick="toggleHidePic()">Gambar: Sembunyi s.d. Benar</button>
           </div>
-          <button type="button" class="pill-btn" onclick="resetProgress()">Ulang Semua Progres</button>
+          <button type="button" class="pill-btn" style="background:var(--rose-soft);border-color:#fda4af;color:#9f1239;" onclick="resetProgress()">Ulang Semua Progres</button>
         </div>
         <div class="wp-strip">
           <span style="font-size:12px;font-weight:800;color:var(--muted);">Pilih Wallpaper:</span>
@@ -442,17 +442,17 @@
           <button type="button" id="wp-btn-pantai" class="wp-btn" onclick="setWallpaper('pantai')">Pantai Ceria</button>
           <button type="button" id="wp-btn-hutan" class="wp-btn" onclick="setWallpaper('hutan')">Hutan Dongeng</button>
         </div>
-        <p class="parent-tip"><strong>Tips Guru &amp; Orang Tua:</strong> Gambar disembunyikan dulu agar anak benar-benar membaca tulisannya. Setelah anak selesai berlatih di suatu tahap, klik <em>"Selesai &amp; Nilai Tahap"</em> atau selesaikan Kuis untuk melihat <strong>Penilaian 1–5 Bintang</strong> yang otomatis tersimpan di <strong>Dashboard Nilai</strong>.</p>
+        <p class="parent-tip"><strong>Tips Guru &amp; Orang Tua:</strong> Foto disembunyikan dulu agar anak benar-benar membaca tulisannya. Setelah selesai berlatih di suatu tahap, klik <em>"Nilai Tahap Ini"</em> atau selesaikan Kuis untuk melihat <strong>Penilaian 1–5 Bintang</strong> di <strong>Dashboard Nilai</strong>.</p>
       </div>
     </header>
 
-    <!-- MAIN TABS (DENGAN IKON KARTUN ANIMASI) -->
+    <!-- MAIN TABS (WARNA SENADA TANPA IKON) -->
     <nav class="nav-tabs">
-      <button type="button" id="tab-belajar" class="nav-tab active" onclick="setTab('belajar')"></button>
-      <button type="button" id="tab-cerita" class="nav-tab" onclick="setTab('cerita')"></button>
-      <button type="button" id="tab-kalimat" class="nav-tab" onclick="setTab('kalimat')"></button>
-      <button type="button" id="tab-lab" class="nav-tab" onclick="setTab('lab')"></button>
-      <button type="button" id="tab-dashboard" class="nav-tab" onclick="setTab('dashboard')"></button>
+      <button type="button" id="tab-belajar" class="nav-tab active" onclick="setTab('belajar')">Belajar Kata (5×30)</button>
+      <button type="button" id="tab-cerita" class="nav-tab" onclick="setTab('cerita')">Tahapan Cerita</button>
+      <button type="button" id="tab-kalimat" class="nav-tab" onclick="setTab('kalimat')">30 Bacaan Kalimat</button>
+      <button type="button" id="tab-lab" class="nav-tab" onclick="setTab('lab')">Papan Suku Kata</button>
+      <button type="button" id="tab-dashboard" class="nav-tab" onclick="setTab('dashboard')">Dashboard Nilai</button>
     </nav>
 
     <!-- ========================================================= -->
@@ -473,9 +473,9 @@
             <p id="stage-desc" class="stage-desc"></p>
           </div>
           <div class="mode-switch">
-            <button type="button" id="mode-baca" class="mode-btn active" onclick="setMode('baca')"></button>
-            <button type="button" id="mode-rakit" class="mode-btn" onclick="setMode('rakit')"></button>
-            <button type="button" id="mode-kuis" class="mode-btn" onclick="setMode('kuis')"></button>
+            <button type="button" id="mode-baca" class="mode-btn active" onclick="setMode('baca')">Baca</button>
+            <button type="button" id="mode-rakit" class="mode-btn" onclick="setMode('rakit')">Rakit</button>
+            <button type="button" id="mode-kuis" class="mode-btn" onclick="setMode('kuis')">Kuis</button>
           </div>
         </div>
 
@@ -485,8 +485,8 @@
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
               <span id="mastered-text">0/30 Dikuasai</span>
               <span id="stage-star-live"></span>
-              <button type="button" class="pill-btn" style="padding:4px 10px;background:var(--amber-bg);border-color:var(--amber-border);color:#78350f;" onclick="evaluateWordStage()">
-                <span id="btn-eval-icon"></span> Nilai Tahap Ini
+              <button type="button" class="pill-btn" style="padding:5px 11px;background:var(--amber-bg);border-color:var(--amber-border);color:#78350f;" onclick="evaluateWordStage()">
+                Nilai Tahap Ini
               </button>
             </div>
           </div>
@@ -498,10 +498,10 @@
           <div class="center-col">
             <div id="picture-box" class="picture-box" onclick="onPictureBoxClick()">
               <div id="pic-mystery">
-                <div id="mystery-cartoon"></div>
+                <div class="mystery-q">?</div>
                 <div class="mystery-caption">Baca dulu ya!<br/>Benar = Gambar Muncul</div>
               </div>
-              <div id="word-cartoon" class="hidden anim-reveal"></div>
+              <img id="word-photo" class="real-photo hidden anim-reveal" src="" alt="" />
               <span id="mastered-ribbon" class="mastered-ribbon hidden">Benar!</span>
             </div>
             <p id="word-hint" class="hint-text"></p>
@@ -510,20 +510,20 @@
           <div id="syl-row" class="syl-row"></div>
 
           <div id="dead-helper" class="dead-helper hidden">
-            <div class="dead-helper-title" id="dead-helper-title"></div>
+            <div class="dead-helper-title">Trik Membaca Huruf Mati:</div>
             <div id="dead-steps" class="dead-steps"></div>
           </div>
 
           <div id="unlock-box" class="unlock-box">
-            <div class="unlock-title">Sudah dibaca? Pilih gambar kartun yang cocok untuk membuka kotak misteri!</div>
+            <div class="unlock-title">Sudah dibaca? Pilih foto yang cocok untuk membuka gambar!</div>
             <div id="unlock-choices" class="unlock-choices"></div>
             <div id="unlock-fb" class="feedback hidden"></div>
           </div>
 
           <div class="cta-row">
-            <button type="button" id="btn-eja" class="btn-soft" onclick="speakBySyllable()"></button>
-            <button type="button" id="btn-dengar" class="btn-blue" onclick="speakCurrentWord()"></button>
-            <button type="button" id="btn-master" class="btn-green" onclick="markCorrectAndReveal()"></button>
+            <button type="button" class="btn-soft" onclick="speakBySyllable()">Eja per Suku Kata</button>
+            <button type="button" class="btn-blue" onclick="speakCurrentWord()">Dengar Kata</button>
+            <button type="button" id="btn-master" class="btn-green" onclick="markCorrectAndReveal()">Benar! Buka Gambar</button>
           </div>
 
           <div id="sentence-box" class="sentence-box hidden">
@@ -531,28 +531,28 @@
               <div class="sentence-label">Hebat! Sekarang coba baca kalimat pendeknya:</div>
               <div id="word-sentence" class="sentence-text"></div>
             </div>
-            <button type="button" id="btn-sent-audio" class="pill-btn" style="padding:8px 10px;" onclick="speakCurrentSentence()"></button>
+            <button type="button" class="btn-green" style="padding:8px 13px;font-size:12px;" onclick="speakCurrentSentence()">Dengar Kalimat</button>
           </div>
 
           <div class="word-nav">
-            <button type="button" class="btn-soft" style="padding:9px 14px;" onclick="prevWord()">← Sebelumnya</button>
+            <button type="button" class="btn-soft" style="padding:9px 14px;" onclick="prevWord()">Sebelumnya</button>
             <div id="word-dots" class="dots"></div>
-            <button type="button" class="btn-green" style="padding:9px 16px;" onclick="nextWord()">Selanjutnya →</button>
+            <button type="button" class="btn-green" style="padding:9px 16px;" onclick="nextWord()">Selanjutnya</button>
           </div>
         </div>
 
         <!-- SUB-MODE B: RAKIT -->
         <div id="panel-rakit" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
           <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;">
-            <div id="rakit-pic-box" class="picture-box" style="width:120px;height:120px;">
+            <div id="rakit-pic-box" class="picture-box" style="width:132px;height:132px;">
               <div id="rakit-mystery">
-                <div id="rakit-mystery-icon"></div>
-                <div style="font-size:10px;font-weight:800;color:#334155;">Susun Benar!</div>
+                <div class="mystery-q" style="width:42px;height:42px;font-size:22px;margin-bottom:4px;">?</div>
+                <div style="font-size:11px;font-weight:800;color:var(--school);">Susun Benar!</div>
               </div>
-              <div id="rakit-cartoon" class="hidden anim-reveal"></div>
+              <img id="rakit-photo" class="real-photo hidden anim-reveal" src="" alt="" />
             </div>
             <div>
-              <button type="button" id="btn-rakit-audio" class="btn-blue" onclick="speakRakit()"></button>
+              <button type="button" class="btn-blue" onclick="speakRakit()">Dengar Kata</button>
               <p id="rakit-clue" style="font-size:12px;color:var(--muted);margin-top:6px;max-width:230px;"></p>
             </div>
           </div>
@@ -562,7 +562,7 @@
           <div id="rakit-choices" class="syl-row"></div>
           <div style="display:flex;justify-content:center;gap:10px;padding-top:10px;border-top:1px solid var(--border);">
             <button type="button" class="btn-soft" onclick="resetRakit()">Ulang Susunan</button>
-            <button type="button" class="btn-green" onclick="nextRakit()">Kata Berikutnya →</button>
+            <button type="button" class="btn-green" onclick="nextRakit()">Kata Berikutnya</button>
           </div>
         </div>
 
@@ -571,22 +571,21 @@
           <div id="kuis-active" style="display:flex;flex-direction:column;gap:16px;">
             <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">
               <span id="kuis-step" class="pill-btn">Soal 1 / 5</span>
-              <span id="kuis-score" class="pill-btn" style="background:var(--emerald-bg);border-color:var(--emerald-border);color:#065f46;">Benar: 0</span>
+              <span id="kuis-score" class="pill-btn" style="background:var(--green-soft);border-color:#6ee7b7;color:#065f46;">Benar: 0</span>
             </div>
-            <p id="kuis-prompt" style="text-align:center;font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;"></p>
+            <p id="kuis-prompt" style="text-align:center;font-size:13px;font-weight:800;color:var(--school);text-transform:uppercase;"></p>
             <div id="kuis-stim" class="syl-row"></div>
             <div id="kuis-opts" class="quiz-grid"></div>
             <div id="kuis-fb" class="feedback hidden"></div>
           </div>
           <div id="kuis-result" class="hidden" style="text-align:center;padding:18px 8px;">
-            <div id="kuis-trophy"></div>
-            <h3 id="kuis-res-title" style="font-size:21px;font-weight:800;margin-top:8px;"></h3>
-            <div id="kuis-res-stars" style="margin:10px 0;"></div>
+            <h3 id="kuis-res-title" style="font-size:21px;font-weight:800;color:var(--school);"></h3>
+            <div id="kuis-res-stars" style="margin:12px 0;"></div>
             <p id="kuis-res-desc" style="font-size:14px;color:var(--muted);margin:6px auto 18px;max-width:420px;"></p>
             <div class="cta-row">
               <button type="button" class="btn-blue" onclick="startQuiz()">Main Kuis Lagi</button>
               <button type="button" class="btn-gold" onclick="setTab('dashboard')">Lihat Dashboard Nilai</button>
-              <button type="button" class="btn-green" onclick="goNextLevel()">Lanjut Tahap Berikutnya →</button>
+              <button type="button" class="btn-green" onclick="goNextLevel()">Lanjut Tahap Berikutnya</button>
             </div>
           </div>
         </div>
@@ -616,41 +615,41 @@
 
         <div id="story-reader" class="story-page-box">
           <div style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;">
-            <span id="book-title-active" style="color:var(--school);"></span>
+            <span id="book-title-active" style="color:var(--school);font-size:15px;"></span>
             <span id="book-page-num" class="pill-btn">Halaman 1 / 4</span>
           </div>
 
-          <div id="story-pic-box" class="picture-box" style="width:146px;height:146px;">
+          <div id="story-pic-box" class="picture-box" style="width:168px;height:168px;">
             <div id="story-pic-mystery">
-              <div id="story-mystery-icon"></div>
+              <div class="mystery-q">?</div>
               <div class="mystery-caption">Baca kalimat dulu<br/>untuk buka gambar!</div>
             </div>
-            <div id="story-pic-cartoon" class="hidden anim-reveal"></div>
+            <img id="story-pic-photo" class="real-photo hidden anim-reveal" src="" alt="" />
             <span id="story-pic-ribbon" class="mastered-ribbon hidden">Terbuka!</span>
           </div>
 
           <div id="story-page-words" class="story-words"></div>
 
           <div id="story-unlock-wrap" class="unlock-box" style="width:100%;margin-top:4px;">
-            <div class="unlock-title">Gambar kartun mana yang sesuai dengan bacaan halaman ini?</div>
+            <div class="unlock-title">Foto mana yang sesuai dengan bacaan halaman ini?</div>
             <div id="story-unlock-choices" class="unlock-choices"></div>
             <div id="story-unlock-fb" class="feedback hidden"></div>
           </div>
 
           <div id="story-quiz-wrap" class="hidden" style="width:100%;text-align:center;padding:8px 0;">
-            <div id="story-quiz-trophy"></div>
-            <h3 id="story-quiz-q" style="font-size:17px;font-weight:800;margin:8px 0 12px;"></h3>
+            <span class="stage-badge" style="background:var(--school);margin-bottom:8px;display:inline-block;">Kuis Pemahaman Cerita</span>
+            <h3 id="story-quiz-q" style="font-size:17px;font-weight:800;margin:8px 0 14px;"></h3>
             <div id="story-quiz-opts" class="quiz-grid"></div>
             <div id="story-quiz-fb" class="feedback hidden"></div>
           </div>
 
           <div class="cta-row" style="width:100%;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);">
-            <button type="button" class="btn-soft" onclick="prevStoryPage()">← Sebelumnya</button>
+            <button type="button" class="btn-soft" onclick="prevStoryPage()">Halaman Sebelumnya</button>
             <div class="controls">
-              <button type="button" id="btn-story-audio" class="btn-blue" onclick="playStoryPageAudio()"></button>
-              <button type="button" id="btn-story-reveal" class="btn-purple" onclick="revealStoryPageDirect()"></button>
+              <button type="button" class="btn-blue" onclick="playStoryPageAudio()">Baca Halaman</button>
+              <button type="button" id="btn-story-reveal" class="btn-school" onclick="revealStoryPageDirect()">Benar! Buka Gambar</button>
             </div>
-            <button type="button" id="btn-story-next" class="btn-green" onclick="nextStoryPage()">Halaman Berikutnya →</button>
+            <button type="button" id="btn-story-next" class="btn-green" onclick="nextStoryPage()">Halaman Berikutnya</button>
           </div>
         </div>
       </div>
@@ -663,7 +662,7 @@
       <div class="stage-head">
         <div>
           <h2 style="font-size:18px;font-weight:800;">30 Bacaan Kalimat Pendek</h2>
-          <p class="stage-desc">30 kalimat bacaan (10 Mudah, 10 Huruf Mati, 10 Mahir). Gambar kartun tersembunyi dulu — klik <strong>Benar! Buka</strong> setelah anak membacanya.</p>
+          <p class="stage-desc">30 kalimat bacaan (10 Mudah, 10 Huruf Mati, 10 Mahir). Foto tersembunyi dulu — klik <strong>Benar! Buka</strong> setelah anak membacanya.</p>
         </div>
         <div class="controls">
           <div class="mode-switch">
@@ -671,7 +670,7 @@
             <button type="button" id="kt-1" class="mode-btn" onclick="setKalimatTier(1)">11–20 Huruf Mati</button>
             <button type="button" id="kt-2" class="mode-btn" onclick="setKalimatTier(2)">21–30 Mahir</button>
           </div>
-          <button type="button" class="btn-gold" style="padding:7px 12px;font-size:12px;" onclick="evaluateKalimatStage()">Nilai Tahap Kalimat</button>
+          <button type="button" class="btn-gold" style="padding:7px 13px;font-size:12px;" onclick="evaluateKalimatStage()">Nilai Tahap Kalimat</button>
         </div>
       </div>
       <div id="kalimat-list" style="display:flex;flex-direction:column;gap:10px;"></div>
@@ -686,11 +685,11 @@
           <h2 style="font-size:18px;font-weight:800;">Papan Suku Kata &amp; Huruf Mati</h2>
           <p class="stage-desc">Gabungkan huruf depan, vokal, dan huruf mati untuk melatih bunyi suku kata secara langsung.</p>
         </div>
-        <button type="button" id="btn-lab-audio" class="btn-blue" onclick="speakLab()"></button>
+        <button type="button" class="btn-blue" onclick="speakLab()">Bunyikan Suku Kata</button>
       </div>
 
       <div class="lab-stage">
-        <div id="lab-formula" style="font-size:13px;font-weight:800;color:var(--muted);">b + a = ba</div>
+        <div id="lab-formula" style="font-size:13px;font-weight:800;color:var(--school);">b + a = ba</div>
         <button type="button" id="lab-tile" class="syl-tile syl-0" onclick="speakLab()">ba</button>
         <div class="cta-row">
           <button type="button" class="btn-green" onclick="addLabWord()">+ Tambahkan ke Papan Kata</button>
@@ -742,7 +741,7 @@
           </div>
         </div>
         <div class="no-print">
-          <button type="button" id="btn-print-rapor" class="btn-gold" onclick="window.print()"></button>
+          <button type="button" class="btn-gold" onclick="window.print()">Cetak Rapor</button>
         </div>
       </div>
 
@@ -764,12 +763,12 @@
         </div>
       </div>
 
-      <h3 style="font-size:15px;font-weight:800;margin-top:18px;">Penilaian Per Tahapan Membaca (1–5 Bintang)</h3>
+      <h3 style="font-size:15px;font-weight:800;margin-top:18px;color:var(--school);">Penilaian Per Tahapan Membaca (1–5 Bintang)</h3>
       <p style="font-size:12px;color:var(--muted);margin-top:2px;">Setiap tahapan menampilkan penilaian 1 sampai 5 bintang sesuai ketepatan dan penyelesaian membaca anak.</p>
       <div id="report-grid" class="report-grid"></div>
     </section>
 
-    <footer>MI Muhammadiyah Basin • Ketuk suku kata untuk mendengar bunyi • Keyboard: Spasi (Baca), ← / → (Ganti Bacaan)</footer>
+    <footer>MI Muhammadiyah Basin • Ketuk suku kata untuk mendengar bunyi • Keyboard: Spasi (Baca), Panah Kiri/Kanan (Ganti Bacaan)</footer>
   </div>
 
   <!-- MODAL PENILAIAN TAHAP (1–5 BINTANG) -->
@@ -777,16 +776,15 @@
     <div class="modal-card">
       <div id="confetti-modal" class="confetti-layer"></div>
       <div class="modal-school-bar">
-        <img src="./logo-sekolah.png" alt="Logo MI Muhammadiyah Basin" style="width:36px;height:42px;object-fit:contain;" />
+        <img src="./logo-sekolah.png" alt="Logo MI Muhammadiyah Basin" style="width:40px;height:46px;object-fit:contain;" />
         <div style="text-align:left;">
           <div style="font-size:10px;font-weight:800;color:var(--school);">MI MUHAMMADIYAH BASIN</div>
-          <div style="font-size:13px;font-weight:800;">Kartu Penilaian Tahap Membaca</div>
+          <div style="font-size:14px;font-weight:800;">Kartu Penilaian Tahap Membaca</div>
         </div>
       </div>
 
-      <div id="modal-cartoon" style="display:flex;justify-content:center;margin-bottom:6px;"></div>
       <div id="modal-stage-name" style="font-size:13px;font-weight:800;color:var(--primary);"></div>
-      <h3 id="modal-predikat" style="font-size:22px;font-weight:800;margin-top:2px;"></h3>
+      <h3 id="modal-predikat" style="font-size:22px;font-weight:800;margin-top:4px;color:var(--school);"></h3>
 
       <div id="modal-stars" class="modal-stars-big"></div>
       <p id="modal-message" style="font-size:13px;color:var(--muted);"></p>
@@ -805,21 +803,42 @@
       <div class="cta-row">
         <button type="button" class="btn-soft" onclick="closeEvalModal()">Tutup</button>
         <button type="button" class="btn-gold" onclick="closeEvalModal();setTab('dashboard');">Lihat Dashboard Nilai</button>
-        <button type="button" id="modal-next-btn" class="btn-green" onclick="modalNextAction()">Tahap Berikutnya →</button>
+        <button type="button" id="modal-next-btn" class="btn-green" onclick="modalNextAction()">Tahap Berikutnya</button>
       </div>
     </div>
   </div>
 
-  <script src="./cartoons.js"></script>
   <script>
-    const C = window.CARTOONS;
+    // =========================================================================
+    // HELPER FOTO ASLI & BINTANG PENILAIAN 1–5
+    // =========================================================================
+    function photoUrl(word) {
+      return `./images/${word}.jpg`;
+    }
+
+    function renderStars(count, size = 20, animated = false) {
+      let out = '<span class="stars-row" aria-label="' + count + ' dari 5 bintang">';
+      for (let i = 1; i <= 5; i++) {
+        const on = i <= count;
+        const fill = on ? '#facc15' : '#e2e8f0';
+        const stroke = on ? '#b45309' : '#94a3b8';
+        const delay = animated && on ? `style="animation-delay:${i * 100}ms"` : '';
+        out += `<span class="${on && animated ? 'star-pop' : ''}" ${delay}>
+          <svg class="star-svg" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="12,2 15,9 22,9.7 16.8,14.5 18.2,21.5 12,18 5.8,21.5 7.2,14.5 2,9.7 9,9"
+                     fill="${fill}" stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </span>`;
+      }
+      return out + '</span>';
+    }
 
     // =========================================================================
-    // 1. KURIKULUM 5 TAHAP × 30 KATA BACAAN (150 KATA KBBI + KARTUN ANIMASI)
+    // 1. KURIKULUM 5 TAHAP × 30 KATA BACAAN (150 KATA KBBI + FOTO ASLI)
     // =========================================================================
     const LEVELS = [
       {
-        id: 'lvl1', short: 'Tahap 1', title: '2 Suku Kata Mudah', badge: '30 Kata • KV-KV', color: '#e11d48', icon: 'seedling',
+        id: 'lvl1', short: 'Tahap 1', title: '2 Suku Kata Mudah', badge: '30 Kata • KV-KV', color: '#e11d48', tint: '#fff1f2',
         desc: '30 kata pendek 2 suku kata terbuka yang paling akrab di sekitar anak.',
         words: [
           { word:'bola', syls:['bo','la'], sentence:'Bola ini bulat.' },
@@ -855,7 +874,7 @@
         ]
       },
       {
-        id: 'lvl2', short: 'Tahap 2', title: '3 Suku Kata Lancar', badge: '30 Kata • KV-KV-KV', color: '#0369a1', icon: 'leaf',
+        id: 'lvl2', short: 'Tahap 2', title: '3 Suku Kata Lancar', badge: '30 Kata • KV-KV-KV', color: '#0369a1', tint: '#f0f9ff',
         desc: '30 kata 3 suku kata terbuka untuk melatih kelancaran membaca tanpa mengeja.',
         words: [
           { word:'sepatu', syls:['se','pa','tu'], sentence:'Sepatu adik baru.' },
@@ -891,7 +910,7 @@
         ]
       },
       {
-        id: 'lvl3', short: 'Tahap 3', title: 'Huruf Mati Akhir', badge: '30 Kata • Akhiran', color: '#b45309', icon: 'sunflower',
+        id: 'lvl3', short: 'Tahap 3', title: 'Huruf Mati Akhir', badge: '30 Kata • Akhiran', color: '#b45309', tint: '#fffbeb',
         desc: '30 kata dengan huruf mati (konsonan penutup) di akhir seperti -n, -l, -r, -t, -h, -k, -s, -m.',
         words: [
           { word:'balon', syls:['ba',{base:'lo',dead:'n'}], sentence:'Balon terbang tinggi.' },
@@ -927,7 +946,7 @@
         ]
       },
       {
-        id: 'lvl4', short: 'Tahap 4', title: 'Huruf Mati Tengah', badge: '30 Kata • KVK', color: '#047857', icon: 'tree',
+        id: 'lvl4', short: 'Tahap 4', title: 'Huruf Mati Tengah', badge: '30 Kata • KVK', color: '#047857', tint: '#ecfdf5',
         desc: '30 kata dengan huruf mati di tengah kata dan kombinasi dua huruf mati.',
         words: [
           { word:'lampu', syls:[{base:'la',dead:'m'},'pu'], sentence:'Lampu kamar terang.' },
@@ -963,7 +982,7 @@
         ]
       },
       {
-        id: 'lvl5', short: 'Tahap 5', title: 'Bunyi ng & ny', badge: '30 Kata • Rangkap', color: '#7c3aed', icon: 'spark_star',
+        id: 'lvl5', short: 'Tahap 5', title: 'Bunyi ng & ny', badge: '30 Kata • Rangkap', color: '#6d28d9', tint: '#f5f3ff',
         desc: '30 kata dengan bunyi sengau ng & ny agar anak siap membaca buku cerita!',
         words: [
           { word:'burung', syls:['bu',{base:'ru',dead:'ng'}], sentence:'Burung terbang bebas.' },
@@ -1047,7 +1066,7 @@
     // =========================================================================
     const STORY_STAGES = [
       {
-        id: 'cs1', short: 'Cerita 1', title: 'Cerita 2 Suku Kata', badge: 'Pemula', color: '#e11d48', icon: 'chick',
+        id: 'cs1', short: 'Cerita 1', title: 'Cerita 2 Suku Kata', badge: 'Pemula', color: '#e11d48', tint: '#fff1f2',
         desc: 'Cerita super singkat memakai kata 2 suku kata terbuka.',
         books: [
           {
@@ -1073,7 +1092,7 @@
         ]
       },
       {
-        id: 'cs2', short: 'Cerita 2', title: 'Cerita 3 Suku Kata', badge: 'Mulai Lancar', color: '#0369a1', icon: 'bike',
+        id: 'cs2', short: 'Cerita 2', title: 'Cerita 3 Suku Kata', badge: 'Mulai Lancar', color: '#0369a1', tint: '#f0f9ff',
         desc: 'Cerita pendek yang mulai memadukan 2 dan 3 suku kata terbuka.',
         books: [
           {
@@ -1099,7 +1118,7 @@
         ]
       },
       {
-        id: 'cs3', short: 'Cerita 3', title: 'Cerita Huruf Mati', badge: 'Lancar', color: '#047857', icon: 'balloon_sm',
+        id: 'cs3', short: 'Cerita 3', title: 'Cerita Huruf Mati', badge: 'Lancar', color: '#047857', tint: '#ecfdf5',
         desc: 'Cerita seru dengan kata berhuruf mati akhir dan tengah.',
         books: [
           {
@@ -1125,7 +1144,7 @@
         ]
       },
       {
-        id: 'cs4', short: 'Cerita 4', title: 'Cerita Lengkap ng & ny', badge: 'Mahir', color: '#7c3aed', icon: 'rainbow_sm',
+        id: 'cs4', short: 'Cerita 4', title: 'Cerita Lengkap ng & ny', badge: 'Mahir', color: '#6d28d9', tint: '#f5f3ff',
         desc: 'Cerita lengkap berjenjang dengan bunyi ng, ny, dan huruf mati.',
         books: [
           {
@@ -1171,27 +1190,21 @@
       wallpaper: 'taman',
       stars: 0,
       mastered: {},
-      // Penilaian per tahap: { lvl1: { stars: 1..5, acc: 0..100, right: n, wrong: n } }
       stageStats: {},
       stageRatings: {},
       studentName: '',
       studentClass: '',
-      // Rakit & Kuis
       rakitIdx: 0, rakitTiles: [], rakitPicked: [], rakitDone: false,
       quizQ: [], quizI: 0, quizScore: 0, quizLock: false,
-      // Tahapan Cerita
       storyStage: 0, bookIdx: 0, pageIdx: 0,
       storyRevealed: {}, storyDone: {}, storyQuizAnswered: false,
-      // 30 Kalimat
       kalimatTier: 0, kalimatRevealed: {},
-      // Lab
       labC: 'b', labV: 'a', labD: '', customSyls: [],
-      // Modal next action
       modalNext: null
     };
 
     try {
-      const saved = JSON.parse(localStorage.getItem('bacacepat_mim_v3') || '{}');
+      const saved = JSON.parse(localStorage.getItem('bacacepat_mim_v4') || '{}');
       Object.assign(S, {
         stars: saved.stars || 0,
         mastered: saved.mastered || {},
@@ -1207,7 +1220,7 @@
 
     function save() {
       try {
-        localStorage.setItem('bacacepat_mim_v3', JSON.stringify({
+        localStorage.setItem('bacacepat_mim_v4', JSON.stringify({
           stars: S.stars, mastered: S.mastered, storyDone: S.storyDone,
           kalimatRevealed: S.kalimatRevealed, stageStats: S.stageStats,
           stageRatings: S.stageRatings, studentName: S.studentName,
@@ -1254,10 +1267,9 @@
       saveStageRating(stageId, stars, acc);
       const p = getPredikat(stars);
       S.modalNext = nextFn || null;
-      $('modal-cartoon').innerHTML = C.getUiCartoon(stars >= 4 ? 'dashboard' : 'spark_star', 76);
       $('modal-stage-name').textContent = stageTitle;
       $('modal-predikat').textContent = p.text;
-      $('modal-stars').innerHTML = C.renderStars(stars, 42, true);
+      $('modal-stars').innerHTML = renderStars(stars, 42, true);
       $('modal-message').textContent = p.msg;
       $('modal-rating-text').textContent = `${stars} / 5 Bintang`;
       $('modal-acc-text').textContent = `${acc}%`;
@@ -1335,7 +1347,7 @@
     function spawnConfetti(layerId = 'confetti-main') {
       const layer = $(layerId);
       if (!layer) return;
-      const cols = ['#e11d48', '#0284c7', '#059669', '#f59e0b', '#7c3aed'];
+      const cols = ['#e11d48', '#0284c7', '#059669', '#f59e0b', '#6d28d9'];
       for (let i = 0; i < 18; i++) {
         const d = document.createElement('span');
         d.style.cssText = `position:absolute;left:${15 + Math.random()*70}%;top:${8 + Math.random()*18}%;width:${7 + Math.random()*6}px;height:${7 + Math.random()*6}px;border-radius:99px;background:${cols[i%cols.length]};animation:confettiFall ${0.7 + Math.random()*0.45}s ease-out forwards;`;
@@ -1357,42 +1369,8 @@
     function addStars(n) { S.stars += n; save(); $('total-stars').textContent = S.stars; }
 
     // =========================================================================
-    // 6. INIT STATIC CARTOON COMMAND ICONS & GLOBAL CONTROLS
+    // 6. GLOBAL CONTROLS
     // =========================================================================
-    function mountStaticIcons() {
-      $('hdr-star-icon').innerHTML = C.getUiCartoon('star_on', 19);
-      $('hdr-wp-icon').innerHTML = C.getUiCartoon('palette', 18);
-      $('hdr-gear-icon').innerHTML = C.getUiCartoon('gear', 18);
-      $('speed-icon').innerHTML = C.getUiCartoon(S.slow ? 'turtle' : 'rabbit', 19);
-      $('sound-icon').innerHTML = C.getUiCartoon(S.sound ? 'speaker' : 'speaker_off', 18);
-
-      $('tab-belajar').innerHTML = `${C.getUiCartoon('book', 22)} Belajar Kata (5×30)`;
-      $('tab-cerita').innerHTML = `${C.getUiCartoon('story', 22)} Tahapan Cerita`;
-      $('tab-kalimat').innerHTML = `${C.getUiCartoon('sentences', 22)} 30 Bacaan Kalimat`;
-      $('tab-lab').innerHTML = `${C.getUiCartoon('piano', 22)} Papan Suku Kata`;
-      $('tab-dashboard').innerHTML = `${C.getUiCartoon('dashboard', 22)} Dashboard Nilai`;
-
-      $('mode-baca').innerHTML = `${C.getUiCartoon('speaker', 16)} Baca`;
-      $('mode-rakit').innerHTML = `${C.getUiCartoon('puzzle', 16)} Rakit`;
-      $('mode-kuis').innerHTML = `${C.getUiCartoon('quiz', 16)} Kuis`;
-
-      $('btn-eval-icon').innerHTML = C.getUiCartoon('dashboard', 16);
-      $('mystery-cartoon').innerHTML = C.getUiCartoon('gift', 62);
-      $('rakit-mystery-icon').innerHTML = C.getUiCartoon('gift', 48);
-      $('story-mystery-icon').innerHTML = C.getUiCartoon('book', 54);
-      $('dead-helper-title').innerHTML = `${C.getUiCartoon('lightbulb', 18)} Trik Membaca Huruf Mati:`;
-
-      $('btn-eja').innerHTML = `${C.getUiCartoon('tap', 20)} Eja per Suku Kata`;
-      $('btn-dengar').innerHTML = `${C.getUiCartoon('speaker', 20)} Dengar Kata`;
-      $('btn-sent-audio').innerHTML = C.getUiCartoon('speaker', 22);
-      $('btn-rakit-audio').innerHTML = `${C.getUiCartoon('speaker', 20)} Dengar Kata`;
-      $('btn-story-audio').innerHTML = `${C.getUiCartoon('speaker', 18)} Baca Halaman`;
-      $('btn-story-reveal').innerHTML = `${C.getUiCartoon('check', 18)} Benar! Buka`;
-      $('btn-lab-audio').innerHTML = `${C.getUiCartoon('speaker', 18)} Bunyikan`;
-      $('btn-print-rapor').innerHTML = `${C.getUiCartoon('print', 18)} Cetak Rapor`;
-      $('story-quiz-trophy').innerHTML = C.getUiCartoon('dashboard', 58);
-    }
-
     function setWallpaper(wp) {
       S.wallpaper = wp;
       document.body.className = 'wp-' + wp;
@@ -1413,18 +1391,8 @@
       if (t === 'lab') renderLab();
       if (t === 'dashboard') renderDashboard();
     }
-    function toggleSpeed() {
-      S.slow = !S.slow;
-      $('speed-icon').innerHTML = C.getUiCartoon(S.slow ? 'turtle' : 'rabbit', 19);
-      $('speed-label').textContent = S.slow ? 'Pelan' : 'Normal';
-      beep(587);
-    }
-    function toggleSound() {
-      S.sound = !S.sound;
-      $('sound-icon').innerHTML = C.getUiCartoon(S.sound ? 'speaker' : 'speaker_off', 18);
-      $('sound-label').textContent = S.sound ? 'Suara' : 'Bisu';
-      if (S.sound) beep(659);
-    }
+    function toggleSpeed() { S.slow = !S.slow; $('speed-label').textContent = S.slow ? 'Pelan' : 'Normal'; beep(587); }
+    function toggleSound() { S.sound = !S.sound; $('sound-label').textContent = S.sound ? 'Aktif' : 'Bisu'; if (S.sound) beep(659); }
     function toggleParentPanel() { $('parent-panel').classList.toggle('hidden'); }
     function toggleColor() { S.color = !S.color; $('opt-color').textContent = S.color ? 'Warna Suku Kata: Aktif' : 'Warna Suku Kata: Polos'; refreshAll(); }
     function toggleCase() { S.upper = !S.upper; $('opt-case').textContent = S.upper ? 'Huruf: BESAR (BO-LA)' : 'Huruf: kecil (bo-la)'; refreshAll(); }
@@ -1454,21 +1422,21 @@
     }
 
     // =========================================================================
-    // 7. BELAJAR KATA (5 TAHAP × 30 KATA)
+    // 7. BELAJAR KATA (5 TAHAP × 30 KATA + FOTO ASLI)
     // =========================================================================
     function renderLevels() {
       $('level-grid').innerHTML = LEVELS.map((l, i) => {
         const d = doneCount(l), pct = Math.round((d / l.words.length) * 100);
         const r = S.stageRatings[l.id] ? S.stageRatings[l.id].stars : 0;
+        const active = i === S.lvl;
         return `
-          <button type="button" class="lvl-btn ${i === S.lvl ? 'active' : ''}" style="${i === S.lvl ? `border-color:${l.color}` : ''}" onclick="selectLevel(${i})">
-            <div class="lvl-head">
-              ${C.getUiCartoon(l.icon, 24)}
-              <span class="lvl-tag" style="background:${l.color};">${l.short}</span>
-            </div>
+          <button type="button" class="lvl-btn ${active ? 'active' : ''}"
+                  style="background:${active ? l.tint : 'var(--card)'};border-color:${active ? l.color : 'rgba(255,255,255,0.9)'};"
+                  onclick="selectLevel(${i})">
+            <span class="lvl-tag" style="background:${l.color};">${l.short}</span>
             <div>
-              <div class="lvl-name">${l.title}</div>
-              <div style="margin-top:4px;">${C.renderStars(r, 14)}</div>
+              <div class="lvl-name" style="color:${active ? l.color : 'var(--text)'};">${l.title}</div>
+              <div style="margin-top:4px;">${renderStars(r, 14)}</div>
               <div class="mini-bar-wrap">
                 <div class="mini-bar"><div style="width:${pct}%;background:${l.color};"></div></div>
                 <span class="mini-count">${d}/${l.words.length}</span>
@@ -1488,7 +1456,7 @@
     function goNextLevel() { S.mode = 'baca'; selectLevel((S.lvl + 1) % LEVELS.length); setMode('baca'); }
     function renderStageHead() {
       const l = LEVELS[S.lvl];
-      $('stage-badge').innerHTML = `${C.getUiCartoon(l.icon, 16)} ${l.badge}`;
+      $('stage-badge').textContent = l.badge;
       $('stage-badge').style.background = l.color;
       $('stage-title').textContent = l.title;
       $('stage-desc').textContent = l.desc;
@@ -1518,14 +1486,16 @@
 
       $('progress-text').textContent = `Bacaan ${S.word + 1} dari ${l.words.length}`;
       $('mastered-text').textContent = `${doneCount(l)}/${l.words.length} Dikuasai`;
-      $('stage-star-live').innerHTML = C.renderStars(rating, 16);
+      $('stage-star-live').innerHTML = renderStars(rating, 16);
       $('progress-fill').style.width = Math.round(((S.word + 1) / l.words.length) * 100) + '%';
 
       const box = $('picture-box');
       box.classList.toggle('revealed', isRevealed);
       $('pic-mystery').classList.toggle('hidden', isRevealed);
-      $('word-cartoon').innerHTML = C.getWordCartoon(w.word, 120);
-      $('word-cartoon').classList.toggle('hidden', !isRevealed);
+      const photoEl = $('word-photo');
+      photoEl.src = photoUrl(w.word);
+      photoEl.alt = w.word;
+      photoEl.classList.toggle('hidden', !isRevealed);
       $('mastered-ribbon').classList.toggle('hidden', !isRevealed);
 
       const hasDead = w.syls.some(s => typeof s === 'object' && s.dead);
@@ -1546,8 +1516,8 @@
         $('dead-steps').innerHTML = deadSyls.map(ds => {
           const full = sylText(ds);
           const expr = ds.base
-            ? `${fmt(ds.base)} + <span class="dead-mini">${fmt(ds.dead)}</span> → <u>${fmt(full)}</u> ${C.getUiCartoon('speaker', 15)}`
-            : `<span class="dead-mini">${fmt(ds.dead)}</span> + ${fmt(ds.tail)} → <u>${fmt(full)}</u> ${C.getUiCartoon('speaker', 15)}`;
+            ? `${fmt(ds.base)} + <span class="dead-mini">${fmt(ds.dead)}</span> → <u>${fmt(full)}</u>`
+            : `<span class="dead-mini">${fmt(ds.dead)}</span> + ${fmt(ds.tail)} → <u>${fmt(full)}</u>`;
           return `<button type="button" class="dead-chip" onclick="speak('${full}')">${expr}</button>`;
         }).join('');
       }
@@ -1557,7 +1527,7 @@
       if (!isRevealed) {
         $('unlock-choices').innerHTML = S.unlockChoices.map((opt, idx) => `
           <button id="uopt-${idx}" type="button" class="unlock-opt" onclick="tryUnlockPicture(${idx})" aria-label="Pilihan gambar ${opt.word}">
-            ${C.getWordCartoon(opt.word, 72)}
+            <img src="${photoUrl(opt.word)}" alt="Pilihan gambar" class="real-photo" loading="lazy" />
           </button>
         `).join('');
       }
@@ -1566,9 +1536,7 @@
       $('word-sentence').textContent = w.sentence;
 
       const mb = $('btn-master');
-      mb.innerHTML = isRevealed
-        ? `${C.getUiCartoon('gift', 18)} Sembunyikan Lagi`
-        : `${C.getUiCartoon('check', 18)} Benar! Buka Gambar`;
+      mb.textContent = isRevealed ? 'Sembunyikan Lagi' : 'Benar! Buka Gambar';
       mb.className = isRevealed ? 'btn-soft' : 'btn-green';
 
       $('word-dots').innerHTML = l.words.map((x, idx) => {
@@ -1608,24 +1576,14 @@
       renderLevels();
       renderBaca();
       speak(w.word);
-
-      // Jika semua 30 bacaan tahap ini baru saja tuntas -> otomatis tampilkan Penilaian 1-5 Bintang!
-      if (!wasDone && doneCount(l) === l.words.length) {
-        setTimeout(evaluateWordStage, 900);
-      }
+      if (!wasDone && doneCount(l) === l.words.length) setTimeout(evaluateWordStage, 900);
     }
 
     function markCorrectAndReveal() {
       const l = LEVELS[S.lvl], w = l.words[S.word], key = `${l.id}:${w.word}`;
       const isRevealed = !S.hidePic || !!S.revealedWords[key];
-      if (!isRevealed) {
-        recordAttempt(l.id, true);
-        unlockCurrentWord(true);
-      } else if (S.hidePic) {
-        delete S.revealedWords[key];
-        renderBaca();
-        beep(440);
-      }
+      if (!isRevealed) { recordAttempt(l.id, true); unlockCurrentWord(true); }
+      else if (S.hidePic) { delete S.revealedWords[key]; renderBaca(); beep(440); }
     }
 
     function onPictureBoxClick() {
@@ -1678,11 +1636,13 @@
       const showPic = !S.hidePic || S.rakitDone;
       $('rakit-pic-box').classList.toggle('revealed', showPic);
       $('rakit-mystery').classList.toggle('hidden', showPic);
-      $('rakit-cartoon').innerHTML = C.getWordCartoon(w.word, 92);
-      $('rakit-cartoon').classList.toggle('hidden', !showPic);
+      const rp = $('rakit-photo');
+      rp.src = photoUrl(w.word);
+      rp.alt = w.word;
+      rp.classList.toggle('hidden', !showPic);
       $('rakit-clue').textContent = S.rakitDone
-        ? `Hebat! Gambar "${fmt(w.word)}" sudah terbuka!`
-        : `Susun ${w.syls.length} suku kata dengan benar agar gambar kartunnya muncul.`;
+        ? `Hebat! Foto "${fmt(w.word)}" sudah terbuka!`
+        : `Susun ${w.syls.length} suku kata dengan benar agar fotonya muncul.`;
       $('progress-text').textContent = `Rakit Kata ${S.rakitIdx + 1} dari ${l.words.length}`;
       $('mastered-text').textContent = `${doneCount(l)}/${l.words.length} Dikuasai`;
 
@@ -1708,7 +1668,7 @@
           S.mastered[`${l.id}:${w.word}`] = true;
           S.revealedWords[`${l.id}:${w.word}`] = true;
           addStars(2); renderLevels(); renderRakit();
-          fb.classList.add('fb-ok'); fb.textContent = `Benar! Gambar "${fmt(w.word)}" terbuka! +2 Bintang`;
+          fb.classList.add('fb-ok'); fb.textContent = `Benar! Foto "${fmt(w.word)}" terbuka! +2 Bintang`;
           chimeOk(); spawnConfetti('confetti-main');
           setTimeout(() => speak(w.word), 400);
         } else {
@@ -1724,7 +1684,7 @@
     function nextRakit() { S.rakitIdx = (S.rakitIdx + 1) % LEVELS[S.lvl].words.length; setupRakit(); }
 
     // =========================================================================
-    // 9. MODE KUIS CEPAT (OTOMATIS MEMBERI PENILAIAN 1–5 BINTANG DI AKHIR!)
+    // 9. MODE KUIS CEPAT
     // =========================================================================
     function startQuiz() {
       const l = LEVELS[S.lvl], picked = shuffle(l.words).slice(0, 5);
@@ -1744,12 +1704,15 @@
       $('kuis-fb').classList.add('hidden');
 
       if (q.type === 'w2p') {
-        $('kuis-prompt').textContent = 'Baca kata di bawah ini, lalu pilih gambar kartunnya!';
+        $('kuis-prompt').textContent = 'Baca kata di bawah ini, lalu pilih foto yang cocok!';
         $('kuis-stim').innerHTML = q.target.syls.map((s, i) => `<span class="syl-tile ${sylCls(i)}" style="font-size:38px;padding:10px 20px;">${sylHtml(s)}</span>`).join('');
-        $('kuis-opts').innerHTML = q.opts.map((o, i) => `<button id="qo-${i}" type="button" class="quiz-opt" onclick="answerQuiz(${i})">${C.getWordCartoon(o.word, 78)}</button>`).join('');
+        $('kuis-opts').innerHTML = q.opts.map((o, i) => `
+          <button id="qo-${i}" type="button" class="quiz-opt quiz-photo-opt" onclick="answerQuiz(${i})">
+            <img src="${photoUrl(o.word)}" alt="Pilihan foto" class="real-photo" />
+          </button>`).join('');
       } else {
         $('kuis-prompt').textContent = 'Dengarkan suaranya & pilih tulisan yang benar!';
-        $('kuis-stim').innerHTML = `<button type="button" class="btn-blue" style="padding:12px 20px;font-size:15px;" onclick="speak('${q.target.word}')">${C.getUiCartoon('speaker', 22)} Dengar Suara Kata</button>`;
+        $('kuis-stim').innerHTML = `<button type="button" class="btn-blue" style="padding:12px 22px;font-size:15px;" onclick="speak('${q.target.word}')">Dengar Suara Kata</button>`;
         setTimeout(() => speak(q.target.word), 250);
         $('kuis-opts').innerHTML = q.opts.map((o, i) => `
           <button id="qo-${i}" type="button" class="quiz-opt" onclick="answerQuiz(${i})">
@@ -1779,12 +1742,11 @@
       setTimeout(() => {
         S.quizI++; S.quizLock = false;
         if (S.quizI >= S.quizQ.length) {
-          const stars = Math.max(1, S.quizScore); // 5 soal -> 1..5 bintang!
+          const stars = Math.max(1, S.quizScore);
           const acc = Math.round((S.quizScore / S.quizQ.length) * 100);
           $('kuis-active').classList.add('hidden'); $('kuis-result').classList.remove('hidden');
-          $('kuis-trophy').innerHTML = C.getUiCartoon(stars >= 4 ? 'dashboard' : 'spark_star', 72);
           $('kuis-res-title').textContent = getPredikat(stars).text;
-          $('kuis-res-stars').innerHTML = C.renderStars(stars, 34, true);
+          $('kuis-res-stars').innerHTML = renderStars(stars, 34, true);
           $('kuis-res-desc').textContent = `Kamu menjawab benar ${S.quizScore} dari ${S.quizQ.length} soal di ${l.title} (${stars} Bintang).`;
           openEvalModal(l.id, `${l.short}: ${l.title}`, stars, acc, () => goNextLevel());
         } else renderQuiz();
@@ -1792,21 +1754,21 @@
     }
 
     // =========================================================================
-    // 10. TAHAPAN MEMBACA CERITA (4 TAHAP + PENILAIAN BINTANG 1–5)
+    // 10. TAHAPAN MEMBACA CERITA (4 TAHAP + FOTO ASLI + PENILAIAN BINTANG 1–5)
     // =========================================================================
     function renderStoryStages() {
       $('story-stage-grid').innerHTML = STORY_STAGES.map((st, idx) => {
         const doneBooks = st.books.filter(b => S.storyDone[b.id]).length;
         const rating = S.stageRatings[st.id] ? S.stageRatings[st.id].stars : 0;
+        const active = idx === S.storyStage;
         return `
-          <button type="button" class="lvl-btn ${idx === S.storyStage ? 'active' : ''}" style="${idx === S.storyStage ? `border-color:${st.color}` : ''}" onclick="selectStoryStage(${idx})">
-            <div class="lvl-head">
-              ${C.getUiCartoon(st.icon, 24)}
-              <span class="lvl-tag" style="background:${st.color};">${st.short}</span>
-            </div>
+          <button type="button" class="lvl-btn ${active ? 'active' : ''}"
+                  style="background:${active ? st.tint : 'var(--card)'};border-color:${active ? st.color : 'rgba(255,255,255,0.9)'};"
+                  onclick="selectStoryStage(${idx})">
+            <span class="lvl-tag" style="background:${st.color};">${st.short}</span>
             <div>
-              <div class="lvl-name">${st.title}</div>
-              <div style="margin-top:4px;">${C.renderStars(rating, 14)}</div>
+              <div class="lvl-name" style="color:${active ? st.color : 'var(--text)'};">${st.title}</div>
+              <div style="margin-top:4px;">${renderStars(rating, 14)}</div>
               <div class="mini-count" style="margin-top:3px;">${doneBooks}/${st.books.length} Cerita Selesai</div>
             </div>
           </button>`;
@@ -1814,19 +1776,19 @@
 
       const st = STORY_STAGES[S.storyStage];
       const stRating = S.stageRatings[st.id] ? S.stageRatings[st.id].stars : 0;
-      $('story-stage-badge').innerHTML = `${C.getUiCartoon(st.icon, 16)} ${st.badge}`;
+      $('story-stage-badge').textContent = st.badge;
       $('story-stage-badge').style.background = st.color;
       $('story-stage-title').textContent = st.title;
       $('story-stage-desc').textContent = st.desc;
-      $('story-stage-stars-top').innerHTML = C.renderStars(stRating, 20);
+      $('story-stage-stars-top').innerHTML = renderStars(stRating, 20);
 
       $('book-grid').innerHTML = st.books.map((b, bi) => `
         <button type="button" class="book-card ${bi === S.bookIdx ? 'active' : ''}" onclick="selectBook(${bi})">
           <div>
-            <div style="font-size:15px;font-weight:800;">${b.title}</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${b.pages.length} Halaman + 1 Kuis Cerita</div>
+            <div style="font-size:15px;font-weight:800;color:var(--school);">${b.title}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${b.pages.length} Halaman + 1 Kuis Cerita${S.storyDone[b.id] ? ' • Selesai' : ''}</div>
           </div>
-          ${S.storyDone[b.id] ? C.getUiCartoon('dashboard', 42) : C.getWordCartoon(b.cover, 46)}
+          <div class="book-thumb"><img src="${photoUrl(b.cover)}" alt="${b.title}" class="real-photo" /></div>
         </button>`).join('');
 
       renderStoryPage();
@@ -1851,11 +1813,11 @@
         $('story-quiz-q').textContent = book.quiz.q;
         $('story-quiz-fb').classList.add('hidden');
         $('story-quiz-opts').innerHTML = book.quiz.opts.map((opt, idx) => `
-          <button id="sq-${idx}" type="button" class="quiz-opt" style="flex-direction:column;gap:6px;font-size:13px;" onclick="answerStoryQuiz(${idx})">
-            ${C.getWordCartoon(opt.pic, 56)}
+          <button id="sq-${idx}" type="button" class="quiz-opt" style="flex-direction:column;gap:8px;font-size:13px;" onclick="answerStoryQuiz(${idx})">
+            <div style="width:82px;height:82px;border-radius:12px;overflow:hidden;"><img src="${photoUrl(opt.pic)}" alt="${opt.lbl}" class="real-photo" /></div>
             <span>${opt.lbl}</span>
           </button>`).join('');
-        $('btn-story-next').textContent = 'Cerita Berikutnya →';
+        $('btn-story-next').textContent = 'Cerita Berikutnya';
         return;
       }
 
@@ -1865,8 +1827,10 @@
 
       $('story-pic-box').classList.toggle('revealed', revealed);
       $('story-pic-mystery').classList.toggle('hidden', revealed);
-      $('story-pic-cartoon').innerHTML = C.getWordCartoon(page.pic, 112);
-      $('story-pic-cartoon').classList.toggle('hidden', !revealed);
+      const sp = $('story-pic-photo');
+      sp.src = photoUrl(page.pic);
+      sp.alt = page.pic;
+      sp.classList.toggle('hidden', !revealed);
       $('story-pic-ribbon').classList.toggle('hidden', !revealed);
 
       const cols = ['#e11d48', '#0369a1', '#047857'];
@@ -1881,10 +1845,10 @@
         const opts = shuffle([page.pic, ...page.wrong]);
         $('story-unlock-choices').innerHTML = opts.map((picId, idx) => `
           <button id="suo-${idx}" type="button" class="unlock-opt" onclick="tryUnlockStoryPage('${picId}', ${idx})" aria-label="Pilihan gambar ${picId}">
-            ${C.getWordCartoon(picId, 68)}
+            <img src="${photoUrl(picId)}" alt="Pilihan gambar" class="real-photo" />
           </button>`).join('');
       }
-      $('btn-story-next').textContent = S.pageIdx === book.pages.length - 1 ? 'Lanjut Kuis Cerita →' : 'Halaman Berikutnya →';
+      $('btn-story-next').textContent = S.pageIdx === book.pages.length - 1 ? 'Lanjut Kuis Cerita' : 'Halaman Berikutnya';
     }
 
     function speakStoryPageWord(wi, word) {
@@ -1903,10 +1867,8 @@
       const st = STORY_STAGES[S.storyStage], book = st.books[S.bookIdx], page = book.pages[S.pageIdx];
       const fb = $('story-unlock-fb');
       fb.classList.remove('hidden', 'fb-ok', 'fb-err');
-      if (picId === page.pic) {
-        recordAttempt(st.id, true);
-        revealStoryPageDirect();
-      } else {
+      if (picId === page.pic) { recordAttempt(st.id, true); revealStoryPageDirect(); }
+      else {
         recordAttempt(st.id, false);
         const b = $('suo-' + idx);
         if (b) { b.style.borderColor = '#e11d48'; b.classList.add('anim-shake'); }
@@ -1918,11 +1880,7 @@
       const st = STORY_STAGES[S.storyStage], book = st.books[S.bookIdx];
       if (S.pageIdx >= book.pages.length) return;
       const pKey = `${book.id}:${S.pageIdx}`;
-      if (!S.storyRevealed[pKey]) {
-        S.storyRevealed[pKey] = true;
-        recordAttempt(st.id, true);
-        addStars(1);
-      }
+      if (!S.storyRevealed[pKey]) { S.storyRevealed[pKey] = true; recordAttempt(st.id, true); addStars(1); }
       chimeOk(); spawnConfetti('confetti-story');
       renderStoryPage();
       playStoryPageAudio();
@@ -1942,9 +1900,7 @@
         const stats = S.stageStats[st.id] || { right: 5, wrong: 0 };
         const acc = Math.round((stats.right / Math.max(1, stats.right + stats.wrong)) * 100);
         const stars = calcStarsFromPct(acc);
-        setTimeout(() => {
-          openEvalModal(st.id, `${st.short}: ${book.title}`, stars, acc, () => nextStoryPage());
-        }, 700);
+        setTimeout(() => { openEvalModal(st.id, `${st.short}: ${book.title}`, stars, acc, () => nextStoryPage()); }, 700);
       } else {
         recordAttempt(st.id, false);
         $('sq-' + idx).style.borderColor = '#e11d48'; $('sq-' + idx).style.background = '#ffe4e6';
@@ -1980,7 +1936,7 @@
           <div class="kalimat-card">
             <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:220px;">
               <div class="kalimat-pic ${rev ? 'revealed' : ''}">
-                ${rev ? C.getWordCartoon(st.pic, 52) : C.getUiCartoon('gift', 36)}
+                ${rev ? `<img src="${photoUrl(st.pic)}" alt="${st.pic}" class="real-photo" loading="lazy" />` : '?'}
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
                 <span style="font-size:11px;font-weight:800;color:var(--muted);">Bacaan #${offset + si + 1}</span>
@@ -1993,9 +1949,9 @@
               </div>
             </div>
             <div class="controls">
-              <button type="button" class="btn-blue" style="padding:7px 11px;font-size:12px;" onclick="playKalimat(${si})">${C.getUiCartoon('speaker', 16)} Baca</button>
-              <button type="button" class="${rev ? 'btn-soft' : 'btn-green'}" style="padding:7px 11px;font-size:12px;" onclick="revealKalimat(${si})">
-                ${rev ? `${C.getUiCartoon('check', 16)} Terbuka` : `${C.getUiCartoon('check', 16)} Benar! Buka`}
+              <button type="button" class="btn-blue" style="padding:7px 12px;font-size:12px;" onclick="playKalimat(${si})">Baca</button>
+              <button type="button" class="${rev ? 'btn-soft' : 'btn-green'}" style="padding:7px 12px;font-size:12px;" onclick="revealKalimat(${si})">
+                ${rev ? 'Terbuka' : 'Benar! Buka'}
               </button>
             </div>
           </div>`;
@@ -2015,8 +1971,7 @@
       if (!S.kalimatRevealed[kKey]) {
         S.kalimatRevealed[kKey] = true;
         addStars(1); chimeOk();
-        const doneAll = Object.keys(S.kalimatRevealed).length;
-        if (doneAll === 30) setTimeout(evaluateKalimatStage, 700);
+        if (Object.keys(S.kalimatRevealed).length === 30) setTimeout(evaluateKalimatStage, 700);
       }
       renderKalimat();
       playKalimat(si);
@@ -2065,17 +2020,17 @@
 
       const allStages = [
         ...LEVELS.map((l, idx) => ({
-          id: l.id, title: `${l.short}: ${l.title}`, icon: l.icon,
+          id: l.id, title: `${l.short}: ${l.title}`, color: l.color,
           done: doneCount(l), total: l.words.length,
           go: `setTab('belajar');selectLevel(${idx});`
         })),
         ...STORY_STAGES.map((st, idx) => ({
-          id: st.id, title: `${st.short}: ${st.title}`, icon: st.icon,
+          id: st.id, title: `${st.short}: ${st.title}`, color: st.color,
           done: st.books.filter(b => S.storyDone[b.id]).length, total: st.books.length,
           go: `setTab('cerita');selectStoryStage(${idx});`
         })),
         {
-          id: 'kalimat', title: '30 Bacaan Kalimat Pendek', icon: 'sentences',
+          id: 'kalimat', title: '30 Bacaan Kalimat Pendek', color: '#2e2585',
           done: Object.keys(S.kalimatRevealed).length, total: 30,
           go: `setTab('kalimat');`
         }
@@ -2085,15 +2040,12 @@
       allStages.forEach(st => {
         totalDone += st.done;
         totalItems += st.total;
-        if (S.stageRatings[st.id]) {
-          ratedCount++;
-          starSum += S.stageRatings[st.id].stars;
-        }
+        if (S.stageRatings[st.id]) { ratedCount++; starSum += S.stageRatings[st.id].stars; }
       });
 
       const avg = ratedCount > 0 ? (starSum / ratedCount) : 0;
       $('dash-avg-num').textContent = `${avg.toFixed(1)} / 5`;
-      $('dash-avg-stars').innerHTML = C.renderStars(Math.round(avg), 24);
+      $('dash-avg-stars').innerHTML = renderStars(Math.round(avg), 24);
       $('dash-stages-done').textContent = `${ratedCount} / ${allStages.length}`;
       $('dash-overall-predikat').textContent = ratedCount > 0 ? getPredikat(Math.round(avg)).text : 'Ayo Mulai Belajar!';
       $('dash-total-read').textContent = `${totalDone} / ${totalItems}`;
@@ -2104,18 +2056,15 @@
         const stars = rec ? rec.stars : 0;
         const p = getPredikat(stars);
         return `
-          <div class="report-row">
-            <div style="display:flex;align-items:center;gap:11px;min-width:0;">
-              ${C.getUiCartoon(st.icon, 34)}
-              <div style="min-width:0;">
-                <div style="font-size:13px;font-weight:800;">${st.title}</div>
-                <div style="font-size:11px;color:var(--muted);">Selesai: ${st.done}/${st.total}${rec ? ` • Ketepatan ${rec.acc}%` : ''}</div>
-                <span class="predikat-pill" style="background:${p.bg};color:${p.color};">${p.text}</span>
-              </div>
+          <div class="report-row" style="border-left-color:${st.color};">
+            <div style="min-width:0;">
+              <div style="font-size:13px;font-weight:800;color:${st.color};">${st.title}</div>
+              <div style="font-size:11px;color:var(--muted);">Selesai: ${st.done}/${st.total}${rec ? ` • Ketepatan ${rec.acc}%` : ''}</div>
+              <span class="predikat-pill" style="background:${p.bg};color:${p.color};">${p.text}</span>
             </div>
             <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;">
-              <div>${C.renderStars(stars, 18)}</div>
-              <button type="button" class="pill-btn no-print" style="padding:4px 10px;font-size:11px;" onclick="${st.go}">
+              <div>${renderStars(stars, 18)}</div>
+              <button type="button" class="pill-btn no-print" style="padding:4px 11px;font-size:11px;" onclick="${st.go}">
                 ${rec ? 'Latih Lagi' : 'Mulai'}
               </button>
             </div>
@@ -2133,7 +2082,6 @@
     });
 
     // Boot Application
-    mountStaticIcons();
     $('total-stars').textContent = S.stars;
     setWallpaper(S.wallpaper);
     renderLevels(); renderStageHead(); prepareBacaWord();

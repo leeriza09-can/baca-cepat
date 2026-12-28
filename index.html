@@ -70,24 +70,36 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='h' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d1fae5'/%3E%3Cstop offset='0.55' stop-color='%23fefce8'/%3E%3Cstop offset='1' stop-color='%23bbf7d0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='700' fill='url(%23h)'/%3E%3Ccircle cx='170' cy='115' r='52' fill='%23fde047' opacity='0.8'/%3E%3Cpath d='M0 510 Q280 440 580 510 T1200 485 L1200 700 L0 700 Z' fill='%2386efac'/%3E%3Cpath d='M0 595 Q420 535 840 595 T1200 575 L1200 700 L0 700 Z' fill='%234ade80' opacity='0.6'/%3E%3C/svg%3E");
     }
 
-    /* Rating Stars (1-5 Bintang) */
+    /* Rating Stars (1-5 Bintang) & Animated Cartoon Illustrations */
     .stars-row { display: inline-flex; align-items: center; gap: 3px; vertical-align: middle; }
     .star-svg { display: block; flex-shrink: 0; }
     .star-pop { animation: starPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    .cartoon-wrap { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .cartoon-svg { width: 100%; height: 100%; display: block; overflow: visible; }
 
-    /* Real Photo Frames */
-    .real-photo {
-      width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit;
-    }
-
+    @keyframes cFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes cBounce { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.03); } }
+    @keyframes cWiggle { 0%,100% { transform: rotate(0deg); } 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+    @keyframes cSway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+    @keyframes cPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    @keyframes cSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes cBlink { 0%,92%,100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
     @keyframes starPop { 0% { transform: scale(0) rotate(-30deg); opacity: 0; } 70% { transform: scale(1.22) rotate(6deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
     @keyframes confettiFall { 0% { transform: translateY(-10px) rotate(0deg); opacity: 1; } 100% { transform: translateY(160px) rotate(420deg); opacity: 0; } }
-    @keyframes popReveal { 0% { transform: scale(0.82); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes popReveal { 0% { transform: scale(0.45) rotate(-8deg); opacity: 0; } 70% { transform: scale(1.08) rotate(2deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
     @keyframes bouncePop { 0%,100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-6px) scale(1.05); } }
     @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+    .c-float { animation: cFloat 2.6s ease-in-out infinite; transform-origin: center; }
+    .c-bounce { animation: cBounce 2.1s ease-in-out infinite; transform-origin: center; }
+    .c-wiggle { animation: cWiggle 2.4s ease-in-out infinite; transform-origin: center; }
+    .c-sway { animation: cSway 2.8s ease-in-out infinite; transform-origin: bottom center; }
+    .c-pulse { animation: cPulse 1.9s ease-in-out infinite; transform-origin: center; }
+    .c-spin-slow { animation: cSpin 9s linear infinite; transform-origin: center; }
+    .c-blink { animation: cBlink 3.6s ease-in-out infinite; transform-origin: center; }
     .anim-bounce { animation: bouncePop 0.36s ease; }
     .anim-shake { animation: shake 0.34s ease; }
-    .anim-reveal { animation: popReveal 0.35s ease-out; }
+    .anim-reveal { animation: popReveal 0.42s cubic-bezier(0.34, 1.56, 0.64, 1); }
 
     .container { max-width: 940px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
 
@@ -205,10 +217,10 @@
       transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
     }
     .picture-box.revealed {
-      padding: 0; overflow: hidden;
+      padding: 10px;
       border: 3px solid var(--green);
-      background: #fff;
-      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.22);
+      background: linear-gradient(145deg, #ecfdf5, #ffffff);
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.2);
       cursor: pointer;
     }
     .mystery-q {
@@ -220,13 +232,13 @@
     }
     .mystery-caption { font-size: 12px; font-weight: 800; color: var(--school); line-height: 1.3; }
     .mastered-ribbon {
-      position: absolute; top: 8px; right: 8px; z-index: 2;
+      position: absolute; top: -10px; right: -10px; z-index: 2;
       background: var(--green); color: #fff; font-size: 11px; font-weight: 800;
-      padding: 3px 10px; border-radius: 999px; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+      padding: 4px 10px; border-radius: 999px; box-shadow: 0 3px 8px rgba(5, 150, 105, 0.32);
     }
     .hint-text { font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; }
 
-    /* Unlock Real Photo Choices */
+    /* Unlock Cartoon Choices */
     .unlock-box {
       max-width: 540px; margin: 12px auto 0; padding: 14px;
       border-radius: 18px; background: var(--school-soft); border: 1px solid var(--school-border);
@@ -235,9 +247,9 @@
     .unlock-title { font-size: 13px; font-weight: 800; color: var(--school); margin-bottom: 10px; }
     .unlock-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .unlock-opt {
-      padding: 4px; border-radius: 16px; border: 3px solid #fff;
-      background: #fff; aspect-ratio: 1 / 1; overflow: hidden;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      padding: 10px; border-radius: 18px; border: 2px solid var(--school-border);
+      background: #fff; min-height: 98px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
     }
     .unlock-opt:hover { border-color: var(--school); transform: translateY(-2px); }
 
@@ -412,7 +424,6 @@
           <div>
             <span class="school-badge">MI MUHAMMADIYAH BASIN • TERAKREDITASI A</span>
             <h1>BacaCepat — Belajar Membaca Anak</h1>
-            <p>30 Bacaan per Tahap • Foto Asli • Penilaian 1–5 Bintang</p>
           </div>
         </div>
         <div class="controls">
@@ -442,7 +453,7 @@
           <button type="button" id="wp-btn-pantai" class="wp-btn" onclick="setWallpaper('pantai')">Pantai Ceria</button>
           <button type="button" id="wp-btn-hutan" class="wp-btn" onclick="setWallpaper('hutan')">Hutan Dongeng</button>
         </div>
-        <p class="parent-tip"><strong>Tips Guru &amp; Orang Tua:</strong> Foto disembunyikan dulu agar anak benar-benar membaca tulisannya. Setelah selesai berlatih di suatu tahap, klik <em>"Nilai Tahap Ini"</em> atau selesaikan Kuis untuk melihat <strong>Penilaian 1–5 Bintang</strong> di <strong>Dashboard Nilai</strong>.</p>
+        <p class="parent-tip"><strong>Tips Guru &amp; Orang Tua:</strong> Gambar disembunyikan dulu agar anak benar-benar membaca tulisannya. Setelah selesai berlatih di suatu tahap, klik <em>"Nilai Tahap Ini"</em> atau selesaikan Kuis untuk melihat <strong>Penilaian 1–5 Bintang</strong> di <strong>Dashboard Nilai</strong>.</p>
       </div>
     </header>
 
@@ -501,7 +512,7 @@
                 <div class="mystery-q">?</div>
                 <div class="mystery-caption">Baca dulu ya!<br/>Benar = Gambar Muncul</div>
               </div>
-              <img id="word-photo" class="real-photo hidden anim-reveal" src="" alt="" />
+              <div id="word-cartoon" class="hidden anim-reveal"></div>
               <span id="mastered-ribbon" class="mastered-ribbon hidden">Benar!</span>
             </div>
             <p id="word-hint" class="hint-text"></p>
@@ -515,7 +526,7 @@
           </div>
 
           <div id="unlock-box" class="unlock-box">
-            <div class="unlock-title">Sudah dibaca? Pilih foto yang cocok untuk membuka gambar!</div>
+            <div class="unlock-title">Sudah dibaca? Pilih gambar yang cocok untuk membuka kotak misteri!</div>
             <div id="unlock-choices" class="unlock-choices"></div>
             <div id="unlock-fb" class="feedback hidden"></div>
           </div>
@@ -549,7 +560,7 @@
                 <div class="mystery-q" style="width:42px;height:42px;font-size:22px;margin-bottom:4px;">?</div>
                 <div style="font-size:11px;font-weight:800;color:var(--school);">Susun Benar!</div>
               </div>
-              <img id="rakit-photo" class="real-photo hidden anim-reveal" src="" alt="" />
+              <div id="rakit-cartoon" class="hidden anim-reveal"></div>
             </div>
             <div>
               <button type="button" class="btn-blue" onclick="speakRakit()">Dengar Kata</button>
@@ -619,19 +630,19 @@
             <span id="book-page-num" class="pill-btn">Halaman 1 / 4</span>
           </div>
 
-          <div id="story-pic-box" class="picture-box" style="width:168px;height:168px;">
+          <div id="story-pic-box" class="picture-box" style="width:160px;height:160px;">
             <div id="story-pic-mystery">
               <div class="mystery-q">?</div>
               <div class="mystery-caption">Baca kalimat dulu<br/>untuk buka gambar!</div>
             </div>
-            <img id="story-pic-photo" class="real-photo hidden anim-reveal" src="" alt="" />
+            <div id="story-pic-cartoon" class="hidden anim-reveal"></div>
             <span id="story-pic-ribbon" class="mastered-ribbon hidden">Terbuka!</span>
           </div>
 
           <div id="story-page-words" class="story-words"></div>
 
           <div id="story-unlock-wrap" class="unlock-box" style="width:100%;margin-top:4px;">
-            <div class="unlock-title">Foto mana yang sesuai dengan bacaan halaman ini?</div>
+            <div class="unlock-title">Gambar mana yang sesuai dengan bacaan halaman ini?</div>
             <div id="story-unlock-choices" class="unlock-choices"></div>
             <div id="story-unlock-fb" class="feedback hidden"></div>
           </div>
@@ -662,7 +673,7 @@
       <div class="stage-head">
         <div>
           <h2 style="font-size:18px;font-weight:800;">30 Bacaan Kalimat Pendek</h2>
-          <p class="stage-desc">30 kalimat bacaan (10 Mudah, 10 Huruf Mati, 10 Mahir). Foto tersembunyi dulu — klik <strong>Benar! Buka</strong> setelah anak membacanya.</p>
+          <p class="stage-desc">30 kalimat bacaan (10 Mudah, 10 Huruf Mati, 10 Mahir). Gambar tersembunyi dulu — klik <strong>Benar! Buka</strong> setelah anak membacanya.</p>
         </div>
         <div class="controls">
           <div class="mode-switch">
@@ -808,13 +819,13 @@
     </div>
   </div>
 
+  <script src="./cartoons.js"></script>
   <script>
+    const C = window.CARTOONS;
+
     // =========================================================================
-    // HELPER FOTO ASLI & BINTANG PENILAIAN 1–5
+    // HELPER BINTANG PENILAIAN 1–5
     // =========================================================================
-    function photoUrl(word) {
-      return `./images/${word}.jpg`;
-    }
 
     function renderStars(count, size = 20, animated = false) {
       let out = '<span class="stars-row" aria-label="' + count + ' dari 5 bintang">';
@@ -1492,10 +1503,8 @@
       const box = $('picture-box');
       box.classList.toggle('revealed', isRevealed);
       $('pic-mystery').classList.toggle('hidden', isRevealed);
-      const photoEl = $('word-photo');
-      photoEl.src = photoUrl(w.word);
-      photoEl.alt = w.word;
-      photoEl.classList.toggle('hidden', !isRevealed);
+      $('word-cartoon').innerHTML = C.getWordCartoon(w.word, 128);
+      $('word-cartoon').classList.toggle('hidden', !isRevealed);
       $('mastered-ribbon').classList.toggle('hidden', !isRevealed);
 
       const hasDead = w.syls.some(s => typeof s === 'object' && s.dead);
@@ -1527,7 +1536,7 @@
       if (!isRevealed) {
         $('unlock-choices').innerHTML = S.unlockChoices.map((opt, idx) => `
           <button id="uopt-${idx}" type="button" class="unlock-opt" onclick="tryUnlockPicture(${idx})" aria-label="Pilihan gambar ${opt.word}">
-            <img src="${photoUrl(opt.word)}" alt="Pilihan gambar" class="real-photo" loading="lazy" />
+            ${C.getWordCartoon(opt.word, 76)}
           </button>
         `).join('');
       }
@@ -1636,13 +1645,11 @@
       const showPic = !S.hidePic || S.rakitDone;
       $('rakit-pic-box').classList.toggle('revealed', showPic);
       $('rakit-mystery').classList.toggle('hidden', showPic);
-      const rp = $('rakit-photo');
-      rp.src = photoUrl(w.word);
-      rp.alt = w.word;
-      rp.classList.toggle('hidden', !showPic);
+      $('rakit-cartoon').innerHTML = C.getWordCartoon(w.word, 96);
+      $('rakit-cartoon').classList.toggle('hidden', !showPic);
       $('rakit-clue').textContent = S.rakitDone
-        ? `Hebat! Foto "${fmt(w.word)}" sudah terbuka!`
-        : `Susun ${w.syls.length} suku kata dengan benar agar fotonya muncul.`;
+        ? `Hebat! Gambar "${fmt(w.word)}" sudah terbuka!`
+        : `Susun ${w.syls.length} suku kata dengan benar agar gambarnya muncul.`;
       $('progress-text').textContent = `Rakit Kata ${S.rakitIdx + 1} dari ${l.words.length}`;
       $('mastered-text').textContent = `${doneCount(l)}/${l.words.length} Dikuasai`;
 
@@ -1668,7 +1675,7 @@
           S.mastered[`${l.id}:${w.word}`] = true;
           S.revealedWords[`${l.id}:${w.word}`] = true;
           addStars(2); renderLevels(); renderRakit();
-          fb.classList.add('fb-ok'); fb.textContent = `Benar! Foto "${fmt(w.word)}" terbuka! +2 Bintang`;
+          fb.classList.add('fb-ok'); fb.textContent = `Benar! Gambar "${fmt(w.word)}" terbuka! +2 Bintang`;
           chimeOk(); spawnConfetti('confetti-main');
           setTimeout(() => speak(w.word), 400);
         } else {
@@ -1704,11 +1711,11 @@
       $('kuis-fb').classList.add('hidden');
 
       if (q.type === 'w2p') {
-        $('kuis-prompt').textContent = 'Baca kata di bawah ini, lalu pilih foto yang cocok!';
+        $('kuis-prompt').textContent = 'Baca kata di bawah ini, lalu pilih gambar yang cocok!';
         $('kuis-stim').innerHTML = q.target.syls.map((s, i) => `<span class="syl-tile ${sylCls(i)}" style="font-size:38px;padding:10px 20px;">${sylHtml(s)}</span>`).join('');
         $('kuis-opts').innerHTML = q.opts.map((o, i) => `
-          <button id="qo-${i}" type="button" class="quiz-opt quiz-photo-opt" onclick="answerQuiz(${i})">
-            <img src="${photoUrl(o.word)}" alt="Pilihan foto" class="real-photo" />
+          <button id="qo-${i}" type="button" class="quiz-opt" onclick="answerQuiz(${i})">
+            ${C.getWordCartoon(o.word, 80)}
           </button>`).join('');
       } else {
         $('kuis-prompt').textContent = 'Dengarkan suaranya & pilih tulisan yang benar!';
@@ -1754,7 +1761,7 @@
     }
 
     // =========================================================================
-    // 10. TAHAPAN MEMBACA CERITA (4 TAHAP + FOTO ASLI + PENILAIAN BINTANG 1–5)
+    // 10. TAHAPAN MEMBACA CERITA (4 TAHAP + GAMBAR KARTUN + PENILAIAN 1–5)
     // =========================================================================
     function renderStoryStages() {
       $('story-stage-grid').innerHTML = STORY_STAGES.map((st, idx) => {
@@ -1788,7 +1795,7 @@
             <div style="font-size:15px;font-weight:800;color:var(--school);">${b.title}</div>
             <div style="font-size:12px;color:var(--muted);margin-top:2px;">${b.pages.length} Halaman + 1 Kuis Cerita${S.storyDone[b.id] ? ' • Selesai' : ''}</div>
           </div>
-          <div class="book-thumb"><img src="${photoUrl(b.cover)}" alt="${b.title}" class="real-photo" /></div>
+          ${C.getWordCartoon(b.cover, 50)}
         </button>`).join('');
 
       renderStoryPage();
@@ -1814,7 +1821,7 @@
         $('story-quiz-fb').classList.add('hidden');
         $('story-quiz-opts').innerHTML = book.quiz.opts.map((opt, idx) => `
           <button id="sq-${idx}" type="button" class="quiz-opt" style="flex-direction:column;gap:8px;font-size:13px;" onclick="answerStoryQuiz(${idx})">
-            <div style="width:82px;height:82px;border-radius:12px;overflow:hidden;"><img src="${photoUrl(opt.pic)}" alt="${opt.lbl}" class="real-photo" /></div>
+            ${C.getWordCartoon(opt.pic, 66)}
             <span>${opt.lbl}</span>
           </button>`).join('');
         $('btn-story-next').textContent = 'Cerita Berikutnya';
@@ -1827,10 +1834,8 @@
 
       $('story-pic-box').classList.toggle('revealed', revealed);
       $('story-pic-mystery').classList.toggle('hidden', revealed);
-      const sp = $('story-pic-photo');
-      sp.src = photoUrl(page.pic);
-      sp.alt = page.pic;
-      sp.classList.toggle('hidden', !revealed);
+      $('story-pic-cartoon').innerHTML = C.getWordCartoon(page.pic, 118);
+      $('story-pic-cartoon').classList.toggle('hidden', !revealed);
       $('story-pic-ribbon').classList.toggle('hidden', !revealed);
 
       const cols = ['#e11d48', '#0369a1', '#047857'];
@@ -1845,7 +1850,7 @@
         const opts = shuffle([page.pic, ...page.wrong]);
         $('story-unlock-choices').innerHTML = opts.map((picId, idx) => `
           <button id="suo-${idx}" type="button" class="unlock-opt" onclick="tryUnlockStoryPage('${picId}', ${idx})" aria-label="Pilihan gambar ${picId}">
-            <img src="${photoUrl(picId)}" alt="Pilihan gambar" class="real-photo" />
+            ${C.getWordCartoon(picId, 72)}
           </button>`).join('');
       }
       $('btn-story-next').textContent = S.pageIdx === book.pages.length - 1 ? 'Lanjut Kuis Cerita' : 'Halaman Berikutnya';
@@ -1936,7 +1941,7 @@
           <div class="kalimat-card">
             <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:220px;">
               <div class="kalimat-pic ${rev ? 'revealed' : ''}">
-                ${rev ? `<img src="${photoUrl(st.pic)}" alt="${st.pic}" class="real-photo" loading="lazy" />` : '?'}
+                ${rev ? C.getWordCartoon(st.pic, 56) : '?'}
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
                 <span style="font-size:11px;font-weight:800;color:var(--muted);">Bacaan #${offset + si + 1}</span>

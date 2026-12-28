@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BacaCepat — Belajar Membaca Anak (2 Suku Kata s.d. Huruf Mati)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+      --primary-dark: #075985;
+      --green: #059669;
+      --green-dark: #065f46;
+      --rose: #e11d48;
+      --rose-dark: #9f1239;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #fcd34d;
+      --emerald-bg: #d1fae5;
+      --emerald-border: #6ee7b7;
+      --rose-bg: #ffe4e6;
+      --rose-border: #fda4af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .container { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 12px;
+      font-weight: 700;
+      transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+    button:active { transform: translateY(2px) scale(0.98); }
+    button:disabled { opacity: 0.3; cursor: not-allowed; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .header-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(135deg, #f97316, #e11d48);
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
+    }
+    .brand h1 { font-size: 20px; font-weight: 800; }
+    .brand p { font-size: 12px; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill-btn { padding: 7px 12px; font-size: 12px; background: var(--bg); display: inline-flex; align-items: center; gap: 6px; }
+    .pill-btn:hover { border-color: var(--primary); }
+    .star-box { background: var(--amber-bg); border: 1px solid var(--amber-border); color: #78350f; padding: 7px 12px; border-radius: 12px; font-size: 13px; font-weight: 800; }
+    .parent-panel { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+    .parent-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .parent-tip { font-size: 12px; color: var(--muted); }
+
+    /* Nav Tabs */
+    .nav-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+    .nav-tab { padding: 10px 16px; font-size: 14px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+    .nav-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Level Grid */
+    .level-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    @media (max-width: 680px) { .level-grid { grid-template-columns: repeat(2, 1fr); } }
+    .lvl-btn { text-align: left; padding: 12px; border-radius: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; opacity: 0.86; }
+    .lvl-btn.active { opacity: 1; border-width: 2px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); }
+    .lvl-head { display: flex; justify-content: space-between; align-items: center; }
+    .lvl-tag { font-size: 11px; color: #fff; padding: 2px 8px; border-radius: 999px; font-weight: 800; }
+    .lvl-name { font-size: 13px; font-weight: 800; line-height: 1.25; }
+    .mini-bar-wrap { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+    .mini-bar { flex: 1; height: 6px; border-radius: 999px; background: var(--bg); overflow: hidden; }
+    .mini-bar > div { height: 100%; border-radius: 999px; }
+    .mini-count { font-size: 11px; color: var(--muted); }
+
+    /* Level Stage Card */
+    .stage-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .stage-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .stage-badge { font-size: 12px; font-weight: 800; color: #fff; padding: 3px 10px; border-radius: 999px; }
+    .stage-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .mode-switch { display: inline-flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
+    .mode-btn { border: none; background: transparent; padding: 6px 12px; font-size: 12px; border-radius: 9px; }
+    .mode-btn.active { background: var(--primary); color: #fff; }
+
+    .progress-wrap { margin: 12px 0 16px; }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .progress-track { height: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.25s ease; }
+
+    /* Mode Baca */
+    .center-col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .picture-box {
+      width: 136px; height: 136px; border-radius: 26px;
+      border: 2px solid var(--border); background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; position: relative; user-select: none;
+    }
+    .picture-box:hover { transform: scale(1.03); }
+    .emoji-lg { font-size: 68px; line-height: 1; }
+    .mastered-ribbon {
+      position: absolute; top: -8px; right: -8px;
+      background: #facc15; color: #713f12; font-size: 11px; font-weight: 800;
+      padding: 3px 8px; border-radius: 999px; box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+    }
+    .hint-text { font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; }
+
+    /* Syllable Tiles */
+    .syl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; padding: 8px 0; }
+    .syl-dot { font-size: 28px; font-weight: 900; color: var(--muted); opacity: 0.45; user-select: none; }
+    .syl-tile {
+      font-size: clamp(36px, 7vw, 56px); font-weight: 800; letter-spacing: 0.03em;
+      padding: 14px 26px; border-radius: 22px; border: none; color: #fff; user-select: none;
+    }
+    .syl-0 { background: var(--rose); box-shadow: 0 5px 0 var(--rose-dark); }
+    .syl-1 { background: #0369a1; box-shadow: 0 5px 0 #0c4a6e; }
+    .syl-2 { background: #047857; box-shadow: 0 5px 0 #064e3b; }
+    .syl-plain { background: var(--card); color: var(--text); border: 2px solid var(--border); box-shadow: 0 5px 0 var(--border); }
+    .dead-badge {
+      background: #fef08a; color: #78350f; border-radius: 8px;
+      padding: 0 0.2em; margin-left: 0.06em; display: inline-block;
+      box-shadow: inset 0 -2px 0 rgba(120, 53, 15, 0.22);
+    }
+    .syl-plain .dead-badge { background: transparent; color: inherit; padding: 0; margin: 0; box-shadow: none; }
+
+    /* Dead-letter helper */
+    .dead-helper {
+      max-width: 460px; margin: 0 auto; border-radius: 16px; padding: 10px 16px;
+      background: var(--amber-bg); border: 1px solid var(--amber-border);
+      text-align: center; display: flex; flex-direction: column; gap: 6px;
+    }
+    .dead-helper-title { font-size: 12px; font-weight: 800; color: #78350f; }
+    .dead-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .dead-chip { padding: 5px 12px; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+    .dead-mini { background: #fde047; color: #78350f; padding: 1px 6px; border-radius: 6px; }
+
+    /* CTA Buttons */
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
+    .btn-blue { background: var(--primary); color: #fff; border: none; box-shadow: 0 4px 0 var(--primary-dark); padding: 12px 20px; font-size: 15px; border-radius: 16px; }
+    .btn-green { background: var(--green); color: #fff; border: none; box-shadow: 0 4px 0 var(--green-dark); padding: 11px 18px; font-size: 14px; border-radius: 14px; }
+    .btn-soft { background: var(--bg); padding: 12px 16px; font-size: 14px; border-radius: 16px; }
+    .btn-mastered { background: var(--amber-bg); border-color: var(--amber-border); color: #78350f; }
+
+    /* Sentence Box */
+    .sentence-box {
+      max-width: 520px; margin: 14px auto 0; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 16px; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .sentence-label { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .sentence-text { font-size: 17px; font-weight: 800; }
+
+    /* Word Nav Footer */
+    .word-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .dots { display: flex; gap: 6px; overflow-x: auto; max-width: 55%; padding: 4px 0; }
+    .dot { height: 10px; width: 10px; border-radius: 999px; border: none; padding: 0; flex-shrink: 0; }
+    .dot.active { width: 26px; }
+
+    /* Mode Rakit & Kuis */
+    .drop-zone {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+      min-height: 76px; padding: 12px; border-radius: 18px;
+      background: var(--bg); border: 2px dashed var(--border);
+    }
+    .slot-empty {
+      width: 84px; height: 58px; border-radius: 16px; border: 2px dashed var(--border);
+      background: var(--card); display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; color: var(--muted);
+    }
+    .choice-tile { font-size: 26px; padding: 10px 20px; border-radius: 16px; border-width: 2px; }
+    .feedback { max-width: 480px; margin: 10px auto 0; padding: 10px 14px; border-radius: 14px; text-align: center; font-size: 14px; font-weight: 800; }
+    .fb-ok { background: var(--emerald-bg); border: 1px solid var(--emerald-border); color: #065f46; }
+    .fb-err { background: var(--rose-bg); border: 1px solid var(--rose-border); color: #9f1239; }
+
+    .quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 640px; margin: 0 auto; }
+    @media (max-width: 560px) { .quiz-grid { grid-template-columns: 1fr; } }
+    .quiz-opt { padding: 18px; border-radius: 18px; border-width: 2px; display: flex; align-items: center; justify-content: center; gap: 6px; background: var(--bg); }
+    .quiz-opt:hover { border-color: var(--primary); }
+
+    /* Lab Grid */
+    .lab-stage { background: var(--bg); border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .lab-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px; }
+    @media (max-width: 720px) { .lab-grid { grid-template-columns: 1fr; } }
+    .key-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .key-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .key-btn { padding: 9px 4px; font-size: 14px; background: var(--bg); }
+    .tray { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .tray-items { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; }
+
+    /* Stories */
+    .story-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .story-words { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1; }
+    .story-word-btn { font-size: 22px; padding: 6px 12px; border-radius: 12px; }
+
+    @keyframes bouncePop { 0%,100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-7px) scale(1.06); } }
+    @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    .anim-bounce { animation: bouncePop 0.38s ease; }
+    .anim-shake { animation: shake 0.34s ease; }
+    footer { text-align: center; font-size: 12px; color: var(--muted); padding: 6px 0 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="card">
+      <div class="header-top">
+        <div class="brand">
+          <div class="logo">📚</div>
+          <div>
+            <h1>BacaCepat</h1>
+            <p>Belajar Membaca 2 Suku Kata, 3 Suku Kata &amp; Huruf Mati</p>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="star-box" id="star-box">⭐ <span id="total-stars">0</span> Bintang</div>
+          <button type="button" class="pill-btn" onclick="toggleSpeed()"><span id="speed-icon">🐢</span> <span id="speed-label">Pelan</span></button>
+          <button type="button" class="pill-btn" onclick="toggleSound()"><span id="sound-icon">🔊</span> <span id="sound-label">Suara</span></button>
+          <button type="button" class="pill-btn" onclick="toggleParentPanel()">⚙️ Atur</button>
+        </div>
+      </div>
+
+      <div id="parent-panel" class="parent-panel hidden">
+        <div class="parent-row">
+          <div class="controls">
+            <button type="button" id="opt-color" class="pill-btn" onclick="toggleColor()">🎨 Warna Suku Kata: Aktif</button>
+            <button type="button" id="opt-case" class="pill-btn" onclick="toggleCase()">🔤 Huruf: kecil (bo-la)</button>
+            <button type="button" id="opt-pic" class="pill-btn" onclick="toggleHidePic()">🖼️ Gambar: Tampil</button>
+          </div>
+          <button type="button" class="pill-btn" onclick="resetProgress()">↺ Ulang Progres</button>
+        </div>
+        <p class="parent-tip">💡 <strong>Tips Orang Tua:</strong> Saat anak mulai lancar, sembunyikan gambar agar anak membaca hurufnya lebih dulu, lalu coba mode polos untuk transisi ke buku biasa.</p>
+      </div>
+    </header>
+
+    <!-- MAIN TABS -->
+    <nav class="nav-tabs">
+      <button type="button" id="tab-belajar" class="nav-tab active" onclick="setTab('belajar')">📖 Belajar Bertahap</button>
+      <button type="button" id="tab-lab" class="nav-tab" onclick="setTab('lab')">🎹 Papan Suku Kata</button>
+      <button type="button" id="tab-kalimat" class="nav-tab" onclick="setTab('kalimat')">📝 Baca Kalimat</button>
+    </nav>
+
+    <!-- VIEW 1: BELAJAR BERTAHAP -->
+    <main id="view-belajar" style="display:flex;flex-direction:column;gap:14px;">
+      <section id="level-grid" class="level-grid"></section>
+
+      <section class="card">
+        <div class="stage-head">
+          <div>
+            <div class="stage-title-row">
+              <span id="stage-badge" class="stage-badge"></span>
+              <h2 id="stage-title" style="font-size:18px;font-weight:800;"></h2>
+            </div>
+            <p id="stage-desc" class="stage-desc"></p>
+          </div>
+          <div class="mode-switch">
+            <button type="button" id="mode-baca" class="mode-btn active" onclick="setMode('baca')">🔊 Baca</button>
+            <button type="button" id="mode-rakit" class="mode-btn" onclick="setMode('rakit')">🧩 Rakit</button>
+            <button type="button" id="mode-kuis" class="mode-btn" onclick="setMode('kuis')">🎯 Kuis</button>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="progress-text" style="color:var(--muted);">Kata 1 dari 14</span>
+            <span id="mastered-text">0/14 Dikuasai ⭐</span>
+          </div>
+          <div class="progress-track"><div id="progress-fill" class="progress-fill" style="width:0%;"></div></div>
+        </div>
+
+        <!-- SUB-MODE A: BACA -->
+        <div id="panel-baca">
+          <div class="center-col">
+            <div class="picture-box" onclick="revealPicture()">
+              <span id="word-emoji" class="emoji-lg">⚽</span>
+              <span id="pic-hidden" class="hidden" style="text-align:center;padding:8px;">
+                <span style="display:block;font-size:32px;">🫣</span>
+                <span style="font-size:11px;font-weight:700;color:var(--muted);">Ketuk untuk intip</span>
+              </span>
+              <span id="mastered-ribbon" class="mastered-ribbon hidden">✓ Bisa!</span>
+            </div>
+            <p id="word-hint" class="hint-text"></p>
+          </div>
+
+          <div id="syl-row" class="syl-row"></div>
+
+          <div id="dead-helper" class="dead-helper hidden">
+            <div class="dead-helper-title">💡 Trik Membaca Huruf Mati:</div>
+            <div id="dead-steps" class="dead-steps"></div>
+          </div>
+
+          <div class="cta-row">
+            <button type="button" class="btn-soft" onclick="speakBySyllable()">👆 Eja per Suku Kata</button>
+            <button type="button" class="btn-blue" onclick="speakCurrentWord()">🔊 Baca Gabung: <span id="combined-word" style="text-decoration:underline;">bola</span></button>
+            <button type="button" id="btn-master" class="btn-soft" onclick="toggleMastered()">⭐ Aku Bisa!</button>
+          </div>
+
+          <div class="sentence-box">
+            <div>
+              <div class="sentence-label">Contoh kalimat pendek:</div>
+              <div id="word-sentence" class="sentence-text"></div>
+            </div>
+            <button type="button" class="pill-btn" style="font-size:18px;padding:8px 12px;" onclick="speakCurrentSentence()">🔊</button>
+          </div>
+
+          <div class="word-nav">
+            <button type="button" class="btn-soft" style="padding:9px 14px;" onclick="prevWord()">← Sebelumnya</button>
+            <div id="word-dots" class="dots"></div>
+            <button type="button" class="btn-green" style="padding:9px 16px;" onclick="nextWord()">Selanjutnya →</button>
+          </div>
+        </div>
+
+        <!-- SUB-MODE B: RAKIT -->
+        <div id="panel-rakit" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:16px;">
+            <div class="picture-box" style="width:96px;height:96px;cursor:default;">
+              <span id="rakit-emoji" style="font-size:48px;">🎈</span>
+            </div>
+            <div>
+              <button type="button" class="btn-blue" style="padding:9px 14px;font-size:13px;" onclick="speakRakit()">🔊 Dengar Kata</button>
+              <p id="rakit-clue" style="font-size:12px;color:var(--muted);margin-top:6px;max-width:210px;"></p>
+            </div>
+          </div>
+          <div id="rakit-slots" class="drop-zone"></div>
+          <div id="rakit-fb" class="feedback hidden"></div>
+          <p style="text-align:center;font-size:12px;color:var(--muted);font-weight:700;">Ketuk suku kata secara berurutan:</p>
+          <div id="rakit-choices" class="syl-row"></div>
+          <div style="display:flex;justify-content:center;gap:10px;padding-top:10px;border-top:1px solid var(--border);">
+            <button type="button" class="btn-soft" style="padding:9px 14px;font-size:13px;" onclick="resetRakit()">↺ Ulang</button>
+            <button type="button" class="btn-green" style="padding:9px 16px;font-size:13px;" onclick="nextRakit()">Kata Berikutnya →</button>
+          </div>
+        </div>
+
+        <!-- SUB-MODE C: KUIS -->
+        <div id="panel-kuis" class="hidden">
+          <div id="kuis-active" style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">
+              <span id="kuis-step" class="pill-btn">Soal 1 / 5</span>
+              <span id="kuis-score" class="pill-btn" style="background:var(--emerald-bg);border-color:var(--emerald-border);color:#065f46;">Benar: 0</span>
+            </div>
+            <p id="kuis-prompt" style="text-align:center;font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;"></p>
+            <div id="kuis-stim" class="syl-row"></div>
+            <div id="kuis-opts" class="quiz-grid"></div>
+            <div id="kuis-fb" class="feedback hidden"></div>
+          </div>
+          <div id="kuis-result" class="hidden" style="text-align:center;padding:24px 8px;">
+            <div id="kuis-trophy" style="font-size:60px;">🏆</div>
+            <h3 id="kuis-res-title" style="font-size:22px;font-weight:800;margin-top:8px;"></h3>
+            <p id="kuis-res-desc" style="font-size:14px;color:var(--muted);margin:8px auto 18px;max-width:420px;"></p>
+            <div class="cta-row">
+              <button type="button" class="btn-blue" onclick="startQuiz()">🔄 Main Lagi</button>
+              <button type="button" class="btn-green" onclick="goNextLevel()">🚀 Lanjut Tahap Berikutnya</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: PAPAN SUKU KATA -->
+    <section id="view-lab" class="card hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="stage-head">
+        <div>
+          <h2 style="font-size:18px;font-weight:800;">🎹 Papan Suku Kata &amp; Huruf Mati</h2>
+          <p class="stage-desc">Gabungkan huruf depan, vokal, dan huruf mati untuk melatih bunyi suku kata secara langsung.</p>
+        </div>
+        <button type="button" class="btn-blue" style="padding:9px 14px;font-size:13px;" onclick="speakLab()">🔊 Bunyikan</button>
+      </div>
+
+      <div class="lab-stage">
+        <div id="lab-formula" style="font-size:13px;font-weight:800;color:var(--muted);">b + a = ba</div>
+        <button type="button" id="lab-tile" class="syl-tile syl-0" onclick="speakLab()">ba</button>
+        <div class="cta-row">
+          <button type="button" class="btn-green" style="font-size:13px;padding:9px 14px;" onclick="addLabWord()">+ Tambahkan ke Papan Kata</button>
+          <button type="button" class="btn-soft" style="font-size:13px;padding:9px 14px;" onclick="playVowelRow()">🎵 Baca Deret (a-i-u-e-o)</button>
+        </div>
+      </div>
+
+      <div class="tray">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:12px;font-weight:800;color:var(--muted);">✨ Papan Kata Buatan Sendiri (maks. 4 suku kata):</span>
+          <div class="controls">
+            <button type="button" class="btn-blue" style="padding:6px 12px;font-size:12px;box-shadow:none;" onclick="speakCustom()">🔊 Baca Kata</button>
+            <button type="button" class="pill-btn" onclick="clearCustom()">Hapus</button>
+          </div>
+        </div>
+        <div id="custom-tray" class="tray-items"></div>
+      </div>
+
+      <div class="lab-grid">
+        <div>
+          <div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px;">1. HURUF DEPAN</div>
+          <div id="lab-cons" class="key-grid-5"></div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px;">2. HURUF VOKAL</div>
+          <div id="lab-vows" class="key-grid-5"></div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px;">3. HURUF MATI (OPSIONAL)</div>
+          <div id="lab-codas" class="key-grid-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: BACA KALIMAT -->
+    <section id="view-kalimat" class="card hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="stage-head">
+        <div>
+          <h2 style="font-size:18px;font-weight:800;">📝 Latihan Membaca Kalimat Pendek</h2>
+          <p class="stage-desc">Ketuk setiap kata untuk mengeja suku katanya, atau klik <strong>Baca Semua</strong>.</p>
+        </div>
+        <div class="mode-switch">
+          <button type="button" id="st-0" class="mode-btn active" onclick="setStoryTier(0)">Mudah</button>
+          <button type="button" id="st-1" class="mode-btn" onclick="setStoryTier(1)">Huruf Mati</button>
+          <button type="button" id="st-2" class="mode-btn" onclick="setStoryTier(2)">Mahir (ng/ny)</button>
+        </div>
+      </div>
+      <div id="stories-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </section>
+
+    <footer>Ketuk suku kata untuk mendengar bunyinya • Keyboard: Spasi (Baca), ← / → (Ganti Kata)</footer>
+  </div>
+
+  <script>
+    const LEVELS = [
+      {
+        id: 'lvl1', short: 'Tahap 1', title: '2 Suku Kata Mudah', badge: 'KV - KV', color: '#e11d48', icon: '🌱',
+        desc: 'Mulai dari kata pendek 2 suku kata terbuka yang paling akrab di sekitar anak.',
+        words: [
+          { word: 'bola', emoji: '⚽', syls: ['bo','la'], sentence: 'Bola ini bulat.' },
+          { word: 'buku', emoji: '📖', syls: ['bu','ku'], sentence: 'Aku baca buku.' },
+          { word: 'mata', emoji: '👀', syls: ['ma','ta'], sentence: 'Mata untuk melihat.' },
+          { word: 'roti', emoji: '🍞', syls: ['ro','ti'], sentence: 'Ibu beli roti.' },
+          { word: 'sapi', emoji: '🐄', syls: ['sa','pi'], sentence: 'Sapi suka rumput.' },
+          { word: 'kuda', emoji: '🐴', syls: ['ku','da'], sentence: 'Kuda lari cepat.' },
+          { word: 'topi', emoji: '🧢', syls: ['to','pi'], sentence: 'Adik pakai topi.' },
+          { word: 'baju', emoji: '👕', syls: ['ba','ju'], sentence: 'Baju baru biru.' },
+          { word: 'meja', emoji: '🪑', syls: ['me','ja'], sentence: 'Buku di meja.' },
+          { word: 'nasi', emoji: '🍚', syls: ['na','si'], sentence: 'Aku makan nasi.' },
+          { word: 'dadu', emoji: '🎲', syls: ['da','du'], sentence: 'Dadu ada enam.' },
+          { word: 'gula', emoji: '🍬', syls: ['gu','la'], sentence: 'Rasa gula manis.' },
+          { word: 'gigi', emoji: '🦷', syls: ['gi','gi'], sentence: 'Gigi putih bersih.' },
+          { word: 'kaki', emoji: '🦶', syls: ['ka','ki'], sentence: 'Kaki untuk jalan.' }
+        ]
+      },
+      {
+        id: 'lvl2', short: 'Tahap 2', title: '3 Suku Kata Lancar', badge: 'KV - KV - KV', color: '#0369a1', icon: '🌿',
+        desc: 'Melatih kelancaran menyambung 3 suku kata terbuka tanpa mengeja huruf satu per satu.',
+        words: [
+          { word: 'sepatu', emoji: '👟', syls: ['se','pa','tu'], sentence: 'Sepatu adik baru.' },
+          { word: 'sepeda', emoji: '🚲', syls: ['se','pe','da'], sentence: 'Budi naik sepeda.' },
+          { word: 'kelapa', emoji: '🥥', syls: ['ke','la','pa'], sentence: 'Air kelapa segar.' },
+          { word: 'perahu', emoji: '⛵', syls: ['pe','ra','hu'], sentence: 'Perahu di laut.' },
+          { word: 'gurita', emoji: '🐙', syls: ['gu','ri','ta'], sentence: 'Gurita hidup di laut.' },
+          { word: 'kereta', emoji: '🚂', syls: ['ke','re','ta'], sentence: 'Kereta api cepat.' },
+          { word: 'kamera', emoji: '📷', syls: ['ka','me','ra'], sentence: 'Ayah bawa kamera.' },
+          { word: 'pepaya', emoji: '🥭', syls: ['pe','pa','ya'], sentence: 'Buah pepaya manis.' },
+          { word: 'celana', emoji: '👖', syls: ['ce','la','na'], sentence: 'Celana warna biru.' },
+          { word: 'lemari', emoji: '🗄️', syls: ['le','ma','ri'], sentence: 'Baju di lemari.' },
+          { word: 'kepala', emoji: '🙂', syls: ['ke','pa','la'], sentence: 'Topi di kepala.' },
+          { word: 'kemeja', emoji: '👔', syls: ['ke','me','ja'], sentence: 'Kemeja ayah rapi.' },
+          { word: 'menara', emoji: '🗼', syls: ['me','na','ra'], sentence: 'Menara itu tinggi.' },
+          { word: 'petani', emoji: '👨‍🌾', syls: ['pe','ta','ni'], sentence: 'Petani tanam padi.' }
+        ]
+      },
+      {
+        id: 'lvl3', short: 'Tahap 3', title: 'Huruf Mati di Akhir', badge: 'Akhiran Konsonan', color: '#b45309', icon: '🌻',
+        desc: 'Mengenal huruf mati (konsonan penutup) di akhir kata seperti -n, -l, -r, -t, -h, -k, -s, -m.',
+        words: [
+          { word: 'balon', emoji: '🎈', syls: ['ba', { base:'lo', dead:'n' }], sentence: 'Balon terbang tinggi.' },
+          { word: 'bulan', emoji: '🌙', syls: ['bu', { base:'la', dead:'n' }], sentence: 'Bulan bersinar terang.' },
+          { word: 'mobil', emoji: '🚗', syls: ['mo', { base:'bi', dead:'l' }], sentence: 'Mobil ayah merah.' },
+          { word: 'apel', emoji: '🍎', syls: ['a', { base:'pe', dead:'l' }], sentence: 'Apel merah manis.' },
+          { word: 'kasur', emoji: '🛏️', syls: ['ka', { base:'su', dead:'r' }], sentence: 'Kasur ini empuk.' },
+          { word: 'telur', emoji: '🥚', syls: ['te', { base:'lu', dead:'r' }], sentence: 'Ibu goreng telur.' },
+          { word: 'roket', emoji: '🚀', syls: ['ro', { base:'ke', dead:'t' }], sentence: 'Roket ke angkasa.' },
+          { word: 'donat', emoji: '🍩', syls: ['do', { base:'na', dead:'t' }], sentence: 'Donat rasa cokelat.' },
+          { word: 'gajah', emoji: '🐘', syls: ['ga', { base:'ja', dead:'h' }], sentence: 'Gajah badan besar.' },
+          { word: 'rumah', emoji: '🏠', syls: ['ru', { base:'ma', dead:'h' }], sentence: 'Rumah kami bersih.' },
+          { word: 'bebek', emoji: '🦆', syls: ['be', { base:'be', dead:'k' }], sentence: 'Bebek berenang pagi.' },
+          { word: 'gelas', emoji: '🥛', syls: ['ge', { base:'la', dead:'s' }], sentence: 'Gelas isi susu.' },
+          { word: 'jarum', emoji: '🪡', syls: ['ja', { base:'ru', dead:'m' }], sentence: 'Jarum untuk jahit.' },
+          { word: 'ikan', emoji: '🐟', syls: ['i', { base:'ka', dead:'n' }], sentence: 'Ikan hidup di air.' }
+        ]
+      },
+      {
+        id: 'lvl4', short: 'Tahap 4', title: 'Huruf Mati di Tengah', badge: 'KVK - KV / KVK', color: '#047857', icon: '🌳',
+        desc: 'Belajar berhenti sejenak pada huruf mati di tengah kata dan kombinasi dua huruf mati.',
+        words: [
+          { word: 'lampu', emoji: '💡', syls: [{ base:'la', dead:'m' }, 'pu'], sentence: 'Lampu kamar terang.' },
+          { word: 'kursi', emoji: '🪑', syls: [{ base:'ku', dead:'r' }, 'si'], sentence: 'Duduk di kursi.' },
+          { word: 'pintu', emoji: '🚪', syls: [{ base:'pi', dead:'n' }, 'tu'], sentence: 'Tutup pintu kamar.' },
+          { word: 'panda', emoji: '🐼', syls: [{ base:'pa', dead:'n' }, 'da'], sentence: 'Panda suka bambu.' },
+          { word: 'bambu', emoji: '🎋', syls: [{ base:'ba', dead:'m' }, 'bu'], sentence: 'Pohon bambu hijau.' },
+          { word: 'domba', emoji: '🐑', syls: [{ base:'do', dead:'m' }, 'ba'], sentence: 'Bulu domba lembut.' },
+          { word: 'kunci', emoji: '🔑', syls: [{ base:'ku', dead:'n' }, 'ci'], sentence: 'Kunci pintu rumah.' },
+          { word: 'pensil', emoji: '✏️', syls: [{ base:'pe', dead:'n' }, { base:'si', dead:'l' }], sentence: 'Tulis pakai pensil.' },
+          { word: 'sendok', emoji: '🥄', syls: [{ base:'se', dead:'n' }, { base:'do', dead:'k' }], sentence: 'Makan pakai sendok.' },
+          { word: 'bantal', emoji: '🛋️', syls: [{ base:'ba', dead:'n' }, { base:'ta', dead:'l' }], sentence: 'Bantal tidur empuk.' },
+          { word: 'kertas', emoji: '📄', syls: [{ base:'ke', dead:'r' }, { base:'ta', dead:'s' }], sentence: 'Gambar di kertas.' },
+          { word: 'kompor', emoji: '🔥', syls: [{ base:'ko', dead:'m' }, { base:'po', dead:'r' }], sentence: 'Ibu masak di kompor.' },
+          { word: 'bendera', emoji: '🇮🇩', syls: [{ base:'be', dead:'n' }, 'de', 'ra'], sentence: 'Bendera merah putih.' },
+          { word: 'wortel', emoji: '🥕', syls: [{ base:'wo', dead:'r' }, { base:'te', dead:'l' }], sentence: 'Kelinci makan wortel.' }
+        ]
+      },
+      {
+        id: 'lvl5', short: 'Tahap 5', title: 'Bunyi ng & ny', badge: 'Huruf Rangkap', color: '#7c3aed', icon: '🌟',
+        desc: 'Menguasai bunyi khusus Bahasa Indonesia: ng di akhir/tengah serta ny agar siap membaca buku cerita!',
+        words: [
+          { word: 'burung', emoji: '🐦', syls: ['bu', { base:'ru', dead:'ng' }], sentence: 'Burung terbang bebas.' },
+          { word: 'kucing', emoji: '🐱', syls: ['ku', { base:'ci', dead:'ng' }], sentence: 'Kucing lucu sekali.' },
+          { word: 'pisang', emoji: '🍌', syls: ['pi', { base:'sa', dead:'ng' }], sentence: 'Pisang kuning manis.' },
+          { word: 'jagung', emoji: '🌽', syls: ['ja', { base:'gu', dead:'ng' }], sentence: 'Jagung bakar enak.' },
+          { word: 'payung', emoji: '☂️', syls: ['pa', { base:'yu', dead:'ng' }], sentence: 'Payung saat hujan.' },
+          { word: 'kacang', emoji: '🥜', syls: ['ka', { base:'ca', dead:'ng' }], sentence: 'Kacang goreng gurih.' },
+          { word: 'bintang', emoji: '⭐', syls: [{ base:'bi', dead:'n' }, { base:'ta', dead:'ng' }], sentence: 'Bintang di langit.' },
+          { word: 'semangka', emoji: '🍉', syls: ['se', { base:'ma', dead:'ng' }, 'ka'], sentence: 'Semangka merah segar.' },
+          { word: 'bunga', emoji: '🌸', syls: ['bu', { base:'', dead:'ng', tail:'a' }], sentence: 'Bunga mawar harum.' },
+          { word: 'pelangi', emoji: '🌈', syls: ['pe', 'la', { base:'', dead:'ng', tail:'i' }], sentence: 'Pelangi indah sekali.' },
+          { word: 'penyu', emoji: '🐢', syls: ['pe', { base:'', dead:'ny', tail:'u' }], sentence: 'Penyu berenang di laut.' },
+          { word: 'nyamuk', emoji: '🦟', syls: [{ base:'', dead:'ny', tail:'a' }, { base:'mu', dead:'k' }], sentence: 'Nyamuk suka terbang.' }
+        ]
+      }
+    ];
+
+    const STORIES = [
+      [
+        { emoji: '⚽', words: [['bu','di'],['ba','wa'],['bo','la'],['bi','ru']] },
+        { emoji: '🍞', words: [['i','bu'],['be','li'],['ro','ti'],['gu','la']] },
+        { emoji: '👟', words: [['se','pa','tu'],['ba','ru'],['ra','pi']] },
+        { emoji: '🥥', words: [['pe','ta','ni'],['ba','wa'],['ke','la','pa']] },
+        { emoji: '🚲', words: [['ra','ni'],['su','ka'],['se','pe','da']] }
+      ],
+      [
+        { emoji: '🎈', words: [['a','dik'],['be','li'],['ba','lon'],['me','rah']] },
+        { emoji: '🚗', words: [['mo','bil'],['a','yah'],['war','na'],['bi','ru']] },
+        { emoji: '🐘', words: [['ga','jah'],['ma','kan'],['a','pel'],['ma','nis']] },
+        { emoji: '💡', words: [['lam','pu'],['ka','mar'],['sa','ngat'],['te','rang']] },
+        { emoji: '✏️', words: [['a','ku'],['tu','lis'],['pa','kai'],['pen','sil']] }
+      ],
+      [
+        { emoji: '🐱', words: [['ku','cing'],['ti','dur'],['di'],['ka','sur']] },
+        { emoji: '🐦', words: [['bu','rung'],['ter','bang'],['ke'],['a','wan']] },
+        { emoji: '🐼', words: [['pan','da'],['ma','kan'],['bam','bu'],['hi','jau']] },
+        { emoji: '🌈', words: [['pe','la','ngi'],['in','dah'],['di'],['la','ngit']] },
+        { emoji: '🍉', words: [['i','bu'],['po','tong'],['se','mang','ka'],['se','gar']] }
+      ]
+    ];
+
+    const LAB_CONS = ['','b','c','d','f','g','h','j','k','l','m','n','p','r','s','t','w','y','ng','ny'];
+    const LAB_VOWS = ['a','i','u','e','o'];
+    const LAB_CODAS = ['','n','r','l','s','t','k','m','p','h','ng'];
+
+    const S = {
+      tab: 'belajar', lvl: 0, word: 0, mode: 'baca',
+      slow: true, sound: true, color: true, upper: false, hidePic: false, tempPic: false,
+      stars: 0, mastered: {}, storyTier: 0,
+      labC: 'b', labV: 'a', labD: '', customSyls: [],
+      rakitIdx: 0, rakitTiles: [], rakitPicked: [], rakitDone: false,
+      quizQ: [], quizI: 0, quizScore: 0, quizLock: false
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('bacacepat_v1') || '{}');
+      if (saved.stars) S.stars = saved.stars;
+      if (saved.mastered) S.mastered = saved.mastered;
+    } catch (e) {}
+
+    function save() {
+      try { localStorage.setItem('bacacepat_v1', JSON.stringify({ stars: S.stars, mastered: S.mastered })); } catch (e) {}
+    }
+
+    // Audio Engine
+    let actx = null, idVoice = null, timers = [];
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const v = speechSynthesis.getVoices();
+      idVoice = v.find(x => x.lang.toLowerCase() === 'id-id') || v.find(x => x.lang.toLowerCase().startsWith('id')) || null;
+    }
+    if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+
+    function beep(freq, dur = 0.11, delay = 0) {
+      if (!S.sound) return;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!actx) actx = new Ctx();
+      if (actx.state === 'suspended') actx.resume().catch(() => {});
+      const t = actx.currentTime + delay, o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.exponentialRampToValueAtTime(0.14, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur + 0.02);
+    }
+    function chimeOk() { beep(523, 0.11, 0); beep(659, 0.11, 0.09); beep(784, 0.2, 0.18); }
+    function chimeErr() { beep(250, 0.14, 0); beep(210, 0.18, 0.11); }
+    function speak(text, rate) {
+      if (!S.sound || !('speechSynthesis' in window)) return;
+      try {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text.toLowerCase());
+        u.lang = 'id-ID';
+        if (idVoice) u.voice = idVoice;
+        u.rate = rate || (S.slow ? 0.72 : 0.96);
+        u.pitch = 1.06;
+        speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+    function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+    // Helpers
+    const $ = id => document.getElementById(id);
+    const fmt = s => S.upper ? s.toUpperCase() : s.toLowerCase();
+    const sylText = s => typeof s === 'string' ? s : (s.base || '') + (s.dead || '') + (s.tail || '');
+    const sylHtml = s => typeof s === 'string'
+      ? fmt(s)
+      : `${fmt(s.base || '')}${s.dead ? `<span class="dead-badge">${fmt(s.dead)}</span>` : ''}${fmt(s.tail || '')}`;
+    const sylCls = i => S.color ? `syl-${i % 3}` : 'syl-plain';
+    const shuffle = a => a.slice().sort(() => Math.random() - 0.5);
+    const doneCount = l => l.words.filter(w => S.mastered[`${l.id}:${w.word}`]).length;
+    function addStars(n) { S.stars += n; save(); $('total-stars').textContent = S.stars; }
+
+    // Controls
+    function setTab(t) {
+      S.tab = t;
+      ['belajar','lab','kalimat'].forEach(x => {
+        $('view-' + x).classList.toggle('hidden', x !== t);
+        $('tab-' + x).classList.toggle('active', x === t);
+      });
+      if (t === 'lab') renderLab();
+      if (t === 'kalimat') renderStories();
+    }
+    function toggleSpeed() {
+      S.slow = !S.slow;
+      $('speed-icon').textContent = S.slow ? '🐢' : '🐇';
+      $('speed-label').textContent = S.slow ? 'Pelan' : 'Normal';
+      beep(587);
+    }
+    function toggleSound() {
+      S.sound = !S.sound;
+      $('sound-icon').textContent = S.sound ? '🔊' : '🔇';
+      $('sound-label').textContent = S.sound ? 'Suara' : 'Bisu';
+      if (S.sound) beep(659);
+    }
+    function toggleParentPanel() { $('parent-panel').classList.toggle('hidden'); }
+    function toggleColor() { S.color = !S.color; $('opt-color').textContent = S.color ? '🎨 Warna Suku Kata: Aktif' : '🎨 Warna Suku Kata: Polos'; refreshAll(); }
+    function toggleCase() { S.upper = !S.upper; $('opt-case').textContent = S.upper ? '🔤 Huruf: BESAR (BO-LA)' : '🔤 Huruf: kecil (bo-la)'; refreshAll(); }
+    function toggleHidePic() { S.hidePic = !S.hidePic; S.tempPic = false; $('opt-pic').textContent = S.hidePic ? '🫣 Gambar: Sembunyi' : '🖼️ Gambar: Tampil'; renderBaca(); }
+    function resetProgress() { S.stars = 0; S.mastered = {}; save(); $('total-stars').textContent = 0; renderLevels(); renderBaca(); }
+    function refreshAll() {
+      if (S.mode === 'baca') renderBaca();
+      else if (S.mode === 'rakit') renderRakit();
+      else if (S.mode === 'kuis') renderQuiz();
+      if (S.tab === 'lab') renderLab();
+      if (S.tab === 'kalimat') renderStories();
+    }
+
+    // Level & Mode
+    function renderLevels() {
+      $('level-grid').innerHTML = LEVELS.map((l, i) => {
+        const d = doneCount(l), pct = Math.round((d / l.words.length) * 100);
+        return `
+          <button type="button" class="lvl-btn ${i === S.lvl ? 'active' : ''}" style="${i === S.lvl ? `border-color:${l.color}` : ''}" onclick="selectLevel(${i})">
+            <div class="lvl-head">
+              <span style="font-size:20px;">${l.icon}</span>
+              <span class="lvl-tag" style="background:${l.color};">${l.short}</span>
+            </div>
+            <div>
+              <div class="lvl-name">${l.title}</div>
+              <div class="mini-bar-wrap">
+                <div class="mini-bar"><div style="width:${pct}%;background:${l.color};"></div></div>
+                <span class="mini-count">${d}/${l.words.length}</span>
+              </div>
+            </div>
+          </button>`;
+      }).join('');
+    }
+    function selectLevel(i) {
+      S.lvl = i; S.word = 0; S.tempPic = false;
+      renderLevels(); renderStageHead();
+      if (S.mode === 'baca') renderBaca();
+      else if (S.mode === 'rakit') initRakit();
+      else startQuiz();
+      beep(523 + i * 40);
+    }
+    function goNextLevel() { S.mode = 'baca'; selectLevel((S.lvl + 1) % LEVELS.length); setMode('baca'); }
+    function renderStageHead() {
+      const l = LEVELS[S.lvl];
+      $('stage-badge').textContent = `${l.icon} ${l.badge}`;
+      $('stage-badge').style.background = l.color;
+      $('stage-title').textContent = l.title;
+      $('stage-desc').textContent = l.desc;
+    }
+    function setMode(m) {
+      S.mode = m;
+      ['baca','rakit','kuis'].forEach(x => {
+        $('panel-' + x).classList.toggle('hidden', x !== m);
+        $('mode-' + x).classList.toggle('active', x === m);
+      });
+      if (m === 'baca') renderBaca();
+      else if (m === 'rakit') initRakit();
+      else startQuiz();
+    }
+
+    // MODE BACA
+    function renderBaca() {
+      const l = LEVELS[S.lvl], w = l.words[S.word], key = `${l.id}:${w.word}`, done = !!S.mastered[key];
+      $('progress-text').textContent = `Kata ${S.word + 1} dari ${l.words.length}`;
+      $('mastered-text').textContent = `${doneCount(l)}/${l.words.length} Dikuasai ⭐`;
+      $('progress-fill').style.width = Math.round(((S.word + 1) / l.words.length) * 100) + '%';
+
+      const showPic = !S.hidePic || S.tempPic;
+      $('word-emoji').textContent = w.emoji;
+      $('word-emoji').classList.toggle('hidden', !showPic);
+      $('pic-hidden').classList.toggle('hidden', showPic);
+      $('mastered-ribbon').classList.toggle('hidden', !done);
+
+      const hasDead = w.syls.some(s => typeof s === 'object' && s.dead);
+      $('word-hint').textContent = hasDead
+        ? `${w.syls.length} Suku Kata • Kotak kuning adalah huruf mati / bunyi khusus`
+        : `${w.syls.length} Suku Kata • Ketuk setiap kotak warna untuk mendengarnya`;
+
+      $('syl-row').innerHTML = w.syls.map((s, i) => `
+        <button id="syl-${i}" type="button" class="syl-tile ${sylCls(i)}" onclick="tapSyl(${i})">${sylHtml(s)}</button>
+        ${i < w.syls.length - 1 ? '<span class="syl-dot">·</span>' : ''}
+      `).join('');
+
+      const deadSyls = w.syls.filter(s => typeof s === 'object' && s.dead);
+      $('dead-helper').classList.toggle('hidden', !deadSyls.length);
+      if (deadSyls.length) {
+        $('dead-steps').innerHTML = deadSyls.map(ds => {
+          const full = sylText(ds);
+          const expr = ds.base
+            ? `${fmt(ds.base)} + <span class="dead-mini">${fmt(ds.dead)}</span> → <u>${fmt(full)}</u> 🔊`
+            : `<span class="dead-mini">${fmt(ds.dead)}</span> + ${fmt(ds.tail)} → <u>${fmt(full)}</u> 🔊`;
+          return `<button type="button" class="dead-chip" onclick="speak('${full}')">${expr}</button>`;
+        }).join('');
+      }
+
+      $('combined-word').textContent = fmt(w.word);
+      $('word-sentence').textContent = w.sentence;
+      const mb = $('btn-master');
+      mb.textContent = done ? '✅ Sudah Bisa!' : '⭐ Aku Bisa!';
+      mb.classList.toggle('btn-mastered', done);
+
+      $('word-dots').innerHTML = l.words.map((x, idx) => {
+        const bg = idx === S.word ? l.color : (S.mastered[`${l.id}:${x.word}`] ? '#059669' : '#cbd5e1');
+        return `<button type="button" class="dot ${idx === S.word ? 'active' : ''}" style="background:${bg};" onclick="jumpWord(${idx})" title="${x.word}"></button>`;
+      }).join('');
+    }
+    function revealPicture() { if (S.hidePic && !S.tempPic) { S.tempPic = true; renderBaca(); } speakCurrentWord(); }
+    function tapSyl(i) {
+      const s = LEVELS[S.lvl].words[S.word].syls[i], el = $('syl-' + i);
+      if (el) { el.classList.remove('anim-bounce'); void el.offsetWidth; el.classList.add('anim-bounce'); }
+      beep(523 + i * 70); speak(sylText(s), S.slow ? 0.68 : 0.88);
+    }
+    function speakCurrentWord() {
+      const w = LEVELS[S.lvl].words[S.word];
+      w.syls.forEach((_, i) => { const el = $('syl-' + i); if (el) { el.classList.remove('anim-bounce'); void el.offsetWidth; el.classList.add('anim-bounce'); } });
+      speak(w.word);
+    }
+    function speakBySyllable() {
+      clearTimers();
+      const w = LEVELS[S.lvl].words[S.word], gap = S.slow ? 880 : 620;
+      w.syls.forEach((_, i) => timers.push(setTimeout(() => tapSyl(i), i * gap)));
+      timers.push(setTimeout(speakCurrentWord, w.syls.length * gap + 220));
+    }
+    function speakCurrentSentence() { speak(LEVELS[S.lvl].words[S.word].sentence); }
+    function toggleMastered() {
+      const l = LEVELS[S.lvl], w = l.words[S.word], k = `${l.id}:${w.word}`;
+      if (!S.mastered[k]) { S.mastered[k] = true; addStars(1); chimeOk(); S.tempPic = true; }
+      else { delete S.mastered[k]; save(); beep(440); }
+      renderLevels(); renderBaca();
+    }
+    function prevWord() { clearTimers(); const n = LEVELS[S.lvl].words.length; S.word = (S.word - 1 + n) % n; S.tempPic = false; renderBaca(); beep(480); }
+    function nextWord() { clearTimers(); const n = LEVELS[S.lvl].words.length; S.word = (S.word + 1) % n; S.tempPic = false; renderBaca(); beep(560); }
+    function jumpWord(i) { clearTimers(); S.word = i; S.tempPic = false; renderBaca(); beep(520); }
+
+    // MODE RAKIT
+    function initRakit() { S.rakitIdx = S.word % LEVELS[S.lvl].words.length; setupRakit(); }
+    function setupRakit() {
+      const l = LEVELS[S.lvl], w = l.words[S.rakitIdx];
+      S.rakitPicked = []; S.rakitDone = false;
+      const targets = w.syls.map((s, i) => ({ id: 't' + i, syl: s, text: sylText(s), used: false }));
+      const pool = [];
+      l.words.forEach((o, idx) => {
+        if (idx === S.rakitIdx) return;
+        o.syls.forEach(s => { const tx = sylText(s); if (!targets.some(t => t.text === tx) && !pool.some(p => p.text === tx)) pool.push({ syl: s, text: tx }); });
+      });
+      const dist = shuffle(pool).slice(0, 2).map((d, i) => ({ id: 'd' + i, syl: d.syl, text: d.text, used: false }));
+      S.rakitTiles = shuffle([...targets, ...dist]);
+      renderRakit();
+      setTimeout(speakRakit, 250);
+    }
+    function renderRakit() {
+      const l = LEVELS[S.lvl], w = l.words[S.rakitIdx];
+      $('rakit-emoji').textContent = w.emoji;
+      $('rakit-clue').textContent = `Susun ${w.syls.length} suku kata untuk membentuk kata ini.`;
+      $('progress-text').textContent = `Rakit Kata ${S.rakitIdx + 1} dari ${l.words.length}`;
+      $('mastered-text').textContent = `${doneCount(l)}/${l.words.length} Dikuasai ⭐`;
+      $('rakit-slots').innerHTML = w.syls.map((_, i) => S.rakitPicked[i]
+        ? `<button type="button" class="syl-tile ${sylCls(i)}" style="font-size:30px;padding:10px 18px;" onclick="unpickRakit(${i})">${sylHtml(S.rakitPicked[i].syl)}</button>`
+        : `<div class="slot-empty">${i + 1}</div>`
+      ).join('');
+      $('rakit-choices').innerHTML = S.rakitTiles.map(t =>
+        `<button type="button" class="choice-tile" ${t.used ? 'disabled' : ''} onclick="pickRakit('${t.id}')">${sylHtml(t.syl)}</button>`
+      ).join('');
+      if (!S.rakitDone) $('rakit-fb').classList.add('hidden');
+    }
+    function pickRakit(id) {
+      const l = LEVELS[S.lvl], w = l.words[S.rakitIdx], tile = S.rakitTiles.find(t => t.id === id);
+      if (S.rakitDone || !tile || tile.used || S.rakitPicked.length >= w.syls.length) return;
+      tile.used = true; S.rakitPicked.push(tile); beep(560); speak(tile.text, 0.8); renderRakit();
+      if (S.rakitPicked.length === w.syls.length) {
+        const res = S.rakitPicked.map(x => x.text).join(''), fb = $('rakit-fb');
+        fb.classList.remove('hidden', 'fb-ok', 'fb-err');
+        if (res === w.word) {
+          S.rakitDone = true; S.mastered[`${l.id}:${w.word}`] = true; addStars(2); renderLevels();
+          $('mastered-text').textContent = `${doneCount(l)}/${l.words.length} Dikuasai ⭐`;
+          fb.classList.add('fb-ok'); fb.textContent = `🎉 Benar! Ini kata "${fmt(w.word)}"! +2 Bintang ⭐`;
+          chimeOk(); setTimeout(() => speak(w.word), 400);
+        } else {
+          fb.classList.add('fb-err'); fb.textContent = 'Hampir tepat! Coba ketuk suku kata untuk menukar ya 😊';
+          chimeErr(); $('rakit-slots').classList.remove('anim-shake'); void $('rakit-slots').offsetWidth; $('rakit-slots').classList.add('anim-shake');
+        }
+      }
+    }
+    function unpickRakit(i) { if (S.rakitDone) return; const r = S.rakitPicked.splice(i, 1)[0]; if (r) r.used = false; renderRakit(); }
+    function resetRakit() { S.rakitPicked = []; S.rakitDone = false; S.rakitTiles.forEach(t => t.used = false); renderRakit(); }
+    function speakRakit() { speak(LEVELS[S.lvl].words[S.rakitIdx].word); }
+    function nextRakit() { S.rakitIdx = (S.rakitIdx + 1) % LEVELS[S.lvl].words.length; setupRakit(); }
+
+    // MODE KUIS
+    function startQuiz() {
+      const l = LEVELS[S.lvl], picked = shuffle(l.words).slice(0, 5);
+      S.quizQ = picked.map((t, i) => ({
+        target: t, type: i % 2 === 0 ? 'w2p' : 'p2w',
+        opts: shuffle([t, ...shuffle(l.words.filter(x => x.word !== t.word)).slice(0, 2)])
+      }));
+      S.quizI = 0; S.quizScore = 0; S.quizLock = false;
+      $('kuis-active').classList.remove('hidden'); $('kuis-result').classList.add('hidden');
+      renderQuiz();
+    }
+    function renderQuiz() {
+      const q = S.quizQ[S.quizI]; if (!q) return;
+      $('kuis-step').textContent = `Soal ${S.quizI + 1} / ${S.quizQ.length}`;
+      $('kuis-score').textContent = `Benar: ${S.quizScore}`;
+      $('progress-text').textContent = `Kuis Tahap ${S.lvl + 1} — Soal ${S.quizI + 1} dari ${S.quizQ.length}`;
+      $('kuis-fb').classList.add('hidden');
+
+      if (q.type === 'w2p') {
+        $('kuis-prompt').textContent = 'Baca kata di bawah ini, lalu pilih gambarnya!';
+        $('kuis-stim').innerHTML = q.target.syls.map((s, i) => `<span class="syl-tile ${sylCls(i)}" style="font-size:38px;padding:10px 20px;">${sylHtml(s)}</span>`).join('');
+        $('kuis-opts').innerHTML = q.opts.map((o, i) => `<button id="qo-${i}" type="button" class="quiz-opt" onclick="answerQuiz(${i})"><span style="font-size:56px;">${o.emoji}</span></button>`).join('');
+      } else {
+        $('kuis-prompt').textContent = 'Lihat gambar & dengarkan, lalu pilih tulisan yang benar!';
+        $('kuis-stim').innerHTML = `<div class="picture-box" style="width:96px;height:96px;cursor:default;"><span style="font-size:48px;">${q.target.emoji}</span></div><button type="button" class="btn-blue" style="padding:10px 14px;font-size:13px;" onclick="speak('${q.target.word}')">🔊 Dengar Suara</button>`;
+        setTimeout(() => speak(q.target.word), 250);
+        $('kuis-opts').innerHTML = q.opts.map((o, i) => `
+          <button id="qo-${i}" type="button" class="quiz-opt" onclick="answerQuiz(${i})">
+            ${o.syls.map((s, si) => `<span class="syl-tile ${sylCls(si)}" style="font-size:24px;padding:6px 10px;box-shadow:none;">${sylHtml(s)}</span>`).join('')}
+          </button>`).join('');
+      }
+    }
+    function answerQuiz(i) {
+      if (S.quizLock) return; S.quizLock = true;
+      const q = S.quizQ[S.quizI], ok = q.opts[i].word === q.target.word, fb = $('kuis-fb');
+      fb.classList.remove('hidden', 'fb-ok', 'fb-err');
+      if (ok) {
+        S.quizScore++; addStars(2); $('qo-' + i).style.borderColor = '#059669'; $('qo-' + i).style.background = '#d1fae5';
+        fb.classList.add('fb-ok'); fb.textContent = `🌟 Tepat sekali! Itu "${fmt(q.target.word)}"!`; chimeOk();
+      } else {
+        $('qo-' + i).style.borderColor = '#e11d48'; $('qo-' + i).style.background = '#ffe4e6';
+        const ri = q.opts.findIndex(o => o.word === q.target.word);
+        $('qo-' + ri).style.borderColor = '#059669'; $('qo-' + ri).style.background = '#d1fae5';
+        fb.classList.add('fb-err'); fb.textContent = `Yuk ingat lagi! Jawaban benar: "${fmt(q.target.word)}" (${q.target.emoji}).`; chimeErr();
+      }
+      speak(q.target.word);
+      $('kuis-score').textContent = `Benar: ${S.quizScore}`;
+      setTimeout(() => {
+        S.quizI++; S.quizLock = false;
+        if (S.quizI >= S.quizQ.length) {
+          $('kuis-active').classList.add('hidden'); $('kuis-result').classList.remove('hidden');
+          $('kuis-trophy').textContent = S.quizScore >= 4 ? '🏆' : (S.quizScore >= 3 ? '🌟' : '💪');
+          $('kuis-res-title').textContent = S.quizScore === S.quizQ.length ? 'Sempurna! Jago Membaca!' : 'Hebat! Terus Berlatih!';
+          $('kuis-res-desc').textContent = `Kamu menjawab benar ${S.quizScore} dari ${S.quizQ.length} soal di ${LEVELS[S.lvl].title}.`;
+          if (S.quizScore >= 4) chimeOk();
+        } else renderQuiz();
+      }, 1450);
+    }
+
+    // PAPAN SUKU KATA
+    function renderLab() {
+      $('lab-cons').innerHTML = LAB_CONS.map(c => `<button type="button" class="key-btn" style="${c === S.labC ? 'background:#e11d48;color:#fff;border-color:#e11d48;' : ''}" onclick="S.labC='${c}';renderLab();speakLab();">${c === '' ? '—' : fmt(c)}</button>`).join('');
+      $('lab-vows').innerHTML = LAB_VOWS.map(v => `<button type="button" class="key-btn" style="padding:12px 4px;font-size:16px;${v === S.labV ? 'background:#0369a1;color:#fff;border-color:#0369a1;' : ''}" onclick="S.labV='${v}';renderLab();speakLab();">${fmt(v)}</button>`).join('');
+      $('lab-codas').innerHTML = LAB_CODAS.map(d => `<button type="button" class="key-btn" style="${d === S.labD ? 'background:#b45309;color:#fff;border-color:#b45309;' : ''}" onclick="S.labD='${d}';renderLab();speakLab();">${d === '' ? 'Tanpa' : '+' + fmt(d)}</button>`).join('');
+
+      const base = S.labC + S.labV, full = base + S.labD;
+      const parts = [S.labC, S.labV, S.labD].filter(Boolean).map(fmt);
+      $('lab-formula').textContent = `${parts.join(' + ')} = ${fmt(full)}`;
+      $('lab-tile').innerHTML = S.labD ? `${fmt(base)}<span class="dead-badge">${fmt(S.labD)}</span>` : fmt(base);
+      renderCustomTray();
+    }
+    function speakLab() {
+      const el = $('lab-tile'); el.classList.remove('anim-bounce'); void el.offsetWidth; el.classList.add('anim-bounce');
+      beep(587); speak(S.labC + S.labV + S.labD, S.slow ? 0.68 : 0.88);
+    }
+    function playVowelRow() {
+      clearTimers();
+      LAB_VOWS.forEach((v, i) => timers.push(setTimeout(() => { S.labV = v; renderLab(); speakLab(); }, i * (S.slow ? 820 : 600))));
+    }
+    function addLabWord() { if (S.customSyls.length < 4) { S.customSyls.push({ base: S.labC + S.labV, dead: S.labD }); beep(659); renderCustomTray(); } }
+    function renderCustomTray() {
+      $('custom-tray').innerHTML = S.customSyls.length
+        ? S.customSyls.map((s, i) => `<button type="button" class="syl-tile ${sylCls(i)}" style="font-size:24px;padding:8px 14px;" onclick="S.customSyls.splice(${i},1);renderCustomTray();">${sylHtml(s)}</button>`).join('<span class="syl-dot" style="font-size:20px;">·</span>')
+        : '<span style="font-size:12px;color:var(--muted);font-style:italic;">Klik "+ Tambahkan ke Papan Kata" untuk menyusun katamu sendiri (misal: ba + lon).</span>';
+    }
+    function speakCustom() { if (S.customSyls.length) speak(S.customSyls.map(sylText).join('')); }
+    function clearCustom() { S.customSyls = []; renderCustomTray(); }
+
+    // BACA KALIMAT
+    function setStoryTier(i) { S.storyTier = i; renderStories(); beep(523 + i * 60); }
+    function renderStories() {
+      [0,1,2].forEach(i => $('st-' + i).classList.toggle('active', i === S.storyTier));
+      const cols = ['#e11d48', '#0369a1', '#047857'];
+      $('stories-list').innerHTML = STORIES[S.storyTier].map((st, si) => `
+        <div class="story-card">
+          <span style="font-size:34px;">${st.emoji}</span>
+          <div class="story-words">
+            ${st.words.map((arr, wi) => `
+              <button id="sw-${si}-${wi}" type="button" class="story-word-btn" onclick="speakStoryWord(${si},${wi},'${arr.join('')}')">
+                ${arr.map((s, k) => `<span style="${S.color ? `color:${cols[k % 3]}` : ''}">${fmt(s)}</span>${k < arr.length - 1 && S.color ? '<span style="opacity:0.35;">·</span>' : ''}`).join('')}
+              </button>`).join('')}
+          </div>
+          <button type="button" class="btn-blue" style="padding:8px 14px;font-size:12px;" onclick="playStory(${si})">🔊 Baca Semua</button>
+        </div>`).join('');
+    }
+    function speakStoryWord(si, wi, w) {
+      const el = $(`sw-${si}-${wi}`); if (el) { el.classList.remove('anim-bounce'); void el.offsetWidth; el.classList.add('anim-bounce'); }
+      beep(540); speak(w);
+    }
+    function playStory(si) {
+      clearTimers();
+      const gap = S.slow ? 880 : 620;
+      STORIES[S.storyTier][si].words.forEach((arr, wi) => timers.push(setTimeout(() => speakStoryWord(si, wi, arr.join('')), wi * gap)));
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', e => {
+      if (S.tab !== 'belajar' || S.mode !== 'baca') return;
+      if (e.code === 'ArrowRight') { e.preventDefault(); nextWord(); }
+      else if (e.code === 'ArrowLeft') { e.preventDefault(); prevWord(); }
+      else if (e.code === 'Space') { e.preventDefault(); speakCurrentWord(); }
+    });
+
+    // Init
+    $('total-stars').textContent = S.stars;
+    renderLevels(); renderStageHead(); renderBaca();
+  </script>
+</body>
+</html>

@@ -1,28 +1,28 @@
-# 📚 BacaCepat — Belajar Membaca Cepat untuk Anak
+# BacaCepat — MI Muhammadiyah Basin (Terakreditasi A)
 
-Website interaktif mandiri (1 file HTML + wallpaper ilustrasi) untuk membantu anak-anak belajar membaca dengan **Metode Suku Kata Langsung** secara mudah, cepat, dan menyenangkan.
+Aplikasi web belajar membaca cepat untuk anak-anak **MI Muhammadiyah Basin** dengan **Metode Suku Kata Langsung**, dilengkapi **logo sekolah**, **152 ilustrasi kartun SVG beranimasi** (menggantikan ikon emoji), **gambar misteri** yang baru terbuka saat anak benar, **tahapan membaca cerita**, serta **Dashboard Penilaian 1–5 Bintang** per tahapan.
 
-## ✨ Fitur Utama
+## Fitur Utama
 
+- **Logo & Identitas Sekolah:** Menampilkan lambang resmi **Madrasah Ibtidaiyah Muhammadiyah Basin (Terakreditasi A)** di header, Kartu Penilaian Tahap, dan Rapor Dashboard Nilai.
 - **150 Kata Bacaan (5 Tahap × 30 Kata Terkurasi KBBI):**
-  1. **Tahap 1 — 2 Suku Kata Mudah** (30 kata: `bo-la`, `bu-ku`, `ro-ti`, `ma-du`, `ke-ju`, dst.)
-  2. **Tahap 2 — 3 Suku Kata Lancar** (30 kata: `se-pa-tu`, `se-pe-da`, `ke-la-pa`, `bo-ne-ka`, dst.)
-  3. **Tahap 3 — Huruf Mati di Akhir** (30 kata: `ba-lon`, `mo-bil`, `ka-sur`, `ro-ket`, `ga-jah`, dst.) lengkap dengan sorotan kuning pada huruf mati & kotak **Trik Membaca Huruf Mati** (`lo + n → lon`)
-  4. **Tahap 4 — Huruf Mati di Tengah & Ganda** (30 kata: `lam-pu`, `kur-si`, `pin-tu`, `pen-sil`, `ke-lin-ci`, dst.)
-  5. **Tahap 5 — Bunyi Khusus `ng` & `ny`** (30 kata: `bu-rung`, `ku-cing`, `pi-sang`, `pe-la-ngi`, `pe-nyu`, `me-nya-nyi`, dst.)
-- **🎁 Gambar Tersembunyi Sampai Anak Benar:**
-  - Di **Mode Baca**, **Mode Rakit**, **Tahapan Cerita**, dan **30 Bacaan Kalimat**, gambar disembunyikan terlebih dahulu dalam kotak misteri (`🎁`) agar anak benar-benar membaca hurufnya, bukan sekadar menebak dari gambar.
-  - Begitu anak memilih gambar yang cocok (atau pendamping menekan **✅ Benar! Buka Gambar**), gambar langsung muncul dengan animasi & bintang!
-- **📚 Tahapan Membaca Cerita (4 Tahap Berjenjang × 2 Buku Cerita):**
-  1. **Cerita 1 — Pemula (2 Suku Kata):** *Bola Baru Budi*, *Roti Madu Ibu*
-  2. **Cerita 2 — Mulai Lancar (3 Suku Kata):** *Sepeda Baru Rani*, *Perahu di Laut*
-  3. **Cerita 3 — Lancar (Huruf Mati):** *Balon Merah Adik*, *Panda Suka Bambu*
-  4. **Cerita 4 — Mahir (`ng` & `ny`):** *Kucing di Bawah Pelangi*, *Burung dan Semangka*
-  - Setiap cerita dibaca halaman demi halaman dengan kotak gambar misteri + 1 kuis pemahaman di akhir cerita.
-- **📝 30 Bacaan Kalimat Pendek:** 10 kalimat Mudah, 10 kalimat Huruf Mati, dan 10 kalimat Mahir (`ng`/`ny`).
-- **🎨 4 Pilihan Wallpaper Ilustrasi Menarik:** Taman Pelangi (`wallpaper.jpg`), Angkasa Ceria, Pantai Ceria, dan Hutan Dongeng.
-- **🎹 Papan Suku Kata Interaktif:** Gabungkan bebas konsonan + vokal (`a-i-u-e-o`) + huruf mati penutup (`+n, +r, +l, +s, +t, +k, +m, +p, +h, +ng`).
+  1. **Tahap 1 — 2 Suku Kata Mudah** (30 kata)
+  2. **Tahap 2 — 3 Suku Kata Lancar** (30 kata)
+  3. **Tahap 3 — Huruf Mati Akhir** (30 kata + *Trik Membaca Huruf Mati*)
+  4. **Tahap 4 — Huruf Mati Tengah & Ganda** (30 kata)
+  5. **Tahap 5 — Bunyi Khusus `ng` & `ny`** (30 kata)
+- **Gambar Tersembunyi Sampai Anak Benar:** Kotak kado kartun beranimasi menyembunyikan gambar terlebih dahulu agar anak fokus membaca suku kata; gambar kartun muncul begitu anak menjawab benar!
+- **152+ Ilustrasi Kartun SVG Beranimasi:** Menggantikan seluruh emoji dengan gambar kartun lucu beranimasi (terapung, memantul, berkedip, berputar) untuk semua tombol perintah, kata bacaan, kuis, dan adegan cerita.
+- **Tahapan Membaca Cerita (4 Tahap Berjenjang × 2 Buku):** Cerita 2 suku kata hingga cerita lengkap berhuruf mati & `ng`/`ny`, dibaca halaman demi halaman + kuis pemahaman di akhir cerita.
+- **30 Bacaan Kalimat Pendek & Papan Suku Kata Interaktif.**
+- **Penilaian Otomatis 1–5 Bintang & Dashboard Nilai (Rapor Siswa):**
+  - Setiap tahap (5 Tahap Kata, 4 Tahap Cerita, dan 30 Kalimat) menampilkan penilaian **1–5 bintang** sesuai ketepatan & penyelesaian membaca.
+  - Modal **Kartu Penilaian Tahap** muncul otomatis saat anak menyelesaikan tahap/kuis/cerita (atau melalui tombol **Nilai Tahap Ini**).
+  - Tab **Dashboard Nilai** menyediakan kolom Nama Siswa & Kelas, rata-rata bintang, predikat (*Istimewa* s.d. *Semangat Belajar*), serta tombol **Cetak Rapor**.
 
-## 🚀 Cara Menggunakan
+## Struktur File
 
-Cukup buka [`index.html`](./index.html) di browser (Chrome, Edge, Safari, atau Firefox), atau aktifkan **GitHub Pages** dari branch `main` (`Settings → Pages`) untuk membukanya langsung dari HP/tablet.
+- `index.html` — Aplikasi utama
+- `cartoons.js` — Pustaka 152 kartun kata & 29 kartun ikon perintah SVG beranimasi
+- `logo-sekolah.png` — Logo MI Muhammadiyah Basin
+- `wallpaper.jpg` — Wallpaper ilustrasi buku cerita anak (Taman Pelangi)

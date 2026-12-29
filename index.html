@@ -154,14 +154,60 @@
       background: var(--school-soft);
       padding: 2px 8px;
       border-radius: 6px;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
-    .sidebar-brand h1 {
-      font-size: 17px;
+    .sidebar-brand h2 {
+      font-size: 15.5px;
       font-weight: 800;
       line-height: 1.2;
       letter-spacing: -0.02em;
       color: var(--school);
+    }
+
+    /* ===================================================================== */
+    /* WARNA TEMA DINAMIS SESUAI MENU YANG SEDANG DIBUKA                     */
+    /* ===================================================================== */
+    body[data-theme="belajar"] {
+      --menu-accent: #e11d48;
+      --menu-accent-dark: #be123c;
+      --menu-soft: #fff1f2;
+      --menu-border: #fecdd3;
+      --menu-glow: rgba(225, 29, 72, 0.24);
+    }
+    body[data-theme="cerita"] {
+      --menu-accent: #0284c7;
+      --menu-accent-dark: #0369a1;
+      --menu-soft: #f0f9ff;
+      --menu-border: #bae6fd;
+      --menu-glow: rgba(2, 132, 199, 0.24);
+    }
+    body[data-theme="kalimat"] {
+      --menu-accent: #059669;
+      --menu-accent-dark: #047857;
+      --menu-soft: #ecfdf5;
+      --menu-border: #a7f3d0;
+      --menu-glow: rgba(5, 150, 105, 0.24);
+    }
+    body[data-theme="lab"] {
+      --menu-accent: #d97706;
+      --menu-accent-dark: #b45309;
+      --menu-soft: #fffbeb;
+      --menu-border: #fde68a;
+      --menu-glow: rgba(217, 119, 6, 0.24);
+    }
+    body[data-theme="dashboard"] {
+      --menu-accent: #6d28d9;
+      --menu-accent-dark: #5b21b6;
+      --menu-soft: #f5f3ff;
+      --menu-border: #ddd6fe;
+      --menu-glow: rgba(109, 40, 217, 0.24);
+    }
+    body[data-theme="pengaturan"] {
+      --menu-accent: #0d9488;
+      --menu-accent-dark: #0f766e;
+      --menu-soft: #f0fdfa;
+      --menu-border: #99f6e4;
+      --menu-glow: rgba(13, 148, 136, 0.24);
     }
 
     .sidebar-section-label {
@@ -174,6 +220,12 @@
     }
 
     .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-group {
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -190,7 +242,7 @@
       border: 1px solid transparent;
       border-radius: var(--radius-md);
       color: var(--muted);
-      transition: all 0.18s ease;
+      transition: all 0.2s ease;
     }
     .nav-tab-left {
       display: inline-flex;
@@ -199,11 +251,11 @@
       min-width: 0;
     }
     .nav-dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 999px;
       flex-shrink: 0;
-      transition: transform 0.18s ease, background-color 0.18s ease;
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
     .nav-meta {
       font-size: 11px;
@@ -212,34 +264,68 @@
       border-radius: 999px;
       background: var(--soft-hover);
       color: var(--subtle);
-      transition: all 0.18s ease;
+      transition: all 0.2s ease;
     }
     .nav-tab:hover {
-      background: var(--school-soft);
-      color: var(--school);
-    }
-    .nav-tab:hover .nav-meta {
-      background: rgba(255, 255, 255, 0.85);
-      color: var(--school);
+      background: var(--soft-hover);
+      color: var(--text);
     }
     .nav-tab.active {
-      background: var(--school);
+      background: linear-gradient(135deg, var(--menu-accent), var(--menu-accent-dark));
       color: #ffffff;
-      border-color: var(--school);
-      box-shadow: 0 8px 20px rgba(46, 37, 133, 0.26);
+      border-color: var(--menu-accent);
+      box-shadow: 0 8px 20px var(--menu-glow);
     }
     .nav-tab.active .nav-dot {
-      background: #fde047 !important;
-      transform: scale(1.25);
+      background: #ffffff !important;
+      transform: scale(1.2);
     }
     .nav-tab.active .nav-meta {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
     }
 
+    /* Submenu Accordion di Sidebar Kiri */
+    .nav-submenu {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin: 2px 0 4px 12px;
+      padding: 4px 0 4px 10px;
+      border-left: 2.5px solid var(--menu-border);
+      animation: popReveal 0.2s ease-out;
+    }
+    .subnav-btn {
+      width: 100%;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      justify-content: space-between;
+      text-align: left;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+    }
+    .subnav-btn:hover {
+      background: var(--menu-soft);
+      color: var(--menu-accent-dark);
+    }
+    .subnav-btn.active {
+      background: var(--menu-soft);
+      border-color: var(--menu-border);
+      color: var(--menu-accent-dark);
+      font-weight: 800;
+    }
+    .subnav-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      opacity: 0.85;
+    }
+
     .sidebar-progress {
-      background: linear-gradient(145deg, #f5f7ff, #eef2ff);
-      border: 1px solid var(--school-border);
+      background: var(--menu-soft);
+      border: 1px solid var(--menu-border);
       border-radius: 16px;
       padding: 13px 14px;
       text-align: left;
@@ -248,9 +334,10 @@
       flex-direction: column;
       align-items: stretch;
       gap: 8px;
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
     }
     .sidebar-progress:hover {
-      border-color: var(--school-mid);
+      border-color: var(--menu-accent);
       transform: translateY(-1px);
     }
     .sp-top {
@@ -259,7 +346,7 @@
       justify-content: space-between;
       font-size: 12px;
       font-weight: 800;
-      color: var(--school);
+      color: var(--menu-accent-dark);
     }
     .sp-stars {
       background: var(--amber-bg);
@@ -272,16 +359,16 @@
     }
     .sp-bar {
       height: 7px;
-      background: rgba(46, 37, 133, 0.12);
+      background: rgba(15, 23, 42, 0.1);
       border-radius: 999px;
       overflow: hidden;
     }
     .sp-bar > div {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--school), var(--primary));
+      background: linear-gradient(90deg, var(--menu-accent), var(--menu-accent-dark));
       border-radius: 999px;
-      transition: width 0.35s ease;
+      transition: width 0.35s ease, background 0.25s ease;
     }
     .sp-sub {
       font-size: 11px;
@@ -289,33 +376,6 @@
       color: var(--muted);
       display: flex;
       justify-content: space-between;
-    }
-
-    .sidebar-quick {
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .sidebar-wp-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-    }
-    .sidebar-wp-btn {
-      padding: 6px 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-      border-radius: 10px;
-      background: var(--soft);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .sidebar-wp-btn.active {
-      background: var(--school-soft);
-      border-color: var(--school);
-      color: var(--school);
     }
 
     .sidebar-close-btn {
@@ -349,64 +409,216 @@
       background: var(--card);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.92);
       border-radius: var(--radius-xl);
       padding: 20px;
       box-shadow: var(--shadow-md);
       position: relative;
       overflow: hidden;
+      transition: border-color 0.25s ease;
     }
 
-    /* Top Bar */
-    .topbar {
-      padding: 14px 18px;
+    /* ===================================================================== */
+    /* KOP SEKOLAH BESAR + UCAPAN SELAMAT DATANG + KARTUN ANAK MUSLIM        */
+    /* ===================================================================== */
+    .kop-hero {
+      padding: 22px 24px;
+      border-top: 5px solid var(--menu-accent);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, var(--menu-soft) 100%);
+      transition: border-color 0.28s ease, background 0.28s ease;
+    }
+    .kop-mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu-btn {
+      display: inline-flex;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      border-radius: 11px;
+      background: var(--menu-accent);
+      border-color: var(--menu-accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px var(--menu-glow);
+    }
+    .kop-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 232px;
+      gap: 20px;
+      align-items: center;
+    }
+    .kop-left {
       display: flex;
       flex-direction: column;
-      gap: 0;
+      gap: 14px;
+      min-width: 0;
     }
-    .topbar-row {
+    .kop-school-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .kop-logo {
+      width: 92px;
+      height: 106px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 14px rgba(46, 37, 133, 0.2));
+    }
+    .kop-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: var(--school);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .kop-school-name {
+      font-size: clamp(23px, 3vw, 32px);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--school);
+    }
+    .kop-app-sub {
+      font-size: clamp(14.5px, 1.7vw, 17px);
+      font-weight: 800;
+      color: var(--menu-accent-dark);
+      margin-top: 3px;
+      transition: color 0.25s ease;
+    }
+    .welcome-box {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--menu-border);
+      border-left: 4px solid var(--menu-accent);
+      border-radius: 16px;
+      padding: 12px 15px;
+      transition: border-color 0.25s ease;
+    }
+    .welcome-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--menu-accent-dark);
+      margin-bottom: 3px;
+    }
+    .welcome-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .kop-status-strip {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      gap: 8px;
+    }
+    .active-menu-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--menu-accent);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px var(--menu-glow);
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .kop-illust-card {
+      background: #fffdf7;
+      border: 2px solid var(--menu-border);
+      border-radius: 22px;
+      padding: 8px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: border-color 0.25s ease;
+    }
+    .kop-illust-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 15px;
+      object-fit: cover;
+    }
+
+    /* Collapsible Stage Drawer in Main Views */
+    .stage-drawer-card {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--menu-border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.25s ease;
+    }
+    .stage-drawer-toggle {
+      width: 100%;
       justify-content: space-between;
+      padding: 4px 4px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .stage-drawer-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--menu-soft);
+      color: var(--menu-accent-dark);
+      border: 1px solid var(--menu-border);
+    }
+    .stage-drawer-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Dedicated Settings & Sound View */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .settings-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
       gap: 12px;
     }
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
+    .settings-box h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--menu-accent-dark);
     }
-    .mobile-menu-btn {
-      display: none;
-      padding: 8px 12px;
+    .settings-box p {
       font-size: 12px;
-      border-radius: 11px;
-      background: var(--school-soft);
-      border-color: var(--school-border);
-      color: var(--school);
+      color: var(--muted);
     }
-    .mobile-brand-logo {
-      display: none;
-      width: 38px;
-      height: 44px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-    .topbar-title-group { min-width: 0; }
-    .topbar-kicker {
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--school-mid);
-    }
-    .topbar-heading {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      line-height: 1.2;
+    .settings-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
@@ -512,8 +724,8 @@
       padding: 4px; border-radius: 13px; border: 1px solid var(--border);
     }
     .mode-btn { border: none; background: transparent; color: var(--muted); padding: 7px 14px; font-size: 12.5px; border-radius: 9px; }
-    .mode-btn:hover { color: var(--school); }
-    .mode-btn.active { background: var(--school); color: #fff; box-shadow: 0 3px 10px rgba(46, 37, 133, 0.24); }
+    .mode-btn:hover { color: var(--menu-accent-dark); }
+    .mode-btn.active { background: var(--menu-accent); color: #fff; box-shadow: 0 3px 10px var(--menu-glow); }
 
     .progress-wrap { margin: 14px 0 18px; }
     .progress-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; margin-bottom: 7px; }
@@ -763,44 +975,45 @@
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border-top: 1px solid var(--school-border);
+      border-top: 2px solid var(--menu-border);
       box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.11);
-      padding: 7px 8px calc(8px + env(safe-area-inset-bottom));
+      padding: 7px 6px calc(8px + env(safe-area-inset-bottom));
+      transition: border-color 0.25s ease;
     }
     .mobile-footer-grid {
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3px;
     }
     .mnav-btn {
       flex-direction: column;
       gap: 4px;
       min-height: 48px;
-      padding: 6px 4px;
-      border-radius: 13px;
+      padding: 6px 2px;
+      border-radius: 12px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--subtle);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       position: relative;
     }
     .mnav-bar {
-      width: 22px;
+      width: 20px;
       height: 4px;
       border-radius: 999px;
       opacity: 0.45;
       transition: all 0.2s ease;
     }
     .mnav-btn.active {
-      background: var(--school-soft);
-      border-color: var(--school-border);
-      color: var(--school);
+      background: var(--menu-soft);
+      border-color: var(--menu-border);
+      color: var(--menu-accent-dark);
     }
     .mnav-btn.active .mnav-bar {
-      width: 28px;
+      width: 26px;
       opacity: 1;
     }
     .mobile-footer-school {
@@ -817,6 +1030,7 @@
     /* ===================================================================== */
     @media (max-width: 1100px) {
       .level-grid { grid-template-columns: repeat(3, 1fr); }
+      .kop-grid { grid-template-columns: minmax(0, 1fr) 195px; gap: 14px; }
     }
 
     @media (max-width: 959px) {
@@ -834,7 +1048,7 @@
         top: 0;
         left: 0;
         bottom: 0;
-        width: min(296px, 84vw);
+        width: min(300px, 85vw);
         border-radius: 0 24px 24px 0;
         overflow-y: auto;
         z-index: 95;
@@ -845,14 +1059,15 @@
       .sidebar.open { transform: translateX(0); }
       .sidebar-close-btn { display: inline-flex; }
 
-      .mobile-menu-btn { display: inline-flex; }
-      .mobile-brand-logo { display: block; }
+      .kop-mobile-bar { display: flex; }
       .mobile-footer { display: block; }
-      .desktop-only-btn { display: none !important; }
       .toast-bar { bottom: calc(96px + env(safe-area-inset-bottom)); }
       .card { padding: 15px; border-radius: 20px; }
-      .topbar { padding: 12px 14px; }
-      .topbar-heading { font-size: 16px; }
+      .kop-hero { padding: 16px 15px; }
+      .kop-grid { grid-template-columns: 1fr; gap: 14px; }
+      .kop-school-row { gap: 13px; }
+      .kop-logo { width: 72px; height: 84px; }
+      .kop-illust-card { max-width: 245px; margin: 0 auto; }
       .site-footer { font-size: 11.5px; padding: 10px 12px; }
     }
 
@@ -862,6 +1077,7 @@
       .lab-grid { grid-template-columns: 1fr; }
       .report-grid { grid-template-columns: 1fr; }
       .dash-summary { grid-template-columns: 1fr; }
+      .settings-grid { grid-template-columns: 1fr; }
       .word-nav { flex-wrap: wrap; }
       .dots { order: 3; max-width: 100%; width: 100%; justify-content: flex-start; margin-top: 4px; }
       .btn-blue, .btn-green, .btn-school, .btn-gold, .btn-soft { min-height: 44px; }
@@ -870,31 +1086,30 @@
     @media (max-width: 560px) {
       .quiz-grid { grid-template-columns: 1fr; }
       .book-grid { grid-template-columns: 1fr; }
-      .topbar-row { gap: 8px; }
       .pill-btn, .star-box { padding: 7px 10px; font-size: 11.5px; }
     }
 
     @media print {
       body { background: #fff !important; padding: 0 !important; }
-      .sidebar, .sidebar-backdrop, .topbar, .mobile-footer, .site-footer, .no-print { display: none !important; }
+      .sidebar, .sidebar-backdrop, .kop-hero, .stage-drawer-card, .mobile-footer, .site-footer, .no-print { display: none !important; }
       .app-shell { display: block; }
       .card { box-shadow: none; border: 1px solid #cbd5e1; }
     }
   </style>
 </head>
-<body class="wp-taman">
+<body class="wp-taman" data-theme="belajar">
   <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="closeMobileDrawer()"></div>
 
   <div class="app-shell">
     <!-- ================================================================= -->
-    <!-- MENU SIDEBAR MODERN (DESKTOP STICKY / MOBILE SLIDE-OVER DRAWER)   -->
+    <!-- MENU SIDEBAR KIRI MODERN (DENGAN SUBMENU & WARNA DINAMIS)         -->
     <!-- ================================================================= -->
     <aside id="app-sidebar" class="sidebar" aria-label="Menu Navigasi Utama">
       <div class="sidebar-brand">
         <img src="./logo-sekolah.png" alt="Logo MI Muhammadiyah Basin" class="school-logo" onerror="this.style.display='none'" />
         <div style="min-width:0;">
           <span class="school-eyebrow">MI Muhammadiyah Basin</span>
-          <h1>BacaCepat</h1>
+          <h2>BacaCepat</h2>
         </div>
         <button type="button" class="sidebar-close-btn" onclick="closeMobileDrawer()" aria-label="Tutup Menu">Tutup</button>
       </div>
@@ -902,25 +1117,49 @@
       <div>
         <div class="sidebar-section-label">Menu Belajar</div>
         <nav class="sidebar-nav">
-          <button type="button" id="tab-belajar" class="nav-tab active" onclick="setTab('belajar')">
-            <span class="nav-tab-left"><span class="nav-dot" style="background:#e11d48;"></span><span>Belajar Kata</span></span>
-            <span class="nav-meta">5 Tahap</span>
-          </button>
-          <button type="button" id="tab-cerita" class="nav-tab" onclick="setTab('cerita')">
-            <span class="nav-tab-left"><span class="nav-dot" style="background:#0284c7;"></span><span>Tahapan Cerita</span></span>
-            <span class="nav-meta">8 Cerita</span>
-          </button>
-          <button type="button" id="tab-kalimat" class="nav-tab" onclick="setTab('kalimat')">
-            <span class="nav-tab-left"><span class="nav-dot" style="background:#059669;"></span><span>30 Bacaan Kalimat</span></span>
-            <span class="nav-meta">30</span>
-          </button>
+          <!-- MENU 1: BELAJAR KATA (ROSE) -->
+          <div class="nav-group">
+            <button type="button" id="tab-belajar" class="nav-tab active" onclick="toggleMenuGroup('belajar')">
+              <span class="nav-tab-left"><span class="nav-dot" style="background:#e11d48;"></span><span>Belajar Kata</span></span>
+              <span id="caret-belajar" class="nav-meta">5 Tahap ▾</span>
+            </button>
+            <div id="sub-belajar" class="nav-submenu"></div>
+          </div>
+
+          <!-- MENU 2: TAHAPAN CERITA (SKY BLUE) -->
+          <div class="nav-group">
+            <button type="button" id="tab-cerita" class="nav-tab" onclick="toggleMenuGroup('cerita')">
+              <span class="nav-tab-left"><span class="nav-dot" style="background:#0284c7;"></span><span>Tahapan Cerita</span></span>
+              <span id="caret-cerita" class="nav-meta">4 Tahap ▸</span>
+            </button>
+            <div id="sub-cerita" class="nav-submenu hidden"></div>
+          </div>
+
+          <!-- MENU 3: 30 BACAAN KALIMAT (EMERALD) -->
+          <div class="nav-group">
+            <button type="button" id="tab-kalimat" class="nav-tab" onclick="toggleMenuGroup('kalimat')">
+              <span class="nav-tab-left"><span class="nav-dot" style="background:#059669;"></span><span>30 Bacaan Kalimat</span></span>
+              <span id="caret-kalimat" class="nav-meta">3 Tingkat ▸</span>
+            </button>
+            <div id="sub-kalimat" class="nav-submenu hidden"></div>
+          </div>
+
+          <!-- MENU 4: PAPAN SUKU KATA (AMBER) -->
           <button type="button" id="tab-lab" class="nav-tab" onclick="setTab('lab')">
             <span class="nav-tab-left"><span class="nav-dot" style="background:#d97706;"></span><span>Papan Suku Kata</span></span>
             <span class="nav-meta">Latihan</span>
           </button>
+
+          <!-- MENU 5: DASHBOARD NILAI (VIOLET) -->
           <button type="button" id="tab-dashboard" class="nav-tab" onclick="setTab('dashboard')">
             <span class="nav-tab-left"><span class="nav-dot" style="background:#6d28d9;"></span><span>Dashboard Nilai</span></span>
             <span class="nav-meta">Rapor</span>
+          </button>
+
+          <!-- MENU 6: PENGATURAN & SUARA (TEAL) -->
+          <button type="button" id="tab-pengaturan" class="nav-tab" onclick="setTab('pengaturan')">
+            <span class="nav-tab-left"><span class="nav-dot" style="background:#0d9488;"></span><span>Pengaturan &amp; Suara</span></span>
+            <span id="sidebar-sound-badge" class="nav-meta">Suara Aktif</span>
           </button>
         </nav>
       </div>
@@ -937,17 +1176,8 @@
         </div>
       </button>
 
-      <div class="sidebar-quick">
-        <div class="sidebar-section-label" style="padding-left:2px;padding-bottom:0;">Tema Latar</div>
-        <div class="sidebar-wp-grid">
-          <button type="button" id="wps-taman" class="sidebar-wp-btn active" onclick="setWallpaper('taman')">Taman</button>
-          <button type="button" id="wps-angkasa" class="sidebar-wp-btn" onclick="setWallpaper('angkasa')">Angkasa</button>
-          <button type="button" id="wps-pantai" class="sidebar-wp-btn" onclick="setWallpaper('pantai')">Pantai</button>
-          <button type="button" id="wps-hutan" class="sidebar-wp-btn" onclick="setWallpaper('hutan')">Hutan</button>
-        </div>
-        <div style="font-size:11px;font-weight:700;color:var(--subtle);text-align:center;padding-top:6px;border-top:1px solid var(--border);">
-          MI Muhammadiyah Basin • Terakreditasi A
-        </div>
+      <div style="font-size:11px;font-weight:700;color:var(--subtle);text-align:center;padding-top:10px;border-top:1px solid var(--border);">
+        MI Muhammadiyah Basin • Terakreditasi A
       </div>
     </aside>
 
@@ -955,49 +1185,42 @@
     <!-- AREA KONTEN UTAMA                                                 -->
     <!-- ================================================================= -->
     <div class="app-main">
-      <!-- TOPBAR MODERN -->
-      <header class="card topbar">
-        <div class="topbar-row">
-          <div class="topbar-left">
-            <button type="button" class="mobile-menu-btn" onclick="openMobileDrawer()" aria-label="Buka Menu Sidebar">Menu</button>
-            <img src="./logo-sekolah.png" alt="Logo MI Muhammadiyah Basin" class="mobile-brand-logo" onerror="this.style.display='none'" />
-            <div class="topbar-title-group">
-              <div class="topbar-kicker">MI Muhammadiyah Basin • Terakreditasi A</div>
-              <div id="page-heading" class="topbar-heading">Belajar Kata</div>
-            </div>
-          </div>
-
-          <div class="controls">
-            <button type="button" class="star-box" onclick="setTab('dashboard')" title="Buka Dashboard Penilaian Bintang">
-              <span id="total-stars">0</span> Bintang
-            </button>
-            <button type="button" class="pill-btn desktop-only-btn" onclick="cycleWallpaper()">Wallpaper: <span id="wp-label">Taman</span></button>
-            <button type="button" class="pill-btn desktop-only-btn" onclick="toggleSpeed()">Kecepatan: <span id="speed-label">Pelan</span></button>
-            <button type="button" class="pill-btn" onclick="toggleSound()">Suara: <span id="sound-label">Aktif</span></button>
-            <button type="button" class="pill-btn" style="background:var(--school-soft);border-color:var(--school-border);" onclick="toggleParentPanel()">Pengaturan</button>
-          </div>
+      <!-- KOP SEKOLAH BESAR + UCAPAN SELAMAT DATANG + KARTUN ANAK MUSLIM -->
+      <header class="card kop-hero">
+        <div class="kop-mobile-bar">
+          <button type="button" class="mobile-menu-btn" onclick="openMobileDrawer()" aria-label="Buka Menu Sidebar">Menu Belajar</button>
+          <button type="button" class="star-box" onclick="setTab('dashboard')" title="Buka Dashboard Nilai">
+            <span id="mobile-stars">0</span> Bintang
+          </button>
         </div>
 
-        <div id="parent-panel" class="parent-panel hidden">
-          <div class="parent-row">
-            <div class="controls">
-              <button type="button" id="opt-speed-panel" class="pill-btn" onclick="toggleSpeed()">Kecepatan: <span id="speed-label-panel">Pelan</span></button>
-              <button type="button" id="opt-color" class="pill-btn" onclick="toggleColor()">Warna Suku Kata: Aktif</button>
-              <button type="button" id="opt-case" class="pill-btn" onclick="toggleCase()">Huruf: kecil (bo-la)</button>
-              <button type="button" id="opt-pic" class="pill-btn" onclick="toggleHidePic()">Gambar: Sembunyi s.d. Benar</button>
-              <button type="button" id="opt-voice" class="pill-btn" onclick="cycleVoiceMode()">Mesin Suara: Otomatis</button>
-              <button type="button" class="btn-blue" style="padding:8px 14px;font-size:12px;box-shadow:none;" onclick="testVoice()">Tes Suara</button>
+        <div class="kop-grid">
+          <div class="kop-left">
+            <div class="kop-school-row">
+              <img src="./logo-sekolah.png" alt="Logo MI Muhammadiyah Basin" class="kop-logo" onerror="this.style.display='none'" />
+              <div style="min-width:0;">
+                <span class="kop-eyebrow">MADRASAH IBTIDAIYAH • TERAKREDITASI A</span>
+                <h1 class="kop-school-name">MI MUHAMMADIYAH BASIN</h1>
+                <div class="kop-app-sub">BacaCepat — Belajar Membaca Anak</div>
+              </div>
             </div>
-            <button type="button" class="pill-btn" style="background:var(--rose-soft);border-color:#fda4af;color:#9f1239;" onclick="resetProgress()">Ulang Semua Progres</button>
+
+            <div class="welcome-box">
+              <div class="welcome-title">Assalamu'alaikum, Selamat Datang!</div>
+              <p class="welcome-text">Selamat datang di website belajar membaca cepat <strong>MI Muhammadiyah Basin</strong>. Pilih menu belajar di sebelah kiri dan mari membaca dengan mudah, ceria, dan penuh semangat!</p>
+            </div>
+
+            <div class="kop-status-strip">
+              <span class="active-menu-chip">Menu Aktif: <span id="page-heading">Belajar Kata</span></span>
+              <button type="button" class="star-box" onclick="setTab('dashboard')" title="Buka Dashboard Penilaian Bintang">
+                <span id="total-stars">0</span> Bintang Terkumpul
+              </button>
+            </div>
           </div>
-          <div class="wp-strip">
-            <span style="font-size:12px;font-weight:800;color:var(--muted);">Pilih Wallpaper:</span>
-            <button type="button" id="wp-btn-taman" class="wp-btn active" onclick="setWallpaper('taman')">Taman Pelangi</button>
-            <button type="button" id="wp-btn-angkasa" class="wp-btn" onclick="setWallpaper('angkasa')">Angkasa Ceria</button>
-            <button type="button" id="wp-btn-pantai" class="wp-btn" onclick="setWallpaper('pantai')">Pantai Ceria</button>
-            <button type="button" id="wp-btn-hutan" class="wp-btn" onclick="setWallpaper('hutan')">Hutan Dongeng</button>
+
+          <div class="kop-illust-card">
+            <img src="./anak-muslim-membaca.jpg" alt="Kartun Anak Muslim MI Muhammadiyah Basin Membaca Buku" class="kop-illust-img" onerror="this.parentElement.style.display='none'" />
           </div>
-          <p class="parent-tip"><strong>Tips Guru &amp; Orang Tua:</strong> Gambar disembunyikan dulu agar anak benar-benar membaca tulisannya. Setelah selesai berlatih di suatu tahap, klik <em>"Nilai Tahap Ini"</em> atau selesaikan Kuis untuk melihat <strong>Penilaian 1–5 Bintang</strong> di <strong>Dashboard Nilai</strong>.</p>
         </div>
       </header>
 
@@ -1005,7 +1228,15 @@
     <!-- VIEW 1: BELAJAR KATA (5 TAHAP × 30 KATA = 150 KATA)       -->
     <!-- ========================================================= -->
     <main id="view-belajar" style="display:flex;flex-direction:column;gap:14px;">
-      <section id="level-grid" class="level-grid"></section>
+      <section class="stage-drawer-card">
+        <button type="button" class="stage-drawer-toggle" onclick="toggleStageDrawer('belajar')">
+          <span>Pilihan Tahap Belajar Kata: <strong id="belajar-active-label" style="color:var(--menu-accent-dark);">Tahap 1 — 2 Suku Kata Mudah</strong></span>
+          <span id="drawer-btn-belajar" class="stage-drawer-pill">Buka Pilihan Tahap ▾</span>
+        </button>
+        <div id="drawer-body-belajar" class="stage-drawer-body hidden">
+          <div id="level-grid" class="level-grid"></div>
+        </div>
+      </section>
 
       <section class="card">
         <div id="confetti-main" class="confetti-layer"></div>
@@ -1142,7 +1373,15 @@
     <!-- VIEW 2: TAHAPAN MEMBACA CERITA (4 TAHAP BERJENJANG)        -->
     <!-- ========================================================= -->
     <section id="view-cerita" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
-      <div id="story-stage-grid" class="story-stage-grid"></div>
+      <section class="stage-drawer-card">
+        <button type="button" class="stage-drawer-toggle" onclick="toggleStageDrawer('cerita')">
+          <span>Pilihan Tahap Cerita: <strong id="cerita-active-label" style="color:var(--menu-accent-dark);">Cerita 1 — Cerita 2 Suku Kata</strong></span>
+          <span id="drawer-btn-cerita" class="stage-drawer-pill">Buka Pilihan Tahap ▾</span>
+        </button>
+        <div id="drawer-body-cerita" class="stage-drawer-body hidden">
+          <div id="story-stage-grid" class="story-stage-grid"></div>
+        </div>
+      </section>
 
       <div class="card">
         <div id="confetti-story" class="confetti-layer"></div>
@@ -1314,6 +1553,63 @@
       <div id="report-grid" class="report-grid"></div>
     </section>
 
+    <!-- ========================================================= -->
+    <!-- VIEW 6: PENGATURAN & SUARA (MASUK DARI SIDEBAR KIRI)      -->
+    <!-- ========================================================= -->
+    <section id="view-pengaturan" class="card hidden">
+      <div class="stage-head">
+        <div>
+          <div class="stage-title-row">
+            <span class="stage-badge" style="background:#0d9488;">Pengaturan</span>
+            <h2 style="font-size:19px;font-weight:800;color:var(--text);">Pengaturan Suara &amp; Tampilan Belajar</h2>
+          </div>
+          <p class="stage-desc">Atur suara bacaan, kecepatan eja, mesin suara lintas perangkat HP/PC, tampilan suku kata, serta tema latar website di sini.</p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <div class="settings-box">
+          <h3>Pengaturan Suara Bacaan</h3>
+          <p>Nyalakan atau bisukan suara, atur kecepatan baca pelan/normal, dan uji suara di HP maupun PC.</p>
+          <div class="settings-actions">
+            <button type="button" class="pill-btn" onclick="toggleSound()">Suara: <span id="sound-label">Aktif</span></button>
+            <button type="button" class="pill-btn" onclick="toggleSpeed()">Kecepatan: <span id="speed-label">Pelan</span></button>
+            <button type="button" id="opt-voice" class="pill-btn" onclick="cycleVoiceMode()">Mesin Suara: Otomatis</button>
+            <button type="button" class="btn-blue" style="padding:8px 15px;font-size:12.5px;box-shadow:none;" onclick="testVoice()">Tes Suara</button>
+          </div>
+        </div>
+
+        <div class="settings-box">
+          <h3>Tampilan Bacaan Anak</h3>
+          <p>Sesuaikan warna pemisah suku kata, bentuk huruf besar/kecil, serta mode gambar misteri.</p>
+          <div class="settings-actions">
+            <button type="button" id="opt-color" class="pill-btn" onclick="toggleColor()">Warna Suku Kata: Aktif</button>
+            <button type="button" id="opt-case" class="pill-btn" onclick="toggleCase()">Huruf: kecil (bo-la)</button>
+            <button type="button" id="opt-pic" class="pill-btn" onclick="toggleHidePic()">Gambar: Sembunyi s.d. Benar</button>
+          </div>
+        </div>
+
+        <div class="settings-box">
+          <h3>Tema Wallpaper (<span id="wp-label">Taman</span>)</h3>
+          <p>Pilih latar belakang ceria agar anak semakin betah belajar membaca.</p>
+          <div class="wp-strip">
+            <button type="button" id="wp-btn-taman" class="wp-btn active" onclick="setWallpaper('taman')">Taman Pelangi</button>
+            <button type="button" id="wp-btn-angkasa" class="wp-btn" onclick="setWallpaper('angkasa')">Angkasa Ceria</button>
+            <button type="button" id="wp-btn-pantai" class="wp-btn" onclick="setWallpaper('pantai')">Pantai Ceria</button>
+            <button type="button" id="wp-btn-hutan" class="wp-btn" onclick="setWallpaper('hutan')">Hutan Dongeng</button>
+          </div>
+        </div>
+
+        <div class="settings-box">
+          <h3>Data Progres &amp; Panduan</h3>
+          <p>Gambar disembunyikan dulu agar anak benar-benar membaca tulisannya. Klik <em>"Nilai Tahap Ini"</em> atau selesaikan Kuis untuk melihat <strong>Penilaian 1–5 Bintang</strong> di <strong>Dashboard Nilai</strong>.</p>
+          <div class="settings-actions">
+            <button type="button" class="pill-btn" style="background:var(--rose-soft);border-color:#fda4af;color:#9f1239;" onclick="resetProgress()">Ulang Semua Progres</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
       <footer class="site-footer">MI Muhammadiyah Basin • Ketuk suku kata untuk mendengar bunyi • Keyboard: Spasi (Baca), Panah Kiri/Kanan (Ganti Bacaan)</footer>
     </div>
   </div>
@@ -1340,6 +1636,10 @@
       <button type="button" id="mtab-dashboard" class="mnav-btn" onclick="setTab('dashboard')">
         <span class="mnav-bar" style="background:#6d28d9;"></span>
         <span>Nilai</span>
+      </button>
+      <button type="button" id="mtab-pengaturan" class="mnav-btn" onclick="setTab('pengaturan')">
+        <span class="mnav-bar" style="background:#0d9488;"></span>
+        <span>Atur</span>
       </button>
     </nav>
     <div class="mobile-footer-school">BacaCepat • MI Muhammadiyah Basin</div>
@@ -2256,6 +2556,7 @@
       const totalItems = LEVELS.reduce((a, l) => a + l.words.length, 0) + STORY_STAGES.reduce((a, st) => a + st.books.length, 0) + 30;
       const pct = Math.min(100, Math.round((totalDone / Math.max(1, totalItems)) * 100));
       if ($('total-stars')) $('total-stars').textContent = S.stars;
+      if ($('mobile-stars')) $('mobile-stars').textContent = S.stars;
       if ($('sidebar-stars')) $('sidebar-stars').textContent = S.stars;
       if ($('sidebar-read-count')) $('sidebar-read-count').textContent = `${totalDone} / ${totalItems} Bacaan`;
       if ($('sidebar-prog-fill')) $('sidebar-prog-fill').style.width = pct + '%';
@@ -2263,7 +2564,7 @@
     function addStars(n) { S.stars += n; save(); updateSidebarProgress(); }
 
     // =========================================================================
-    // 6. GLOBAL CONTROLS & SIDEBAR / MOBILE FOOTER NAVIGATION
+    // 6. GLOBAL CONTROLS, WARNA TEMA DINAMIS & SIDEBAR ACCORDION
     // =========================================================================
     const VOICE_LABELS = { auto: 'Otomatis', device: 'Perangkat', online: 'Online (ID)' };
     const TAB_TITLES = {
@@ -2271,8 +2572,13 @@
       cerita: 'Tahapan Cerita',
       kalimat: '30 Bacaan Kalimat',
       lab: 'Papan Suku Kata',
-      dashboard: 'Dashboard Nilai'
+      dashboard: 'Dashboard Nilai',
+      pengaturan: 'Pengaturan & Suara'
     };
+    const ALL_TABS = ['belajar', 'cerita', 'kalimat', 'lab', 'dashboard', 'pengaturan'];
+    const SUB_GROUPS = { belajar: '5 Tahap', cerita: '4 Tahap', kalimat: '3 Tingkat' };
+    const KALIMAT_TIER_NAMES = ['1–10 Mudah', '11–20 Huruf Mati', '21–30 Mahir'];
+
     function openMobileDrawer() {
       if ($('app-sidebar')) $('app-sidebar').classList.add('open');
       if ($('sidebar-backdrop')) $('sidebar-backdrop').classList.add('open');
@@ -2281,10 +2587,96 @@
       if ($('app-sidebar')) $('app-sidebar').classList.remove('open');
       if ($('sidebar-backdrop')) $('sidebar-backdrop').classList.remove('open');
     }
+
+    function syncSubmenuCarets() {
+      Object.keys(SUB_GROUPS).forEach(g => {
+        const sub = $('sub-' + g);
+        const caret = $('caret-' + g);
+        if (!sub || !caret) return;
+        const isOpen = !sub.classList.contains('hidden');
+        caret.textContent = `${SUB_GROUPS[g]} ${isOpen ? '▾' : '▸'}`;
+      });
+    }
+
+    function openOnlySubmenu(activeGroup) {
+      Object.keys(SUB_GROUPS).forEach(g => {
+        const sub = $('sub-' + g);
+        if (sub) sub.classList.toggle('hidden', g !== activeGroup);
+      });
+      syncSubmenuCarets();
+    }
+
+    function toggleMenuGroup(group) {
+      if (S.tab !== group) {
+        setTab(group, true);
+        openOnlySubmenu(group);
+      } else {
+        const sub = $('sub-' + group);
+        if (sub) sub.classList.toggle('hidden');
+        syncSubmenuCarets();
+      }
+      beep(540);
+    }
+
+    function renderSidebarSubmenus() {
+      const sb = $('sub-belajar');
+      if (sb) {
+        sb.innerHTML = LEVELS.map((l, i) => `
+          <button type="button" class="subnav-btn ${S.tab === 'belajar' && i === S.lvl ? 'active' : ''}" onclick="pickSubBelajar(${i})">
+            <span>${l.short}: ${l.title}</span>
+            <span class="subnav-badge">${doneCount(l)}/${l.words.length}</span>
+          </button>`).join('');
+      }
+      const sc = $('sub-cerita');
+      if (sc) {
+        sc.innerHTML = STORY_STAGES.map((st, i) => {
+          const doneB = st.books.filter(b => S.storyDone[b.id]).length;
+          return `
+            <button type="button" class="subnav-btn ${S.tab === 'cerita' && i === S.storyStage ? 'active' : ''}" onclick="pickSubCerita(${i})">
+              <span>${st.short}: ${st.title}</span>
+              <span class="subnav-badge">${doneB}/${st.books.length}</span>
+            </button>`;
+        }).join('');
+      }
+      const sk = $('sub-kalimat');
+      if (sk) {
+        sk.innerHTML = KALIMAT_TIER_NAMES.map((nm, i) => `
+          <button type="button" class="subnav-btn ${S.tab === 'kalimat' && i === S.kalimatTier ? 'active' : ''}" onclick="pickSubKalimat(${i})">
+            <span>${nm}</span>
+            <span class="subnav-badge">10</span>
+          </button>`).join('');
+      }
+    }
+
+    function pickSubBelajar(i) {
+      if (S.tab !== 'belajar') setTab('belajar');
+      selectLevel(i);
+      closeMobileDrawer();
+    }
+    function pickSubCerita(i) {
+      if (S.tab !== 'cerita') setTab('cerita');
+      selectStoryStage(i);
+      closeMobileDrawer();
+    }
+    function pickSubKalimat(i) {
+      if (S.tab !== 'kalimat') setTab('kalimat');
+      setKalimatTier(i);
+      closeMobileDrawer();
+    }
+
+    function toggleStageDrawer(which) {
+      const body = $('drawer-body-' + which);
+      const btn = $('drawer-btn-' + which);
+      if (!body || !btn) return;
+      const isHidden = body.classList.toggle('hidden');
+      btn.textContent = isHidden ? 'Buka Pilihan Tahap ▾' : 'Tutup Pilihan Tahap ▴';
+      beep(520);
+    }
+
     function cycleVoiceMode() {
       const order = ['auto', 'device', 'online'];
       S.voiceMode = order[(order.indexOf(S.voiceMode || 'auto') + 1) % order.length];
-      $('opt-voice').textContent = 'Mesin Suara: ' + VOICE_LABELS[S.voiceMode];
+      if ($('opt-voice')) $('opt-voice').textContent = 'Mesin Suara: ' + VOICE_LABELS[S.voiceMode];
       save();
       beep(620);
       showToast('Mesin suara diubah ke: ' + VOICE_LABELS[S.voiceMode]);
@@ -2312,29 +2704,31 @@
       if ($('wp-label')) $('wp-label').textContent = WP_NAMES[wp];
       WP_ORDER.forEach(w => {
         const b = $('wp-btn-' + w); if (b) b.classList.toggle('active', w === wp);
-        const sb = $('wps-' + w); if (sb) sb.classList.toggle('active', w === wp);
       });
       save();
       if (!silent) beep(620);
     }
     function cycleWallpaper() { setWallpaper(WP_ORDER[(WP_ORDER.indexOf(S.wallpaper) + 1) % WP_ORDER.length]); }
 
-    function setTab(t) {
+    function setTab(t, keepDrawerOpen = false) {
       clearTimers();
-      closeMobileDrawer();
+      if (!keepDrawerOpen) closeMobileDrawer();
       S.tab = t;
-      ['belajar','cerita','kalimat','lab','dashboard'].forEach(x => {
+      document.body.dataset.theme = t;
+      ALL_TABS.forEach(x => {
         const v = $('view-' + x); if (v) v.classList.toggle('hidden', x !== t);
         const tb = $('tab-' + x); if (tb) tb.classList.toggle('active', x === t);
         const mtb = $('mtab-' + x); if (mtb) mtb.classList.toggle('active', x === t);
       });
+      openOnlySubmenu(SUB_GROUPS[t] ? t : '');
       if ($('page-heading')) $('page-heading').textContent = TAB_TITLES[t] || 'BacaCepat';
       if (t === 'cerita') renderStoryStages();
       if (t === 'kalimat') renderKalimat();
       if (t === 'lab') renderLab();
       if (t === 'dashboard') renderDashboard();
+      renderSidebarSubmenus();
       updateSidebarProgress();
-      if (window.innerWidth < 960) {
+      if (!keepDrawerOpen && window.innerWidth < 960) {
         try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
       }
     }
@@ -2342,25 +2736,27 @@
       S.slow = !S.slow;
       const lbl = S.slow ? 'Pelan' : 'Normal';
       if ($('speed-label')) $('speed-label').textContent = lbl;
-      if ($('speed-label-panel')) $('speed-label-panel').textContent = lbl;
       beep(587);
+      showToast('Kecepatan baca: ' + lbl);
     }
     function toggleSound() {
       S.sound = !S.sound;
-      $('sound-label').textContent = S.sound ? 'Aktif' : 'Bisu';
+      if ($('sound-label')) $('sound-label').textContent = S.sound ? 'Aktif' : 'Bisu';
+      if ($('sidebar-sound-badge')) $('sidebar-sound-badge').textContent = S.sound ? 'Suara Aktif' : 'Bisu';
       if (!S.sound) {
         clearTimers();
         try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+        showToast('Suara dibisukan.');
       } else {
         beep(659);
+        showToast('Suara diaktifkan.');
       }
     }
-    function toggleParentPanel() { $('parent-panel').classList.toggle('hidden'); }
-    function toggleColor() { S.color = !S.color; $('opt-color').textContent = S.color ? 'Warna Suku Kata: Aktif' : 'Warna Suku Kata: Polos'; refreshAll(); }
-    function toggleCase() { S.upper = !S.upper; $('opt-case').textContent = S.upper ? 'Huruf: BESAR (BO-LA)' : 'Huruf: kecil (bo-la)'; refreshAll(); }
+    function toggleColor() { S.color = !S.color; if ($('opt-color')) $('opt-color').textContent = S.color ? 'Warna Suku Kata: Aktif' : 'Warna Suku Kata: Polos'; refreshAll(); }
+    function toggleCase() { S.upper = !S.upper; if ($('opt-case')) $('opt-case').textContent = S.upper ? 'Huruf: BESAR (BO-LA)' : 'Huruf: kecil (bo-la)'; refreshAll(); }
     function toggleHidePic() {
       S.hidePic = !S.hidePic;
-      $('opt-pic').textContent = S.hidePic ? 'Gambar: Sembunyi s.d. Benar' : 'Gambar: Selalu Tampil';
+      if ($('opt-pic')) $('opt-pic').textContent = S.hidePic ? 'Gambar: Sembunyi s.d. Benar' : 'Gambar: Selalu Tampil';
       renderBaca();
       if (S.tab === 'cerita') renderStoryPage();
       if (S.tab === 'kalimat') renderKalimat();
@@ -2369,7 +2765,7 @@
       S.stars = 0; S.mastered = {}; S.revealedWords = {}; S.storyRevealed = {};
       S.storyDone = {}; S.kalimatRevealed = {}; S.stageStats = {}; S.stageRatings = {};
       save(); updateSidebarProgress();
-      renderLevels(); renderBaca();
+      renderLevels(); renderBaca(); renderSidebarSubmenus();
       if (S.tab === 'cerita') renderStoryStages();
       if (S.tab === 'kalimat') renderKalimat();
       if (S.tab === 'dashboard') renderDashboard();
@@ -2385,9 +2781,11 @@
     }
 
     // =========================================================================
-    // 7. BELAJAR KATA (5 TAHAP × 30 KATA + FOTO ASLI)
+    // 7. BELAJAR KATA (5 TAHAP × 30 KATA)
     // =========================================================================
     function renderLevels() {
+      const cur = LEVELS[S.lvl];
+      if ($('belajar-active-label') && cur) $('belajar-active-label').textContent = `${cur.short} — ${cur.title}`;
       $('level-grid').innerHTML = LEVELS.map((l, i) => {
         const d = doneCount(l), pct = Math.round((d / l.words.length) * 100);
         const r = S.stageRatings[l.id] ? S.stageRatings[l.id].stars : 0;
@@ -2407,6 +2805,7 @@
             </div>
           </button>`;
       }).join('');
+      renderSidebarSubmenus();
     }
     function selectLevel(i) {
       S.lvl = i; S.word = 0;
@@ -2736,6 +3135,8 @@
     // 10. TAHAPAN MEMBACA CERITA (4 TAHAP + GAMBAR KARTUN + PENILAIAN 1–5)
     // =========================================================================
     function renderStoryStages() {
+      const curSt = STORY_STAGES[S.storyStage];
+      if ($('cerita-active-label') && curSt) $('cerita-active-label').textContent = `${curSt.short} — ${curSt.title}`;
       $('story-stage-grid').innerHTML = STORY_STAGES.map((st, idx) => {
         const doneBooks = st.books.filter(b => S.storyDone[b.id]).length;
         const rating = S.stageRatings[st.id] ? S.stageRatings[st.id].stars : 0;
@@ -2752,6 +3153,7 @@
             </div>
           </button>`;
       }).join('');
+      renderSidebarSubmenus();
 
       const st = STORY_STAGES[S.storyStage];
       const stRating = S.stageRatings[st.id] ? S.stageRatings[st.id].stars : 0;
@@ -2906,7 +3308,7 @@
     // =========================================================================
     // 11. 30 BACAAN KALIMAT PENDEK
     // =========================================================================
-    function setKalimatTier(i) { S.kalimatTier = i; renderKalimat(); beep(523 + i * 60); }
+    function setKalimatTier(i) { S.kalimatTier = i; renderKalimat(); renderSidebarSubmenus(); beep(523 + i * 60); }
     function renderKalimat() {
       [0,1,2].forEach(i => $('kt-' + i).classList.toggle('active', i === S.kalimatTier));
       const cols = ['#e11d48', '#0369a1', '#047857'];
@@ -3084,10 +3486,12 @@
     });
 
     // Boot Application
+    document.body.dataset.theme = S.tab;
     updateSidebarProgress();
     if ($('opt-voice')) $('opt-voice').textContent = 'Mesin Suara: ' + (VOICE_LABELS[S.voiceMode] || 'Otomatis');
     setWallpaper(S.wallpaper, true);
     renderLevels(); renderStageHead(); prepareBacaWord();
+    renderSidebarSubmenus(); openOnlySubmenu('belajar');
   </script>
 </body>
 </html>

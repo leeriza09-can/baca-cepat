@@ -2,51 +2,67 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>BacaCepat — MI Muhammadiyah Basin | Belajar Membaca &amp; Penilaian Bintang</title>
-  <meta name="description" content="Aplikasi belajar membaca cepat MI Muhammadiyah Basin: 30 bacaan per tahap, tahapan cerita, foto asli untuk setiap bacaan, gambar tersembunyi sampai benar, dan dashboard penilaian 1-5 bintang." />
+  <meta name="description" content="Aplikasi belajar membaca cepat MI Muhammadiyah Basin: 30 bacaan per tahap, tahapan cerita, gambar tersembunyi sampai benar, dan dashboard penilaian 1-5 bintang." />
   <link rel="icon" href="./logo-sekolah.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --card: rgba(255, 255, 255, 0.94);
+      --card: rgba(255, 255, 255, 0.92);
       --card-solid: #ffffff;
+      --surface-elevated: rgba(255, 255, 255, 0.97);
       --soft: #f8fafc;
-      --border: #dbe3ee;
+      --soft-hover: #f1f5f9;
+      --border: rgba(203, 213, 225, 0.72);
+      --border-strong: #cbd5e1;
       --text: #0f172a;
       --muted: #475569;
+      --subtle: #64748b;
       --school: #2e2585;
+      --school-mid: #4338ca;
       --school-soft: #eef2ff;
       --school-border: #c7d2fe;
       --school-gold: #eab308;
       --primary: #0284c7;
-      --primary-dark: #075985;
+      --primary-dark: #0369a1;
       --primary-soft: #e0f2fe;
       --green: #059669;
-      --green-dark: #065f46;
+      --green-dark: #047857;
       --green-soft: #d1fae5;
       --rose: #e11d48;
-      --rose-dark: #9f1239;
+      --rose-dark: #be123c;
       --rose-soft: #ffe4e6;
       --purple: #6d28d9;
-      --purple-dark: #4c1d95;
+      --purple-dark: #5b21b6;
       --purple-soft: #ede9fe;
       --amber: #b45309;
       --amber-bg: #fef3c7;
       --amber-border: #fcd34d;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.16);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 24px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Quicksand', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, sans-serif;
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.5;
       min-height: 100vh;
-      padding: 16px;
+      padding: 20px;
       background-color: #f3f7ec;
       background-size: cover;
       background-position: center bottom;
       background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
       transition: background-image 0.35s ease, background-color 0.35s ease;
     }
 
@@ -81,27 +97,319 @@
 
     @keyframes starPop { 0% { transform: scale(0) rotate(-30deg); opacity: 0; } 70% { transform: scale(1.22) rotate(6deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
     @keyframes confettiFall { 0% { transform: translateY(-10px) rotate(0deg); opacity: 1; } 100% { transform: translateY(160px) rotate(420deg); opacity: 0; } }
-    @keyframes popReveal { 0% { transform: scale(0.75); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-    @keyframes bouncePop { 0%,100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-6px) scale(1.05); } }
+    @keyframes popReveal { 0% { transform: scale(0.84); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes bouncePop { 0%,100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-6px) scale(1.04); } }
     @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
     .anim-bounce { animation: bouncePop 0.36s ease; }
     .anim-shake { animation: shake 0.34s ease; }
-    .anim-reveal { animation: popReveal 0.3s ease-out; }
+    .anim-reveal { animation: popReveal 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
 
-    .container { max-width: 940px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    /* ===================================================================== */
+    /* MODERN APP SHELL: DESKTOP SIDEBAR + FLUID MAIN + MOBILE BOTTOM FOOTER */
+    /* ===================================================================== */
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 272px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      background: var(--surface-elevated);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: var(--radius-xl);
+      padding: 20px 16px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 40;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 2px 4px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .school-logo {
+      width: 50px; height: 58px; object-fit: contain; flex-shrink: 0;
+      filter: drop-shadow(0 4px 8px rgba(46, 37, 133, 0.16));
+    }
+    .school-eyebrow {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--school-mid);
+      background: var(--school-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .sidebar-brand h1 {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--school);
+    }
+
+    .sidebar-section-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--subtle);
+      padding: 0 10px 6px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-tab {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      justify-content: space-between;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      color: var(--muted);
+      transition: all 0.18s ease;
+    }
+    .nav-tab-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+    .nav-meta {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--soft-hover);
+      color: var(--subtle);
+      transition: all 0.18s ease;
+    }
+    .nav-tab:hover {
+      background: var(--school-soft);
+      color: var(--school);
+    }
+    .nav-tab:hover .nav-meta {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--school);
+    }
+    .nav-tab.active {
+      background: var(--school);
+      color: #ffffff;
+      border-color: var(--school);
+      box-shadow: 0 8px 20px rgba(46, 37, 133, 0.26);
+    }
+    .nav-tab.active .nav-dot {
+      background: #fde047 !important;
+      transform: scale(1.25);
+    }
+    .nav-tab.active .nav-meta {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .sidebar-progress {
+      background: linear-gradient(145deg, #f5f7ff, #eef2ff);
+      border: 1px solid var(--school-border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      text-align: left;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .sidebar-progress:hover {
+      border-color: var(--school-mid);
+      transform: translateY(-1px);
+    }
+    .sp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--school);
+    }
+    .sp-stars {
+      background: var(--amber-bg);
+      color: #92400e;
+      border: 1px solid var(--amber-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .sp-bar {
+      height: 7px;
+      background: rgba(46, 37, 133, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .sp-bar > div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--school), var(--primary));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .sp-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .sidebar-quick {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sidebar-wp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .sidebar-wp-btn {
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 10px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .sidebar-wp-btn.active {
+      background: var(--school-soft);
+      border-color: var(--school);
+      color: var(--school);
+    }
+
+    .sidebar-close-btn {
+      display: none;
+      margin-left: auto;
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 10px;
+      background: var(--soft);
+      color: var(--muted);
+    }
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 85;
+    }
+    .sidebar-backdrop.open { display: block; }
+
+    /* Main Content Column */
+    .app-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
 
     .card {
       background: var(--card);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
       position: relative;
       overflow: hidden;
     }
+
+    /* Top Bar */
+    .topbar {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .topbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .mobile-menu-btn {
+      display: none;
+      padding: 8px 12px;
+      font-size: 12px;
+      border-radius: 11px;
+      background: var(--school-soft);
+      border-color: var(--school-border);
+      color: var(--school);
+    }
+    .mobile-brand-logo {
+      display: none;
+      width: 38px;
+      height: 44px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .topbar-title-group { min-width: 0; }
+    .topbar-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--school-mid);
+    }
+    .topbar-heading {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 
     button {
       font-family: inherit;
@@ -118,284 +426,301 @@
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
-      transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      transition: transform 0.14s ease, box-shadow 0.16s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
-    button:active { transform: translateY(2px) scale(0.98); }
-    button:disabled { opacity: 0.32; cursor: not-allowed; }
+    button:active { transform: translateY(1px) scale(0.98); }
+    button:disabled { opacity: 0.34; cursor: not-allowed; transform: none; }
     .hidden { display: none !important; }
 
-    @media (max-width: 768px) {
-      body { background-attachment: scroll; padding: 10px; }
-      .card { padding: 14px; border-radius: 18px; }
-      .word-nav { flex-wrap: wrap; }
-      .dots { order: 3; max-width: 100%; width: 100%; justify-content: flex-start; margin-top: 4px; }
-      .btn-blue, .btn-green, .btn-school, .btn-gold, .btn-soft { min-height: 44px; }
+    /* Harmonized Control Buttons (Zero Icons!) */
+    .pill-btn {
+      padding: 8px 13px;
+      font-size: 12px;
+      background: var(--soft);
+      border-color: var(--border);
+      color: var(--school);
+      border-radius: 11px;
     }
-
-    .toast-bar {
-      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #fff; font-size: 13px; font-weight: 700;
-      padding: 10px 16px; border-radius: 14px; z-index: 200;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.32);
-      max-width: 92vw; text-align: center;
-    }
-
-    /* Header & School Branding */
-    .header-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .school-logo {
-      width: 56px; height: 64px; object-fit: contain; flex-shrink: 0;
-      filter: drop-shadow(0 3px 6px rgba(46, 37, 133, 0.18));
-    }
-    .school-badge {
-      display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.04em;
-      color: #fff; background: var(--school); padding: 2px 9px; border-radius: 999px; margin-bottom: 3px;
-    }
-    .brand h1 { font-size: 19px; font-weight: 800; line-height: 1.15; color: var(--school); }
-    .brand p { font-size: 12px; color: var(--muted); }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-
-    /* Color-harmonized control buttons (NO icons!) */
-    .pill-btn { padding: 7px 13px; font-size: 12px; background: var(--school-soft); border-color: var(--school-border); color: var(--school); }
-    .pill-btn:hover { background: #e0e7ff; }
+    .pill-btn:hover { background: var(--school-soft); border-color: var(--school-border); }
     .star-box {
-      background: var(--amber-bg); border: 1px solid var(--amber-border); color: #78350f;
-      padding: 7px 13px; border-radius: 12px; font-size: 12px; font-weight: 800;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: #78350f;
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
     }
+    .star-box:hover { background: #fde68a; }
 
-    .parent-panel { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+    .parent-panel {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
     .parent-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-    .parent-tip { font-size: 12px; color: var(--muted); }
+    .parent-tip {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
     .wp-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .wp-btn { padding: 5px 12px; font-size: 12px; border-radius: 999px; background: var(--soft); }
+    .wp-btn { padding: 6px 13px; font-size: 12px; border-radius: 999px; background: var(--soft); }
     .wp-btn.active { background: var(--school); color: #fff; border-color: var(--school); }
 
-    /* Main Tabs — clean harmonious color blocks, zero icons */
-    .nav-tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; -ms-overflow-style: none; }
-    .nav-tabs::-webkit-scrollbar { display: none; }
-    .nav-tab {
-      padding: 10px 15px; font-size: 13px; white-space: nowrap;
-      background: var(--card); backdrop-filter: blur(8px);
-      border: 1px solid var(--school-border); color: var(--school);
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
-    }
-    .nav-tab:hover { background: var(--school-soft); }
-    .nav-tab.active { background: var(--school); color: #fff; border-color: var(--school); box-shadow: 0 4px 14px rgba(46, 37, 133, 0.28); }
-
-    /* Level Grid — harmonious tinted stage cards, no icons */
-    .level-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-    @media (max-width: 720px) { .level-grid { grid-template-columns: repeat(2, 1fr); } }
+    /* Level Grid — Modern Elevated Stage Cards */
+    .level-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
     .lvl-btn {
-      text-align: left; padding: 12px; border-radius: 16px;
-      background: var(--card); backdrop-filter: blur(8px);
-      border: 2px solid transparent;
-      display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 7px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      text-align: left;
+      padding: 13px 13px 12px;
+      border-radius: 18px;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
     }
-    .lvl-btn.active { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12); transform: translateY(-1px); }
-    .lvl-tag { font-size: 11px; color: #fff; padding: 3px 9px; border-radius: 999px; font-weight: 800; align-self: flex-start; }
-    .lvl-name { font-size: 13px; font-weight: 800; line-height: 1.25; }
+    .lvl-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .lvl-btn.active { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .lvl-tag { font-size: 10.5px; color: #fff; padding: 3px 9px; border-radius: 999px; font-weight: 800; align-self: flex-start; letter-spacing: 0.02em; }
+    .lvl-name { font-size: 13px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; }
     .mini-bar-wrap { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
-    .mini-bar { flex: 1; height: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.28); overflow: hidden; }
-    .mini-bar > div { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .mini-bar { flex: 1; height: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.25); overflow: hidden; }
+    .mini-bar > div { height: 100%; border-radius: 999px; transition: width 0.28s ease; }
     .mini-count { font-size: 11px; color: var(--muted); font-weight: 700; }
 
-    /* Stage Header */
-    .stage-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-    .stage-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .stage-badge { font-size: 12px; font-weight: 800; color: #fff; padding: 4px 11px; border-radius: 999px; }
-    .stage-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    .mode-switch { display: inline-flex; gap: 4px; background: var(--school-soft); padding: 4px; border-radius: 12px; border: 1px solid var(--school-border); }
-    .mode-btn { border: none; background: transparent; color: var(--school); padding: 6px 13px; font-size: 12px; border-radius: 9px; }
-    .mode-btn.active { background: var(--school); color: #fff; }
+    /* Stage Header & Segmented Mode Control */
+    .stage-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .stage-title-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .stage-badge { font-size: 11px; font-weight: 800; color: #fff; padding: 4px 11px; border-radius: 999px; letter-spacing: 0.02em; }
+    .stage-desc { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    .mode-switch {
+      display: inline-flex; gap: 4px; background: var(--soft-hover);
+      padding: 4px; border-radius: 13px; border: 1px solid var(--border);
+    }
+    .mode-btn { border: none; background: transparent; color: var(--muted); padding: 7px 14px; font-size: 12.5px; border-radius: 9px; }
+    .mode-btn:hover { color: var(--school); }
+    .mode-btn.active { background: var(--school); color: #fff; box-shadow: 0 3px 10px rgba(46, 37, 133, 0.24); }
 
-    .progress-wrap { margin: 12px 0 16px; }
-    .progress-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
-    .progress-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.25s ease; }
+    .progress-wrap { margin: 14px 0 18px; }
+    .progress-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; margin-bottom: 7px; }
+    .progress-track { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--green), #10b981); border-radius: 999px; transition: width 0.3s ease; }
 
-    /* Mystery Picture Box -> Reveals Real Photograph! */
+    /* Mystery Picture Box */
     .center-col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .picture-box {
-      width: 176px; height: 176px; border-radius: 24px;
-      border: 3px dashed var(--school-border); background: var(--school-soft);
+      width: 176px; height: 176px; border-radius: 26px;
+      border: 2.5px dashed var(--school-border);
+      background: linear-gradient(145deg, #f8faff, #eef2ff);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      position: relative; user-select: none; padding: 12px; text-align: center;
-      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      position: relative; user-select: none; padding: 14px; text-align: center;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
     .picture-box.revealed {
       padding: 10px;
-      border: 3px solid var(--green);
+      border: 2.5px solid var(--green);
       background: linear-gradient(145deg, #ecfdf5, #ffffff);
-      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.2);
+      box-shadow: 0 14px 32px rgba(5, 150, 105, 0.18);
       cursor: pointer;
     }
     .mystery-q {
-      width: 54px; height: 54px; border-radius: 16px;
-      background: var(--school); color: #fff;
+      width: 56px; height: 56px; border-radius: 18px;
+      background: linear-gradient(135deg, var(--school), var(--school-mid)); color: #fff;
       font-size: 28px; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
       margin: 0 auto 8px;
+      box-shadow: 0 6px 16px rgba(46, 37, 133, 0.24);
     }
-    .mystery-caption { font-size: 12px; font-weight: 800; color: var(--school); line-height: 1.3; }
+    .mystery-caption { font-size: 12px; font-weight: 700; color: var(--school); line-height: 1.35; }
     .mastered-ribbon {
       position: absolute; top: -10px; right: -10px; z-index: 2;
       background: var(--green); color: #fff; font-size: 11px; font-weight: 800;
-      padding: 4px 10px; border-radius: 999px; box-shadow: 0 3px 8px rgba(5, 150, 105, 0.32);
+      padding: 4px 11px; border-radius: 999px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.34);
     }
-    .hint-text { font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; }
+    .hint-text { font-size: 12.5px; font-weight: 600; color: var(--muted); text-align: center; }
 
-    /* Unlock Cartoon Choices */
+    /* Unlock Choices */
     .unlock-box {
-      max-width: 540px; margin: 12px auto 0; padding: 14px;
-      border-radius: 18px; background: var(--school-soft); border: 1px solid var(--school-border);
+      max-width: 560px; margin: 14px auto 0; padding: 16px;
+      border-radius: 20px; background: var(--soft); border: 1px solid var(--border);
       text-align: center;
     }
-    .unlock-title { font-size: 13px; font-weight: 800; color: var(--school); margin-bottom: 10px; }
+    .unlock-title { font-size: 13px; font-weight: 700; color: var(--school); margin-bottom: 12px; }
     .unlock-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .unlock-opt {
-      padding: 10px; border-radius: 18px; border: 2px solid var(--school-border);
-      background: #fff; min-height: 98px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      padding: 12px; border-radius: 18px; border: 1.5px solid var(--border);
+      background: #fff; min-height: 100px;
+      box-shadow: var(--shadow-xs);
     }
-    .unlock-opt:hover { border-color: var(--school); transform: translateY(-2px); }
+    .unlock-opt:hover { border-color: var(--school); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
 
-    /* Syllables */
-    .syl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 11px; padding: 10px 0; }
-    .syl-dot { font-size: 28px; font-weight: 900; color: var(--muted); opacity: 0.45; user-select: none; }
+    /* Syllables — Friendly Rounded Display Typeface */
+    .syl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; padding: 12px 0; }
+    .syl-dot { font-size: 28px; font-weight: 900; color: var(--subtle); opacity: 0.4; user-select: none; }
     .syl-tile {
-      font-size: clamp(34px, 7vw, 56px); font-weight: 800; letter-spacing: 0.03em;
-      padding: 13px 24px; border-radius: 20px; border: none; color: #fff; user-select: none;
+      font-family: 'Nunito', 'Plus Jakarta Sans', ui-rounded, sans-serif;
+      font-size: clamp(36px, 6.2vw, 56px); font-weight: 900; letter-spacing: 0.02em;
+      padding: 12px 26px; border-radius: 20px; border: none; color: #fff; user-select: none;
     }
-    .syl-0 { background: var(--rose); box-shadow: 0 5px 0 var(--rose-dark); }
-    .syl-1 { background: #0369a1; box-shadow: 0 5px 0 #0c4a6e; }
-    .syl-2 { background: #047857; box-shadow: 0 5px 0 #064e3b; }
-    .syl-plain { background: #fff; color: var(--text); border: 2px solid #cbd5e1; box-shadow: 0 5px 0 #cbd5e1; }
+    .syl-0 { background: linear-gradient(180deg, #f43f5e, #e11d48); box-shadow: 0 6px 16px rgba(225, 29, 72, 0.28), inset 0 -3px 0 rgba(159, 18, 57, 0.35); }
+    .syl-1 { background: linear-gradient(180deg, #0284c7, #0369a1); box-shadow: 0 6px 16px rgba(3, 105, 161, 0.28), inset 0 -3px 0 rgba(12, 74, 110, 0.35); }
+    .syl-2 { background: linear-gradient(180deg, #10b981, #047857); box-shadow: 0 6px 16px rgba(4, 120, 87, 0.28), inset 0 -3px 0 rgba(6, 78, 59, 0.35); }
+    .syl-plain { background: #fff; color: var(--text); border: 2px solid var(--border-strong); box-shadow: var(--shadow-sm); }
     .dead-badge {
-      background: #fef08a; color: #78350f; border-radius: 8px;
-      padding: 0 0.2em; margin-left: 0.06em; display: inline-block;
-      box-shadow: inset 0 -2px 0 rgba(120, 53, 15, 0.22);
+      background: #fef08a; color: #78350f; border-radius: 9px;
+      padding: 0 0.22em; margin-left: 0.06em; display: inline-block;
+      box-shadow: inset 0 -2px 0 rgba(120, 53, 15, 0.2);
     }
     .syl-plain .dead-badge { background: transparent; color: inherit; padding: 0; margin: 0; box-shadow: none; }
 
     /* Dead-letter helper */
     .dead-helper {
-      max-width: 480px; margin: 4px auto 8px; border-radius: 16px; padding: 10px 14px;
+      max-width: 480px; margin: 4px auto 8px; border-radius: 16px; padding: 11px 14px;
       background: var(--amber-bg); border: 1px solid var(--amber-border);
-      text-align: center; display: flex; flex-direction: column; gap: 6px;
+      text-align: center; display: flex; flex-direction: column; gap: 7px;
     }
     .dead-helper-title { font-size: 12px; font-weight: 800; color: #78350f; }
     .dead-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .dead-chip { padding: 6px 14px; font-size: 14px; background: #fff; border-color: var(--amber-border); color: #78350f; }
     .dead-mini { background: #fde047; color: #78350f; padding: 1px 6px; border-radius: 6px; }
 
-    /* Harmonious Color-Coded Action Buttons (Zero Icons!) */
-    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 10px; }
-    .btn-blue { background: var(--primary); color: #fff; border: none; box-shadow: 0 4px 0 var(--primary-dark); padding: 11px 18px; font-size: 13px; border-radius: 14px; }
-    .btn-green { background: var(--green); color: #fff; border: none; box-shadow: 0 4px 0 var(--green-dark); padding: 11px 18px; font-size: 13px; border-radius: 14px; }
-    .btn-school { background: var(--school); color: #fff; border: none; box-shadow: 0 4px 0 #1e175c; padding: 11px 18px; font-size: 13px; border-radius: 14px; }
-    .btn-gold { background: #d97706; color: #fff; border: none; box-shadow: 0 4px 0 #92400e; padding: 11px 18px; font-size: 13px; border-radius: 14px; }
-    .btn-soft { background: var(--school-soft); border-color: var(--school-border); color: var(--school); padding: 11px 16px; font-size: 13px; border-radius: 14px; }
+    /* Modern Refined Action Buttons (Zero Icons!) */
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+    .btn-blue {
+      background: linear-gradient(180deg, #0ea5e9, #0284c7); color: #fff; border: none;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.26); padding: 11px 18px; font-size: 13px; border-radius: 13px;
+    }
+    .btn-blue:hover { filter: brightness(1.04); transform: translateY(-1px); }
+    .btn-green {
+      background: linear-gradient(180deg, #10b981, #059669); color: #fff; border: none;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.26); padding: 11px 18px; font-size: 13px; border-radius: 13px;
+    }
+    .btn-green:hover { filter: brightness(1.04); transform: translateY(-1px); }
+    .btn-school {
+      background: linear-gradient(180deg, #4338ca, #2e2585); color: #fff; border: none;
+      box-shadow: 0 6px 16px rgba(46, 37, 133, 0.26); padding: 11px 18px; font-size: 13px; border-radius: 13px;
+    }
+    .btn-school:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-gold {
+      background: linear-gradient(180deg, #f59e0b, #d97706); color: #fff; border: none;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.26); padding: 11px 18px; font-size: 13px; border-radius: 13px;
+    }
+    .btn-gold:hover { filter: brightness(1.04); transform: translateY(-1px); }
+    .btn-soft {
+      background: var(--school-soft); border-color: var(--school-border); color: var(--school);
+      padding: 11px 17px; font-size: 13px; border-radius: 13px;
+    }
+    .btn-soft:hover { background: #e0e7ff; transform: translateY(-1px); }
 
     .sentence-box {
-      max-width: 540px; margin: 14px auto 0; background: var(--green-soft);
-      border: 1px solid #6ee7b7; border-radius: 16px; padding: 12px 16px;
+      max-width: 560px; margin: 16px auto 0; background: var(--green-soft);
+      border: 1px solid #6ee7b7; border-radius: 16px; padding: 13px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .sentence-label { font-size: 11px; color: #065f46; font-weight: 800; }
     .sentence-text { font-size: 17px; font-weight: 800; color: var(--text); }
 
-    .word-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
-    .dots { display: flex; gap: 5px; overflow-x: auto; max-width: 56%; padding: 4px 2px; }
+    .word-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .dots { display: flex; gap: 5px; overflow-x: auto; max-width: 56%; padding: 4px 2px; scrollbar-width: none; }
+    .dots::-webkit-scrollbar { display: none; }
     .dot { height: 9px; width: 9px; border-radius: 999px; border: none; padding: 0; flex-shrink: 0; }
-    .dot.active { width: 22px; }
+    .dot.active { width: 24px; }
 
     /* Rakit & Kuis */
-    .drop-zone { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; min-height: 76px; padding: 12px; border-radius: 18px; background: var(--school-soft); border: 2px dashed var(--school-border); }
+    .drop-zone { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; min-height: 78px; padding: 14px; border-radius: 18px; background: var(--soft); border: 2px dashed var(--school-border); }
     .slot-empty { width: 84px; height: 58px; border-radius: 14px; border: 2px dashed #94a3b8; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: var(--muted); }
-    .choice-tile { font-size: 25px; padding: 10px 18px; border-radius: 15px; border: 2px solid var(--school-border); background: #fff; }
+    .choice-tile { font-family: 'Nunito', sans-serif; font-size: 26px; font-weight: 800; padding: 10px 20px; border-radius: 15px; border: 1.5px solid var(--school-border); background: #fff; box-shadow: var(--shadow-xs); }
+    .choice-tile:hover { border-color: var(--school); transform: translateY(-1px); }
     .feedback { max-width: 520px; margin: 10px auto 0; padding: 10px 14px; border-radius: 14px; text-align: center; font-size: 13px; font-weight: 800; }
     .fb-ok { background: var(--green-soft); border: 1px solid #6ee7b7; color: #065f46; }
     .fb-err { background: var(--rose-soft); border: 1px solid #fda4af; color: #9f1239; }
 
     .quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 600px; margin: 0 auto; }
-    @media (max-width: 560px) { .quiz-grid { grid-template-columns: 1fr; } }
-    .quiz-opt { padding: 10px; border-radius: 18px; border: 3px solid var(--border); background: #fff; min-height: 92px; }
-    .quiz-opt:hover { border-color: var(--school); }
-    .quiz-photo-opt { padding: 4px; aspect-ratio: 1 / 1; overflow: hidden; }
+    .quiz-opt { padding: 12px; border-radius: 18px; border: 2px solid var(--border); background: #fff; min-height: 96px; box-shadow: var(--shadow-xs); }
+    .quiz-opt:hover { border-color: var(--school); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
 
     /* Story Stages */
-    .story-stage-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    @media (max-width: 680px) { .story-stage-grid { grid-template-columns: repeat(2, 1fr); } }
+    .story-stage-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     .book-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
-    @media (max-width: 560px) { .book-grid { grid-template-columns: 1fr; } }
-    .book-card { padding: 12px 14px; border-radius: 16px; text-align: left; background: var(--soft); border: 2px solid var(--border); justify-content: space-between; }
-    .book-card.active { border-color: var(--school); background: var(--school-soft); }
-    .book-thumb { width: 54px; height: 54px; border-radius: 12px; overflow: hidden; flex-shrink: 0; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
-    .story-page-box { margin-top: 14px; padding: 18px; border-radius: 20px; background: #fff; border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .book-card { padding: 13px 15px; border-radius: 16px; text-align: left; background: var(--soft); border: 1.5px solid var(--border); justify-content: space-between; }
+    .book-card.active { border-color: var(--school); background: var(--school-soft); box-shadow: var(--shadow-xs); }
+    .story-page-box { margin-top: 14px; padding: 20px; border-radius: 20px; background: #fff; border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 14px; }
     .story-words { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
-    .story-word-btn { font-size: clamp(22px, 4.5vw, 30px); padding: 8px 14px; border-radius: 14px; border: 2px solid var(--border); background: var(--soft); }
+    .story-word-btn { font-family: 'Nunito', sans-serif; font-size: clamp(22px, 4.2vw, 30px); font-weight: 800; padding: 8px 14px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--soft); }
+    .story-word-btn:hover { border-color: var(--school); background: var(--school-soft); }
 
     /* 30 Kalimat */
-    .kalimat-card { background: var(--soft); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .kalimat-card { background: var(--soft); border: 1px solid var(--border); border-radius: 16px; padding: 13px 15px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .kalimat-pic {
-      width: 68px; height: 68px; border-radius: 14px; border: 2px dashed var(--school-border);
+      width: 68px; height: 68px; border-radius: 16px; border: 2px dashed var(--school-border);
       background: var(--school-soft); color: var(--school); font-size: 22px; font-weight: 800;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
     }
     .kalimat-pic.revealed { border: 2px solid var(--green); background: #fff; animation: popReveal 0.35s ease; }
 
     /* Lab */
-    .lab-stage { background: var(--school-soft); border: 1px solid var(--school-border); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .lab-stage { background: linear-gradient(145deg, #f8faff, #eef2ff); border: 1px solid var(--school-border); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
     .lab-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
-    @media (max-width: 720px) { .lab-grid { grid-template-columns: 1fr; } }
     .key-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
     .key-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .key-btn { padding: 9px 4px; font-size: 14px; background: var(--soft); }
-    .tray { background: var(--soft); border: 1px solid var(--border); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .key-btn { padding: 10px 4px; font-size: 14px; background: var(--soft); border-radius: 11px; }
+    .tray { background: var(--soft); border: 1px solid var(--border); border-radius: 16px; padding: 13px 15px; display: flex; flex-direction: column; gap: 10px; }
     .tray-items { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; }
 
     /* Dashboard Penilaian Bintang 1-5 */
     .dash-hero {
       background: linear-gradient(135deg, #2e2585, #4338ca);
-      color: #fff; border-radius: 20px; padding: 18px;
+      color: #fff; border-radius: 20px; padding: 20px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
     }
-    .student-inputs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .student-inputs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .student-inputs input {
-      font-family: inherit; font-size: 13px; font-weight: 700; padding: 7px 12px;
+      font-family: inherit; font-size: 13px; font-weight: 700; padding: 8px 12px;
       border-radius: 10px; border: 1px solid rgba(255,255,255,0.35);
-      background: rgba(255,255,255,0.16); color: #fff; outline: none; width: 170px;
+      background: rgba(255,255,255,0.16); color: #fff; outline: none; width: 175px;
     }
+    .student-inputs input:focus { border-color: #fde047; background: rgba(255,255,255,0.24); }
     .student-inputs input::placeholder { color: rgba(255,255,255,0.75); }
-    .dash-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-    @media (max-width: 600px) { .dash-summary { grid-template-columns: 1fr; } }
-    .stat-box { background: var(--school-soft); border: 1px solid var(--school-border); border-radius: 16px; padding: 14px; text-align: center; }
-    .stat-val { font-size: 24px; font-weight: 800; color: var(--school); margin: 4px 0; }
+    .dash-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .stat-box { background: var(--soft); border: 1px solid var(--border); border-radius: 16px; padding: 15px; text-align: center; }
+    .stat-val { font-size: 24px; font-weight: 800; color: var(--school); margin: 4px 0; letter-spacing: -0.02em; }
     .stat-lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
 
     .report-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
-    @media (max-width: 660px) { .report-grid { grid-template-columns: 1fr; } }
     .report-row {
       background: var(--soft); border: 1px solid var(--border); border-radius: 16px;
-      padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      border-left: 5px solid var(--school);
+      padding: 13px 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border-left: 4px solid var(--school);
     }
     .predikat-pill { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; display: inline-block; margin-top: 4px; }
 
     /* Modal Penilaian Tahap (1-5 Bintang) */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62);
-      backdrop-filter: blur(6px); z-index: 100;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(8px); z-index: 120;
       display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-card {
       background: #fff; border-radius: 26px; max-width: 460px; width: 100%;
       max-height: 92vh; overflow-y: auto;
       padding: 24px 22px; text-align: center; position: relative;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
-      border: 3px solid var(--school-gold);
-      animation: popReveal 0.32s ease-out;
+      box-shadow: var(--shadow-lg);
+      border: 2.5px solid var(--school-gold);
+      animation: popReveal 0.28s ease-out;
     }
     .modal-school-bar {
       display: flex; align-items: center; justify-content: center; gap: 10px;
@@ -409,72 +734,272 @@
 
     .confetti-layer { pointer-events: none; position: absolute; inset: 0; overflow: hidden; z-index: 20; }
 
-    footer {
-      text-align: center; font-size: 12px; font-weight: 700;
-      color: var(--school); background: var(--card); backdrop-filter: blur(8px);
-      padding: 8px 16px; border-radius: 14px; align-self: center;
+    .toast-bar {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; font-size: 13px; font-weight: 700;
+      padding: 10px 18px; border-radius: 14px; z-index: 200;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.34);
+      max-width: 92vw; text-align: center;
+    }
+
+    .site-footer {
+      text-align: center; font-size: 12px; font-weight: 600;
+      color: var(--muted); background: var(--card); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      padding: 11px 16px; border-radius: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* ===================================================================== */
+    /* MOBILE BOTTOM NAVIGATION FOOTER (TAMPIL SAAT MEMBUKA DI HANDPHONE)    */
+    /* ===================================================================== */
+    .mobile-footer {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--school-border);
+      box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.11);
+      padding: 7px 8px calc(8px + env(safe-area-inset-bottom));
+    }
+    .mobile-footer-grid {
+      max-width: 560px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+    .mnav-btn {
+      flex-direction: column;
+      gap: 4px;
+      min-height: 48px;
+      padding: 6px 4px;
+      border-radius: 13px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--subtle);
+      font-size: 11px;
+      font-weight: 800;
+      position: relative;
+    }
+    .mnav-bar {
+      width: 22px;
+      height: 4px;
+      border-radius: 999px;
+      opacity: 0.45;
+      transition: all 0.2s ease;
+    }
+    .mnav-btn.active {
+      background: var(--school-soft);
+      border-color: var(--school-border);
+      color: var(--school);
+    }
+    .mnav-btn.active .mnav-bar {
+      width: 28px;
+      opacity: 1;
+    }
+    .mobile-footer-school {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--subtle);
+      margin-top: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    /* ===================================================================== */
+    /* RESPONSIVE BREAKPOINTS (TABLET & HANDPHONE)                           */
+    /* ===================================================================== */
+    @media (max-width: 1100px) {
+      .level-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 959px) {
+      body {
+        background-attachment: scroll;
+        padding: 10px 10px calc(102px + env(safe-area-inset-bottom));
+      }
+      .app-shell {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      /* Sidebar turns into smooth slide-over drawer on mobile when triggered */
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(296px, 84vw);
+        border-radius: 0 24px 24px 0;
+        overflow-y: auto;
+        z-index: 95;
+        transform: translateX(-108%);
+        transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: var(--shadow-lg);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-close-btn { display: inline-flex; }
+
+      .mobile-menu-btn { display: inline-flex; }
+      .mobile-brand-logo { display: block; }
+      .mobile-footer { display: block; }
+      .desktop-only-btn { display: none !important; }
+      .toast-bar { bottom: calc(96px + env(safe-area-inset-bottom)); }
+      .card { padding: 15px; border-radius: 20px; }
+      .topbar { padding: 12px 14px; }
+      .topbar-heading { font-size: 16px; }
+      .site-footer { font-size: 11.5px; padding: 10px 12px; }
+    }
+
+    @media (max-width: 720px) {
+      .level-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .story-stage-grid { grid-template-columns: repeat(2, 1fr); }
+      .lab-grid { grid-template-columns: 1fr; }
+      .report-grid { grid-template-columns: 1fr; }
+      .dash-summary { grid-template-columns: 1fr; }
+      .word-nav { flex-wrap: wrap; }
+      .dots { order: 3; max-width: 100%; width: 100%; justify-content: flex-start; margin-top: 4px; }
+      .btn-blue, .btn-green, .btn-school, .btn-gold, .btn-soft { min-height: 44px; }
+    }
+
+    @media (max-width: 560px) {
+      .quiz-grid { grid-template-columns: 1fr; }
+      .book-grid { grid-template-columns: 1fr; }
+      .topbar-row { gap: 8px; }
+      .pill-btn, .star-box { padding: 7px 10px; font-size: 11.5px; }
     }
 
     @media print {
-      body { background: #fff !important; padding: 0; }
-      header, .nav-tabs, footer, .no-print { display: none !important; }
+      body { background: #fff !important; padding: 0 !important; }
+      .sidebar, .sidebar-backdrop, .topbar, .mobile-footer, .site-footer, .no-print { display: none !important; }
+      .app-shell { display: block; }
       .card { box-shadow: none; border: 1px solid #cbd5e1; }
     }
   </style>
 </head>
 <body class="wp-taman">
-  <div class="container">
-    <!-- HEADER DENGAN LOGO SEKOLAH MI MUHAMMADIYAH BASIN -->
-    <header class="card">
-      <div class="header-top">
-        <div class="brand">
-          <img src="./logo-sekolah.png" alt="Logo MI Muhammadiyah Basin" class="school-logo" onerror="this.style.display='none'" />
-          <div>
-            <span class="school-badge">MI MUHAMMADIYAH BASIN • TERAKREDITASI A</span>
-            <h1>BacaCepat — Belajar Membaca Anak</h1>
-          </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="closeMobileDrawer()"></div>
+
+  <div class="app-shell">
+    <!-- ================================================================= -->
+    <!-- MENU SIDEBAR MODERN (DESKTOP STICKY / MOBILE SLIDE-OVER DRAWER)   -->
+    <!-- ================================================================= -->
+    <aside id="app-sidebar" class="sidebar" aria-label="Menu Navigasi Utama">
+      <div class="sidebar-brand">
+        <img src="./logo-sekolah.png" alt="Logo MI Muhammadiyah Basin" class="school-logo" onerror="this.style.display='none'" />
+        <div style="min-width:0;">
+          <span class="school-eyebrow">MI Muhammadiyah Basin</span>
+          <h1>BacaCepat</h1>
         </div>
-        <div class="controls">
-          <button type="button" class="star-box" onclick="setTab('dashboard')" title="Buka Dashboard Penilaian Bintang">
-            <span id="total-stars">0</span> Bintang
+        <button type="button" class="sidebar-close-btn" onclick="closeMobileDrawer()" aria-label="Tutup Menu">Tutup</button>
+      </div>
+
+      <div>
+        <div class="sidebar-section-label">Menu Belajar</div>
+        <nav class="sidebar-nav">
+          <button type="button" id="tab-belajar" class="nav-tab active" onclick="setTab('belajar')">
+            <span class="nav-tab-left"><span class="nav-dot" style="background:#e11d48;"></span><span>Belajar Kata</span></span>
+            <span class="nav-meta">5 Tahap</span>
           </button>
-          <button type="button" class="pill-btn" onclick="cycleWallpaper()">Wallpaper: <span id="wp-label">Taman</span></button>
-          <button type="button" class="pill-btn" onclick="toggleSpeed()">Kecepatan: <span id="speed-label">Pelan</span></button>
-          <button type="button" class="pill-btn" onclick="toggleSound()">Suara: <span id="sound-label">Aktif</span></button>
-          <button type="button" class="pill-btn" onclick="toggleParentPanel()">Pengaturan</button>
-        </div>
+          <button type="button" id="tab-cerita" class="nav-tab" onclick="setTab('cerita')">
+            <span class="nav-tab-left"><span class="nav-dot" style="background:#0284c7;"></span><span>Tahapan Cerita</span></span>
+            <span class="nav-meta">8 Cerita</span>
+          </button>
+          <button type="button" id="tab-kalimat" class="nav-tab" onclick="setTab('kalimat')">
+            <span class="nav-tab-left"><span class="nav-dot" style="background:#059669;"></span><span>30 Bacaan Kalimat</span></span>
+            <span class="nav-meta">30</span>
+          </button>
+          <button type="button" id="tab-lab" class="nav-tab" onclick="setTab('lab')">
+            <span class="nav-tab-left"><span class="nav-dot" style="background:#d97706;"></span><span>Papan Suku Kata</span></span>
+            <span class="nav-meta">Latihan</span>
+          </button>
+          <button type="button" id="tab-dashboard" class="nav-tab" onclick="setTab('dashboard')">
+            <span class="nav-tab-left"><span class="nav-dot" style="background:#6d28d9;"></span><span>Dashboard Nilai</span></span>
+            <span class="nav-meta">Rapor</span>
+          </button>
+        </nav>
       </div>
 
-      <div id="parent-panel" class="parent-panel hidden">
-        <div class="parent-row">
-          <div class="controls">
-            <button type="button" id="opt-color" class="pill-btn" onclick="toggleColor()">Warna Suku Kata: Aktif</button>
-            <button type="button" id="opt-case" class="pill-btn" onclick="toggleCase()">Huruf: kecil (bo-la)</button>
-            <button type="button" id="opt-pic" class="pill-btn" onclick="toggleHidePic()">Gambar: Sembunyi s.d. Benar</button>
-            <button type="button" id="opt-voice" class="pill-btn" onclick="cycleVoiceMode()">Mesin Suara: Otomatis</button>
-            <button type="button" class="btn-blue" style="padding:7px 12px;font-size:12px;box-shadow:none;" onclick="testVoice()">Tes Suara</button>
+      <button type="button" class="sidebar-progress" onclick="setTab('dashboard')" title="Buka Dashboard Nilai">
+        <div class="sp-top">
+          <span>Progres Belajar</span>
+          <span class="sp-stars"><span id="sidebar-stars">0</span> Bintang</span>
+        </div>
+        <div class="sp-bar"><div id="sidebar-prog-fill"></div></div>
+        <div class="sp-sub">
+          <span id="sidebar-read-count">0 / 188 Bacaan</span>
+          <span>Lihat Rapor</span>
+        </div>
+      </button>
+
+      <div class="sidebar-quick">
+        <div class="sidebar-section-label" style="padding-left:2px;padding-bottom:0;">Tema Latar</div>
+        <div class="sidebar-wp-grid">
+          <button type="button" id="wps-taman" class="sidebar-wp-btn active" onclick="setWallpaper('taman')">Taman</button>
+          <button type="button" id="wps-angkasa" class="sidebar-wp-btn" onclick="setWallpaper('angkasa')">Angkasa</button>
+          <button type="button" id="wps-pantai" class="sidebar-wp-btn" onclick="setWallpaper('pantai')">Pantai</button>
+          <button type="button" id="wps-hutan" class="sidebar-wp-btn" onclick="setWallpaper('hutan')">Hutan</button>
+        </div>
+        <div style="font-size:11px;font-weight:700;color:var(--subtle);text-align:center;padding-top:6px;border-top:1px solid var(--border);">
+          MI Muhammadiyah Basin • Terakreditasi A
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================================================================= -->
+    <!-- AREA KONTEN UTAMA                                                 -->
+    <!-- ================================================================= -->
+    <div class="app-main">
+      <!-- TOPBAR MODERN -->
+      <header class="card topbar">
+        <div class="topbar-row">
+          <div class="topbar-left">
+            <button type="button" class="mobile-menu-btn" onclick="openMobileDrawer()" aria-label="Buka Menu Sidebar">Menu</button>
+            <img src="./logo-sekolah.png" alt="Logo MI Muhammadiyah Basin" class="mobile-brand-logo" onerror="this.style.display='none'" />
+            <div class="topbar-title-group">
+              <div class="topbar-kicker">MI Muhammadiyah Basin • Terakreditasi A</div>
+              <div id="page-heading" class="topbar-heading">Belajar Kata</div>
+            </div>
           </div>
-          <button type="button" class="pill-btn" style="background:var(--rose-soft);border-color:#fda4af;color:#9f1239;" onclick="resetProgress()">Ulang Semua Progres</button>
-        </div>
-        <div class="wp-strip">
-          <span style="font-size:12px;font-weight:800;color:var(--muted);">Pilih Wallpaper:</span>
-          <button type="button" id="wp-btn-taman" class="wp-btn active" onclick="setWallpaper('taman')">Taman Pelangi</button>
-          <button type="button" id="wp-btn-angkasa" class="wp-btn" onclick="setWallpaper('angkasa')">Angkasa Ceria</button>
-          <button type="button" id="wp-btn-pantai" class="wp-btn" onclick="setWallpaper('pantai')">Pantai Ceria</button>
-          <button type="button" id="wp-btn-hutan" class="wp-btn" onclick="setWallpaper('hutan')">Hutan Dongeng</button>
-        </div>
-        <p class="parent-tip"><strong>Tips Guru &amp; Orang Tua:</strong> Gambar disembunyikan dulu agar anak benar-benar membaca tulisannya. Setelah selesai berlatih di suatu tahap, klik <em>"Nilai Tahap Ini"</em> atau selesaikan Kuis untuk melihat <strong>Penilaian 1–5 Bintang</strong> di <strong>Dashboard Nilai</strong>.</p>
-      </div>
-    </header>
 
-    <!-- MAIN TABS (WARNA SENADA TANPA IKON) -->
-    <nav class="nav-tabs">
-      <button type="button" id="tab-belajar" class="nav-tab active" onclick="setTab('belajar')">Belajar Kata</button>
-      <button type="button" id="tab-cerita" class="nav-tab" onclick="setTab('cerita')">Tahapan Cerita</button>
-      <button type="button" id="tab-kalimat" class="nav-tab" onclick="setTab('kalimat')">30 Bacaan Kalimat</button>
-      <button type="button" id="tab-lab" class="nav-tab" onclick="setTab('lab')">Papan Suku Kata</button>
-      <button type="button" id="tab-dashboard" class="nav-tab" onclick="setTab('dashboard')">Dashboard Nilai</button>
-    </nav>
+          <div class="controls">
+            <button type="button" class="star-box" onclick="setTab('dashboard')" title="Buka Dashboard Penilaian Bintang">
+              <span id="total-stars">0</span> Bintang
+            </button>
+            <button type="button" class="pill-btn desktop-only-btn" onclick="cycleWallpaper()">Wallpaper: <span id="wp-label">Taman</span></button>
+            <button type="button" class="pill-btn desktop-only-btn" onclick="toggleSpeed()">Kecepatan: <span id="speed-label">Pelan</span></button>
+            <button type="button" class="pill-btn" onclick="toggleSound()">Suara: <span id="sound-label">Aktif</span></button>
+            <button type="button" class="pill-btn" style="background:var(--school-soft);border-color:var(--school-border);" onclick="toggleParentPanel()">Pengaturan</button>
+          </div>
+        </div>
+
+        <div id="parent-panel" class="parent-panel hidden">
+          <div class="parent-row">
+            <div class="controls">
+              <button type="button" id="opt-speed-panel" class="pill-btn" onclick="toggleSpeed()">Kecepatan: <span id="speed-label-panel">Pelan</span></button>
+              <button type="button" id="opt-color" class="pill-btn" onclick="toggleColor()">Warna Suku Kata: Aktif</button>
+              <button type="button" id="opt-case" class="pill-btn" onclick="toggleCase()">Huruf: kecil (bo-la)</button>
+              <button type="button" id="opt-pic" class="pill-btn" onclick="toggleHidePic()">Gambar: Sembunyi s.d. Benar</button>
+              <button type="button" id="opt-voice" class="pill-btn" onclick="cycleVoiceMode()">Mesin Suara: Otomatis</button>
+              <button type="button" class="btn-blue" style="padding:8px 14px;font-size:12px;box-shadow:none;" onclick="testVoice()">Tes Suara</button>
+            </div>
+            <button type="button" class="pill-btn" style="background:var(--rose-soft);border-color:#fda4af;color:#9f1239;" onclick="resetProgress()">Ulang Semua Progres</button>
+          </div>
+          <div class="wp-strip">
+            <span style="font-size:12px;font-weight:800;color:var(--muted);">Pilih Wallpaper:</span>
+            <button type="button" id="wp-btn-taman" class="wp-btn active" onclick="setWallpaper('taman')">Taman Pelangi</button>
+            <button type="button" id="wp-btn-angkasa" class="wp-btn" onclick="setWallpaper('angkasa')">Angkasa Ceria</button>
+            <button type="button" id="wp-btn-pantai" class="wp-btn" onclick="setWallpaper('pantai')">Pantai Ceria</button>
+            <button type="button" id="wp-btn-hutan" class="wp-btn" onclick="setWallpaper('hutan')">Hutan Dongeng</button>
+          </div>
+          <p class="parent-tip"><strong>Tips Guru &amp; Orang Tua:</strong> Gambar disembunyikan dulu agar anak benar-benar membaca tulisannya. Setelah selesai berlatih di suatu tahap, klik <em>"Nilai Tahap Ini"</em> atau selesaikan Kuis untuk melihat <strong>Penilaian 1–5 Bintang</strong> di <strong>Dashboard Nilai</strong>.</p>
+        </div>
+      </header>
 
     <!-- ========================================================= -->
     <!-- VIEW 1: BELAJAR KATA (5 TAHAP × 30 KATA = 150 KATA)       -->
@@ -789,8 +1314,36 @@
       <div id="report-grid" class="report-grid"></div>
     </section>
 
-    <footer>MI Muhammadiyah Basin • Ketuk suku kata untuk mendengar bunyi • Keyboard: Spasi (Baca), Panah Kiri/Kanan (Ganti Bacaan)</footer>
+      <footer class="site-footer">MI Muhammadiyah Basin • Ketuk suku kata untuk mendengar bunyi • Keyboard: Spasi (Baca), Panah Kiri/Kanan (Ganti Bacaan)</footer>
+    </div>
   </div>
+
+  <!-- FOOTER NAVIGASI KHUSUS HANDPHONE (FIXED BOTTOM BAR) -->
+  <footer id="mobile-footer" class="mobile-footer" aria-label="Footer Navigasi Handphone">
+    <nav class="mobile-footer-grid">
+      <button type="button" id="mtab-belajar" class="mnav-btn active" onclick="setTab('belajar')">
+        <span class="mnav-bar" style="background:#e11d48;"></span>
+        <span>Kata</span>
+      </button>
+      <button type="button" id="mtab-cerita" class="mnav-btn" onclick="setTab('cerita')">
+        <span class="mnav-bar" style="background:#0284c7;"></span>
+        <span>Cerita</span>
+      </button>
+      <button type="button" id="mtab-kalimat" class="mnav-btn" onclick="setTab('kalimat')">
+        <span class="mnav-bar" style="background:#059669;"></span>
+        <span>Kalimat</span>
+      </button>
+      <button type="button" id="mtab-lab" class="mnav-btn" onclick="setTab('lab')">
+        <span class="mnav-bar" style="background:#d97706;"></span>
+        <span>Papan</span>
+      </button>
+      <button type="button" id="mtab-dashboard" class="mnav-btn" onclick="setTab('dashboard')">
+        <span class="mnav-bar" style="background:#6d28d9;"></span>
+        <span>Nilai</span>
+      </button>
+    </nav>
+    <div class="mobile-footer-school">BacaCepat • MI Muhammadiyah Basin</div>
+  </footer>
 
   <!-- MODAL PENILAIAN TAHAP (1–5 BINTANG) -->
   <div id="eval-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" onclick="if(event.target===this)closeEvalModal()">
@@ -1695,12 +2248,39 @@
     const sylCls = i => S.color ? `syl-${i % 3}` : 'syl-plain';
     const shuffle = a => a.slice().sort(() => Math.random() - 0.5);
     const doneCount = l => l.words.filter(w => S.mastered[`${l.id}:${w.word}`]).length;
-    function addStars(n) { S.stars += n; save(); $('total-stars').textContent = S.stars; }
+    function updateSidebarProgress() {
+      const wordsDone = LEVELS.reduce((a, l) => a + doneCount(l), 0);
+      const storiesDone = STORY_STAGES.reduce((a, st) => a + st.books.filter(b => S.storyDone[b.id]).length, 0);
+      const kalimatDone = Object.keys(S.kalimatRevealed).length;
+      const totalDone = wordsDone + storiesDone + kalimatDone;
+      const totalItems = LEVELS.reduce((a, l) => a + l.words.length, 0) + STORY_STAGES.reduce((a, st) => a + st.books.length, 0) + 30;
+      const pct = Math.min(100, Math.round((totalDone / Math.max(1, totalItems)) * 100));
+      if ($('total-stars')) $('total-stars').textContent = S.stars;
+      if ($('sidebar-stars')) $('sidebar-stars').textContent = S.stars;
+      if ($('sidebar-read-count')) $('sidebar-read-count').textContent = `${totalDone} / ${totalItems} Bacaan`;
+      if ($('sidebar-prog-fill')) $('sidebar-prog-fill').style.width = pct + '%';
+    }
+    function addStars(n) { S.stars += n; save(); updateSidebarProgress(); }
 
     // =========================================================================
-    // 6. GLOBAL CONTROLS
+    // 6. GLOBAL CONTROLS & SIDEBAR / MOBILE FOOTER NAVIGATION
     // =========================================================================
     const VOICE_LABELS = { auto: 'Otomatis', device: 'Perangkat', online: 'Online (ID)' };
+    const TAB_TITLES = {
+      belajar: 'Belajar Kata',
+      cerita: 'Tahapan Cerita',
+      kalimat: '30 Bacaan Kalimat',
+      lab: 'Papan Suku Kata',
+      dashboard: 'Dashboard Nilai'
+    };
+    function openMobileDrawer() {
+      if ($('app-sidebar')) $('app-sidebar').classList.add('open');
+      if ($('sidebar-backdrop')) $('sidebar-backdrop').classList.add('open');
+    }
+    function closeMobileDrawer() {
+      if ($('app-sidebar')) $('app-sidebar').classList.remove('open');
+      if ($('sidebar-backdrop')) $('sidebar-backdrop').classList.remove('open');
+    }
     function cycleVoiceMode() {
       const order = ['auto', 'device', 'online'];
       S.voiceMode = order[(order.indexOf(S.voiceMode || 'auto') + 1) % order.length];
@@ -1729,8 +2309,11 @@
     function setWallpaper(wp, silent = false) {
       S.wallpaper = wp;
       document.body.className = 'wp-' + wp;
-      $('wp-label').textContent = WP_NAMES[wp];
-      WP_ORDER.forEach(w => { const b = $('wp-btn-' + w); if (b) b.classList.toggle('active', w === wp); });
+      if ($('wp-label')) $('wp-label').textContent = WP_NAMES[wp];
+      WP_ORDER.forEach(w => {
+        const b = $('wp-btn-' + w); if (b) b.classList.toggle('active', w === wp);
+        const sb = $('wps-' + w); if (sb) sb.classList.toggle('active', w === wp);
+      });
       save();
       if (!silent) beep(620);
     }
@@ -1738,17 +2321,30 @@
 
     function setTab(t) {
       clearTimers();
+      closeMobileDrawer();
       S.tab = t;
       ['belajar','cerita','kalimat','lab','dashboard'].forEach(x => {
-        $('view-' + x).classList.toggle('hidden', x !== t);
-        $('tab-' + x).classList.toggle('active', x === t);
+        const v = $('view-' + x); if (v) v.classList.toggle('hidden', x !== t);
+        const tb = $('tab-' + x); if (tb) tb.classList.toggle('active', x === t);
+        const mtb = $('mtab-' + x); if (mtb) mtb.classList.toggle('active', x === t);
       });
+      if ($('page-heading')) $('page-heading').textContent = TAB_TITLES[t] || 'BacaCepat';
       if (t === 'cerita') renderStoryStages();
       if (t === 'kalimat') renderKalimat();
       if (t === 'lab') renderLab();
       if (t === 'dashboard') renderDashboard();
+      updateSidebarProgress();
+      if (window.innerWidth < 960) {
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+      }
     }
-    function toggleSpeed() { S.slow = !S.slow; $('speed-label').textContent = S.slow ? 'Pelan' : 'Normal'; beep(587); }
+    function toggleSpeed() {
+      S.slow = !S.slow;
+      const lbl = S.slow ? 'Pelan' : 'Normal';
+      if ($('speed-label')) $('speed-label').textContent = lbl;
+      if ($('speed-label-panel')) $('speed-label-panel').textContent = lbl;
+      beep(587);
+    }
     function toggleSound() {
       S.sound = !S.sound;
       $('sound-label').textContent = S.sound ? 'Aktif' : 'Bisu';
@@ -1772,7 +2368,7 @@
     function resetProgress() {
       S.stars = 0; S.mastered = {}; S.revealedWords = {}; S.storyRevealed = {};
       S.storyDone = {}; S.kalimatRevealed = {}; S.stageStats = {}; S.stageRatings = {};
-      save(); $('total-stars').textContent = 0;
+      save(); updateSidebarProgress();
       renderLevels(); renderBaca();
       if (S.tab === 'cerita') renderStoryStages();
       if (S.tab === 'kalimat') renderKalimat();
@@ -2479,6 +3075,7 @@
 
     // Keyboard shortcuts
     document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeEvalModal(); closeMobileDrawer(); return; }
       if (S.tab !== 'belajar' || S.mode !== 'baca') return;
       if (e.target.tagName === 'INPUT') return;
       if (e.code === 'ArrowRight') { e.preventDefault(); nextWord(); }
@@ -2487,7 +3084,7 @@
     });
 
     // Boot Application
-    $('total-stars').textContent = S.stars;
+    updateSidebarProgress();
     if ($('opt-voice')) $('opt-voice').textContent = 'Mesin Suara: ' + (VOICE_LABELS[S.voiceMode] || 'Otomatis');
     setWallpaper(S.wallpaper, true);
     renderLevels(); renderStageHead(); prepareBacaWord();
